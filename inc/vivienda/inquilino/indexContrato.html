@@ -1,0 +1,212 @@
+<br>
+<h5>Creador Contratos Inquilinos</h5>
+<hr>
+<div id="listado-contrato-inquilino">
+
+</div>
+<br>
+<div id="acciones-contrato">
+    <div class="row">
+        <div class="col-10">
+            <button class="btn btn-primary" id="nuevoContrato">Nuevo Contrato</button>
+            <button class="btn btn-secondary" id="renovarContrato">Renovar Contrato</button>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-outline-success" id="expExcelListadoContratos">Excel</button>
+            <button class="btn btn-outline-danger" id="expPDFListadoContratos">PDF</button>
+        </div>
+    </div>
+    <br>
+
+    <div class="row">
+
+        <div class="col-6">
+            <h5>Documentos firmafy</h5>
+            <div id="listadoFirma"></div>
+        </div>
+        <div class="col-6">
+            <h5>Enviar a firmar</h5>
+            <div class="card p-2 m-2 bg-light">
+                <div id="tablaFirmas"></div>
+                <div class="row">
+                    <div class="col-2"></div>
+                    <div class="col-8">
+                        <button class="btn btn-primary btn-lg btn-block" id="nuevaFila"
+                            style="float: right;margin-top: 10px;">Añadir Firmante</button>
+                    </div>
+                    <div class="col-2"></div>
+                </div>
+                <hr>
+                <form id="subirArchivos">
+                    <div class="row" style="margin-left: 20px;">
+                        <!-- <div class="col-2"><input type='file' multiple name="docsFirma[]" id="docsFirma"></div> -->
+                        
+                        <div class="col-4"><input type='file' multiple name="docsFirma[]" id="docsFirma"></div>
+                        <div class="col-4">
+                            <button class="btn btn-primary" id="nuevaFirma">Nueva Firma</button>
+                            
+                        </div>
+                        <div class="col-4">
+                            <div class="col-8" style="text-align: center;"><h6>Descripcion</h6></div>
+                            <div class="col-8"><input type="text" id="descripcion" name="descripcion" class="form-control requerido"></div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+
+</div>
+<br>
+<h5>Recibo a Inquilinos</h5>
+<hr>
+<div id="listado-factura"></div>
+<br>
+<div id="acciones-factura">
+    <div class="row">
+        <div class="col-10">
+            <button class="btn btn-primary" id="nuevaFactura">Nuevo Recibo</button>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-outline-success" id="expExcelListadoDocumento">Excel</button>
+            <button class="btn btn-outline-danger" id="expPDFListadoDocumento">PDF</button>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="estadoModal" tabindex="-1" role="dialog" aria-labelledby="estadoLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="firmaNumero"></h4>
+                <div id="estadoFirma"></div>
+            </div>
+            <div id="estadoBody" class="modal-body">
+                <span id="linkFirma" style="white-space: pre-wrap;"></span>
+                <span class="row" id="compartirFirma" style='margin: 15px; display: flex; justify-content: center; align-items: center;'></span>
+                <hr>
+                <h5>Firmantes</h5>
+                <div id="tablaFirmantes"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="inc/vivienda/inquilino/contrato.js">//SCRIPT PROPIO</script>
+<script>
+    //VARIABLES
+    modificarContratoInquilino = 0;
+    nuevoContratoInquilino = 0;
+    renovarContratoInquilino = 0;
+    contratoId = 0;
+    var listadoTabFirmantes;//Se asignará al tabulator en "listadoFimras()"
+
+    //Display
+    $("#titulo-id").empty();
+    $("#titulo-id").append("<h5>" + viviendaTitulo + "</h5>");
+    listadoContratoInquilino("#listado-contrato-inquilino", vivienda_id); // from contrato.js
+    listadoFirmas("#tablaFirmas", vivienda_id); // from contrato.js
+    listadoFacturaPropietario("#listado-factura", vivienda_id);
+    listadoFirma("#listadoFirma", vivienda_id);
+
+    //acciones
+
+    //disparadores
+
+    setTimeout(function() {
+    $("#tablaFirmas").fadeIn(1500);
+},6000);
+
+    $("#nuevoContrato").click(function () {
+        nuevoContratoInquilino = 1;
+
+        emergenteForm("inc/vivienda/inquilino/contrato-principal.html");
+    });
+
+    $("#nuevaFactura").click(function () {
+        nuevaFactura = 1;
+        emergenteForm("inc/vivienda/inquilino/factura-principal.html");
+    });
+
+
+    $("#renovarContrato").click(function () {
+        contratoId = queryMYSQL("SELECT id FROM contratoUsuario WHERE vivienda_id = " + vivienda_id + " ORDER BY ffin desc", 0);
+        modificarContratoInquilino = 0;
+        nuevoContratoInquilino = 0;
+        renovarContratoInquilino = 1;
+        if (contratoId == "") {
+            info("No hay contratos asociados")
+        } else {
+            emergenteForm("inc/vivienda/inquilino/contrato-principal.html");
+        }
+
+    });
+
+    $("form").submit(function (e) {
+        e.preventDefault();
+    })
+
+    $("#docsFirma").fileinput({
+        language: "es",
+        allowedFileTypes: ['pdf'],
+        showCancel: true,
+        resumableUploadOptions: {
+            testUrl: "/site/test-file-chunks",
+            chunkSize: 10000, // 1 MB chunk size
+        },
+        maxFileCount: 5,
+        showCaption: false,
+        dropZoneEnabled: false,
+        showUpload: false
+    });
+
+    $("#nuevaFirma").click(function () {
+
+        //envio por ajax
+        var data = new FormData($("#subirArchivos")[0]);
+        data.append("firmarDoc", "ok");
+        data.append("vivienda_id", vivienda_id);
+        data.append("datos", JSON.stringify(listadoTabFirmantes.getData()));
+
+        //COMPROBAR DATOS
+        errores = "";
+        $(".requerido").each(function () {
+            console.log("requerido " + $(this).prop("id"));
+            if (vacio($(this).val())) {
+
+                errores = "Falta algún dato por rellenar\n";
+            }
+        })
+
+        if (vacio(errores)) {
+            $.ajax({
+                url: "servidor/servidor.php",
+                data: data,
+                processData: false, //Evitamos que JQuery procese los datos, daría error
+                contentType: false, //No especificamos ningún tipo de dato
+                method: "POST",
+                async: false,
+                error: function () {
+                    alert("No se encuentra el servidor");
+                },
+                success: function (respuesta) {
+                    respuestaTexto = respuesta;
+                    console.log(respuestaTexto);
+                },
+                complete: function () {
+                    listadoFirma("#listadoFirma", vivienda_id);
+                },
+            });
+            aviso("FIRMA CREADA");
+        } else {
+            aviso("ERRORES EN FORMULARIO", errores);
+        }
+    });
+</script>

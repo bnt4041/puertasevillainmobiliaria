@@ -1,0 +1,143 @@
+<div id="form-usuario">
+<div class="row">
+    <div class="col-12"><h5>Nuevo Usuario</h5><hr>
+        <p title="Source Title" id="tipo" style="text-align: center"></p>
+        <hr>
+        <br>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6" style="">
+        <div class="form-group" style="position: static;">
+            <label for="Nombre">Nombre</label>
+            <input type="text" class="form-control" id="nombre" placeholder="Paco">
+            <p class="help-block">Nombre</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="apellido2">Segundo apellido</label>
+            <input type="text" class="form-control" id="apellido2" placeholder="Sánchez">
+            <p class="help-block">Segundo apellido</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="iban">IBAN</label>
+            <input type="text" class="form-control" id="iban" placeholder="IBAN">
+            <p class="help-block">CCC del Banco</p>
+        </div>
+    </div>
+    <div class="col-md-6" style="">
+        <div class="form-group" style="">
+            <label for="apellido1">Primer apellido</label>
+            <input type="text" class="form-control" id="apellido1" placeholder="Sánchez">
+            <p class="help-block">Primer apellido</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="direccion">Dirección</label>
+            <input type="text" class="form-control" id="direccion" placeholder="Plaza de España">
+            <p class="help-block">Dirección completa con CP</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="forma-pago">Forma de pago</label>
+            <select class="form-control" id="forma-pago">
+                <option value="efectivo">Efectivo</option>
+                <option value="transferencia">Transferencia bancaria</option>
+                <option value="domiciliacion">Domiciliación bancaria</option>
+            </select>
+            <p class="help-block">Forma principal de pago en facturas.</p>
+        </div>
+    </div>
+</div>
+<hr>
+<h5><b>Acceso web</b></h5>
+<hr>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group" style="">
+            <label for="email">email</label>
+            <input type="email" class="form-control" id="email" placeholder="email del cliente">
+            <p class="help-block">email de acceso a la aplicación.</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="telefono">teléfono</label>
+            <input type="number" class="form-control" id="telefono" placeholder="telefono">
+            <p class="help-block">el teléfono con el que te comunicaras</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="nif">NIF</label>
+            <input type="text" class="form-control" id="nif" placeholder="AXXX">
+            <p class="help-block">Nif donde será utilizado para las facturas</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12" id="nuevoUsuario-errores">
+            
+        </div>
+    </div>
+</div>
+<div id="botones-acciones">
+    <div class="btn-group btn-group-toggle" data-toggle="buttons">
+  <label class="btn btn-secondary active">
+    <input type="radio" name="boton-nuevoUsuario" id="boton-nuevoUsuario"> Generar
+  </label>
+  <label class="btn btn-secondary Usuario-creado">
+    <input type="radio" name="boton-modificarUsuario" id="boton-modificarUsuario"> Modificar
+  </label>
+  <label class="btn btn-secondary Usuario-creado">
+    <input type="radio" name="boton-passNueva" id="boton-passNueva"> Generar contraseña
+  </label>      
+  <label class="btn btn-secondary Usuario-creado">
+    <input type="radio" name="boton-anulaUsuario" id="boton-anulaUsuario"> Bloquear
+  </label>
+  <label class="btn btn-secondary Usuario-creado">
+    <input type="radio" name="boton-activaUsuario" id="boton-activaUsuario"> Desbloquear
+  </label>
+        
+</div>
+</div>
+</div>
+
+<script>
+    autodireccion();
+    $("input").blur(function(){
+            $(this).removeClass('error');
+            $(this).addClass('rellenado');
+        });
+    if (nuevoUsuario == "administrador"){
+        //PREPARAR DISPLAY
+        $("#tipo").append('<img src="img/administrador.png" width="150"><br>');
+        $("#tipo").append("<b>"+nuevoUsuario+"</b>");
+        //ACCIONES NO NECESARIAS
+        $("input[name='boton-modificarUsuario']").hide();
+        $(".Usuario-creado").hide();
+        //ACCIONES
+        $("input[name='boton-nuevoUsuario']").click(function(){
+           ingresarAdministrador();
+        });
+    }
+    
+    if (nuevoUsuario == "propietario"){
+        //PREPARAR DISPLAY
+        $("#tipo").append('<img src="img/propietario.png" width="150"><br>');
+        $("#tipo").append("<b>"+nuevoUsuario+"</b>");
+        //ACCIONES NO NECESARIAS
+        $("input[name='boton-modificarUsuario']").hide();
+        $(".Usuario-creado").hide();
+        //ACCIONES
+        $("input[name='boton-nuevoUsuario']").click(function(){
+           ingresarUsuario();
+        });
+    }
+    
+    if (nuevoUsuario == "inquilino"){
+        //PREPARAR DISPLAY
+        $("#tipo").append('<img src="img/inquilino.png" width="150"><br>');
+        $("#tipo").append("<b>"+nuevoUsuario+"</b>");
+        //ACCIONES NO NECESARIAS
+        $("input[name='boton-modificarUsuario']").hide();
+        $(".Usuario-creado").hide();
+        //ACCIONES
+        $("input[name='boton-nuevoUsuario']").click(function(){
+           ingresarUsuario();
+        });
+    }
+    
+</script>

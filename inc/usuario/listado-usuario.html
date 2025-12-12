@@ -1,0 +1,55 @@
+<div id="listado-usuario"></div>
+
+<script>
+    var usuarios = selectMYSQL("*","tercero","id",1);
+    var table = new Tabulator("#listado-usuario", {
+        data:usuarios,      //load row data from array
+        layout:"fitColumns",      //fit columns to width of table
+        headerFilterPlaceholder: "Filtrado...",
+        initialSort:[             //set the initial sort order of the data
+            {column:"nombre", dir:"asc"},
+        ],
+        rowClick:function(e, row){
+            console.log("Row " + row.getData().id + " Clicked!!!!");
+            var valor = row.getData();
+            tercero_id= valor.id;
+            linkLogin("inc/opciones.html", "inc/usuario/menu-usuario.html", "inc/usuario/usuario-principal.html")
+        },
+        columns:[                 
+            {
+                title:"",
+                field:"accion",
+                hozAlign:"center",
+                width:50,
+                formatter:function(cell, formatterParams, onRendered){
+                    return "<button class='icon-btn' title='Editar usuario' style='font-size:18px;'>✏️</button>";
+                },
+                cellClick:function(e, cell){
+                    var row = cell.getRow();
+                    var valor = row.getData();
+                    tercero_id = valor.id;
+                    linkLogin("inc/opciones.html", "inc/usuario/menu-usuario.html", "inc/usuario/usuario-principal.html");
+                }
+            },
+            {title:"nombre", field:"nombre", headerFilter: "input"},
+            {title:"apellido", field:"apellido1", headerFilter: "input"},
+            {title:"apellido", field:"apellido2", headerFilter: "input"},
+            {title:"NIF", field:"nif", headerFilter: "input"},
+            {title:"Direccion", field:"direccion", headerFilter: "input"},
+            {title:"email", field:"email", headerFilter: "input"},
+            {title:"telefono", field:"telefono", headerFilter: "input"},
+            {title:"rol", field:"rol_id", hozAlign: "center", width: 100,
+                formatter:function(cell){
+                    var valor= cell.getValue();
+                    if (valor == "3"){
+                        return "<img src='img/inquilino.png' width=25 alt=''><p>Inquilino</p>";
+                    }else if (valor == "2"){
+                        return "<img src='img/propietario.png' width=25 alt=''><p>Propietario</p>";
+                    }else{
+                        return "<img src='img/administrador.png' width=25 alt=''><p>Administrador</p>";
+                    }   
+                }
+            },
+        ],     
+    });
+</script>

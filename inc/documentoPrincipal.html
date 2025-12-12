@@ -1,0 +1,318 @@
+<div class="row">
+  <div class="col-6" style="height: 650px;overflow-y: scroll;">
+    <input type="text" id="buscaTree" class="form-control w-100 m-1 p-1" style="border: blue; border-style: solid;">
+    <ul id="buscaDoc" class="tree" data-role="listview" data-inset="true" data-filter="true">
+
+    </ul>
+  </div>
+  <div class="col-6" id="resultadosDoc">
+    <div id="Miga" height="40px">
+      <h5>Estas en: </h5>
+    </div>
+    <div id="listadoDocumento"></div>
+
+    <div id="formDocs" class="card p-1 bg-light p-2 m-2">
+      <!-- DOCUMENTOS -->
+      <div id="subirDocumento">
+        <form id="subirDocumento">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group" style="">
+                <label for="nombre">Nombre</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Nombre" required>
+                <p class="help-block">Escriba el nombre del Documento</p>
+              </div>
+              <div class="form-group" style="position: static;">
+                <label for="nivel">Pueden ver</label>
+                <select class="form-control" id="nivel" name="nivel">
+                  <option value="0">Inquilinos y Propietarios</option>
+                  <option value="1">Sólo Propietario</option>
+                  <option value="2">Sólo gestores</option>
+                </select>
+                <p class="help-block">Elija quién quiere que vea estos documentos</p>
+              </div>
+            </div>
+            <div class='col-md-6'>
+              <div class="form-group" style="position: static;">
+                <label for="observaciones">Observaciones</label>
+                <input type="text" class="form-control" id="observaciones" name="observaciones"
+                  placeholder="Cualquier aclaración">
+                <p class="help-block">Cualquier aclaración</p>
+              </div>
+              <div class="form-group" style="position: static;">
+                <label for="archivos" class='form-label'>Documentos</label>
+                <input type="file" class="form-control" name="archivos[]" multiple required>
+                <p class="help-block">Documentos para subir.</p>
+              </div>
+            </div>
+
+          </div>
+          <div class='row'>
+            <div class='col-6'>
+              <input type="submit" name="subir" id="subir" value="subir" class="btn btn-primary" style="width: 60px;">
+            </div>
+            <div class="col-6"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+<script>
+    $("form").submit(function (e) {
+    e.preventDefault();
+  });
+
+    //SUBIR DOCUMENTOS
+    $('#subir').click(function () {
+    var data = new FormData($("form")[0]);
+    data.append("documentoSubir", "ok"); //Creamos los datos a enviar con el formulario
+    //añade los datos del array de la variable global
+    data.append("vivienda", s_viv);
+    data.append("propietario", s_prop);
+    data.append("inquilino", s_inq);
+    data.append("gasto", s_cont);
+    data.append("rma", s_mto);
+    data.append("chat", "");
+    $.ajax({
+      url: 'servidor/servidor.php', //URL destino
+      data: data,
+      processData: false, //Evitamos que JQuery procese los datos, daría error
+      contentType: false, //No especificamos ningún tipo de dato
+      type: 'POST',
+      beforesend: function () {
+        esperaAlert();
+      },
+      error: function () {
+        alert("No se puede conectar al Servidor");
+      },
+      success: function (resultado) {
+        eliminaspam();
+        aviso(resultado);
+        listadoDocumentos(s_viv, s_prop, s_inq, s_cont, s_mto, "", "#listadoDocumento");
+      }
+    });
+  });
+
+  //VARIABLES
+  tree = "";
+  s_viv = "";
+  s_prop = "";
+  s_inq = "";
+  s_mto = "";
+  s_cont = "";
+
+  cargaDatos();
+  //listadoDocumentos(s_viv, s_prop, s_inq, s_cont, s_mto, "", "#listadoDocumento");
+
+  function cargaDatos() {
+    if (vacio(tree)) {
+      //VIVIENDA
+      viviendas = queryMYSQL("select id,ref,direccion from vivienda", 1);
+      $("#buscaDoc").append("<li ><span class='fas fa-plus' onclick='clickTree(this)'></span> <strong class='fas fa-home'></strong> VIVIENDAS <ul id='vivList' class='expand collapse'></ul></li>");
+      $.each(viviendas, function (key, value) {
+        $("#vivList").append("<li><cite class='item' item_id='" + value['id'] + "' tipo='viv' onclick='clickData(this)'> <strong class='fas fas fa-home'></strong> " + value['ref'] + " " + value['direccion'] + "</cite><div class='treeCaja' tipo='viv' item_id='" + value['id'] + "'></div></li>");
+      });
+      //PROPIEDADES  
+      prop = queryMYSQL("select id,concat(nombre,' ',apellido1,' ',apellido2) as 'nombre' from tercero where rol_id='2'", 1);
+      $("#buscaDoc").append("<li ><span class='fas fa-plus' onclick='clickTree(this)'></span> <strong class='fas fa-user'></strong> PROPIETARIOS <ul id='propList' class='expand collapse'></ul></li>");
+      $.each(prop, function (key, value) {
+        $("#propList").append("<li><cite class='item' item_id='" + value['id'] + "' tipo='prop' onclick='clickData(this)'> <strong class='fas fas fa-home'></strong> " + value['nombre'] + "</cite><div class='treeCaja' tipo='prop' item_id='" + value['id'] + "'></div></li>");
+      });
+      tree = "1";
+    }
+
+    if (!vacio(s_viv)) {
+      list = "<ul class='expand'>";
+      //CARGAR VIVIENDAS
+      //1 PROP
+      console.log("vivienda: " + s_viv);
+      prop = queryMYSQL("select tercero.id,concat(tercero.nombre,' ',tercero.apellido1,' ',tercero.apellido2) as 'nombre' from tercero left join vivienda on vivienda.propietario_id = tercero.id where vivienda.id = '" + s_viv + "'", 1);
+      console.log(prop);
+      list += "<li><strong class='fas fa-user'></strong><cite tipo='prop' item_id='" + prop[0]['id'] + "' onclick='clickData(this)' class='item'> " + prop[0]['nombre'] + "</cite><div class='treeCaja' tipo='prop' item_id='" + prop[0]['id'] + "'></div></li>";
+      //INQUILINOS
+      list += "<li><span class='fas fa-plus' onclick='clickTree(this)'></span><strong class='fas far fa-user-circle'></strong> INQUILINOS<ul class='expand collapse'>";
+      inq = queryMYSQL("select tercero.id,concat(tercero.nombre,' ',tercero.apellido1,' ',tercero.apellido2) as 'nombre' from tercero left join contratoUsuario on contratoUsuario.inquilino_id = tercero.id where vivienda_id ='" + s_viv + "' group by tercero.id", 1);
+      if (inq.length > 0) {
+        $.each(inq, function (key, value) {
+          list += "<li><strong class='fas far fa-user-circle'></strong><cite tipo='inq' item_id='" + value['id'] + "' onclick='clickData(this)' class='item'> " + value['nombre'] + "</cite><div class='treeCaja' tipo='" + value['id'] + "' item_id='inq'></div></li>";
+        });    
+      }
+      list += "</ul></li>";
+      //MANTENIMIENTOS
+      list += "<li><span class='fas fa-plus' onclick='clickTree(this)'></span><strong class='fas fa-toolbox'></strong> MANTENIMIENTOS<ul class='expand collapse'>";
+      mant = queryMYSQL("select id,concepto,fecha from mantenimiento where idVivienda ='" + s_viv + "' group by id", 1);
+      if (mant.length > 0) {
+        $.each(mant, function (key, value) {
+          list += "<li><strong class='fas fa-wrench'></strong><cite tipo='mto' item_id='" + value['id'] + "' onclick='clickData(this)' class='item'> " + fechaEUR(value['fecha'].substring(0, 10)) + " " + value['concepto'] + "</cite><div class='treeCaja' tipo='" + value['id'] + "' item_id='cont'></div></li>";
+        });
+      }
+      list += "</ul></li>";
+      //CONTABILIDAD
+      list += "<li><span class='fas fa-plus' onclick='clickTree(this)'></span><strong class='fas fa-calculator'></strong> GASTOS/INGRESOS<ul class='expand collapse'>";
+      cont = queryMYSQL("select id,fecha,descripcion from contabilidad where idVivienda ='" + s_viv + "' group by id", 1);
+      if (cont.length > 0) {
+        $.each(cont, function (key, value) {
+          list += "<li><strong class='fas fa-pen-clip'></strong><cite tipo='cont' item_id='" + value['id'] + "' onclick='clickData(this)' class='item'> " + fechaEUR(value['fecha'].substring(0, 10)) + " " + value['descripcion'] + "</cite><div class='treeCaja' tipo='" + value['id'] + "' item_id='cont'></div></li>";
+        });
+      }
+      list += "</ul></li>";
+
+      //CATEGORIAS
+      cat = queryMYSQL("select doc_categoria.id,doc_categoria.Nombre from doc_categoria left join documento on documento.fk_categoria = doc_categoria.id where fk_vivienda = '" + s_viv + "'");
+      if (cat.length > 0) {
+        $.each(cat, function (key, value) {
+          list += "<li><span class='fas fa-folder'></span><cite tipo='cat' item_id='" + value['id'] + "' onclick='clickData(this)' class='item'>" + value['Nombre'] + "</cite><div class='treeCaja' tipo='cat' item_id='" + value['id'] + "'></div></li>";
+        });
+      }
+
+      list += "</ul>";
+      //AÑADIR EXPANSION
+      $(".treeCaja[tipo='viv'][item_id='" + s_viv + "']").parent().prepend("<span class='fas fa-plus' onclick='clickTree(this)' viv='" + s_viv + "' tipo='expansion'></span>");
+      $(".treeCaja[tipo='viv'][item_id='" + s_viv + "']").append(list);
+    }
+
+
+ 
+  }
+
+  $("#buscaTree").keyup(function(){
+    
+    buscaTree();
+  })
+
+  function clickTree(element) {
+    if ($(element).parent().find(".expand").hasClass("collapse")) {
+      $(element).parent().find(".expand").removeClass("collapse");
+    } else {
+      $(element).parent().find(".expand").addClass("collapse");
+    }
+
+  }
+
+  function clickData(element) {
+
+    tipo = $(element).attr("tipo");
+    item = $(element).attr("item_id");
+    nombre = $(element).html();
+    //alert(tipo+":"+item+":"+nombre);
+    switch (tipo) {
+      case "viv":
+        if (!vacio(s_viv)) {
+          //SE ELIMINA tree miga
+          $(".treeCaja[tipo='viv'][item_id='" + s_viv + "']").parent().find("[tipo='expansion'][viv='" + s_viv + "']").remove();
+          $(".treeCaja[tipo='viv'][item_id='" + s_viv + "']").empty();
+          $(".migaDoc[tipo='viv'][item_id='" + s_viv + "']").remove();
+          $(".migaDoc").remove();
+          s_prop = s_inq = s_mto = s_cont = "";
+
+        }
+        //ASIGNAMOS ITEM
+        s_viv = item;
+        $("#Miga").append('<span class="migaDoc badge badge-primary fas fa-trash" tipo="viv" onclick="eliminaItem(this)" tipo="viv" item_id="' + item + '"> ' + nombre + '</span>');
+        cargaDatos()
+
+        break;
+
+      case "prop":
+        if (!vacio(s_prop)) {
+          //SE ELIMINA tree miga
+          $(".treeCaja[tipo='prop'][item_id='" + s_prop + "']").parent().find("[tipo='expansion'][prop='" + s_prop + "']").remove();
+          $(".treeCaja[tipo='prop'][item_id='" + s_prop + "']").empty();
+          $(".migaDoc[tipo='prop'][item_id='" + s_prop + "']").remove();
+        }
+        //ASIGNAMOS ITEM
+        s_prop = item;
+        $("#Miga").append('<span class="migaDoc badge badge-primary fas fa-trash" tipo="prop" onclick="eliminaItem(this)" item_id="' + item + '"> ' + nombre + '</span>');
+        cargaDatos()
+        break;
+
+      case "inq":
+        if (!vacio(s_inq)) {
+          $(".treeCaja[tipo='inq'][item_id='" + s_inq + "']").parent().find("[tipo='expansion'][inq='" + s_inq + "']").remove();
+          $(".treeCaja[tipo='inq'][item_id='" + s_inq + "']").empty();
+          $(".migaDoc[tipo='inq'][item_id='" + s_inq + "']").remove();
+        }
+        //ASIGNAMOS ITEM
+        s_inq = item;
+        $("#Miga").append('<span class="migaDoc badge badge-primary fas fa-trash" tipo="inq" onclick="eliminaItem(this)" item_id="' + item + '"> ' + nombre + '</span>');
+        cargaDatos()
+        break;
+      case "mto":
+        if (!vacio(s_mto)) {
+          $(".treeCaja[tipo='mto'][item_id='" + s_mto + "']").parent().find("[tipo='expansion'][mto='" + s_mto + "']").remove();
+          $(".treeCaja[tipo='mto'][item_id='" + s_mto + "']").empty();
+          $(".migaDoc[tipo='mto'][item_id='" + s_mto + "']").remove();
+        }
+        //ASIGNAMOS ITEM
+        s_mto = item;
+        $("#Miga").append('<span class="migaDoc badge badge-primary fas fa-trash" tipo="mto" onclick="eliminaItem(this)" item_id="' + item + '"> ' + nombre + '</span>');
+        cargaDatos()
+        break;
+      case "cont":
+        if (!vacio(s_cont)) {
+          $(".treeCaja[tipo='cont'][item_id='" + s_cont + "']").parent().find("[tipo='expansion'][cont='" + s_cont + "']").remove();
+          $(".treeCaja[tipo='cont'][item_id='" + s_cont + "']").empty();
+          $(".migaDoc[tipo='cont'][item_id='" + s_cont + "']").remove();
+        }
+        //ASIGNAMOS ITEM
+        s_cont = item;
+        $("#Miga").append('<span class="migaDoc badge badge-primary fas fa-trash" tipo="cont" onclick="eliminaItem(this)" item_id="' + item + '"> ' + nombre + '</span>');
+        cargaDatos()
+        break;
+    }
+    listadoDocumentos(s_viv, s_prop, s_inq, s_cont, s_mto, "", "#listadoDocumento");
+  }
+
+  function eliminaItem(element) {
+    //elimina elemento
+    tipo = $(element).attr("tipo");
+    item = $(element).attr("item_id");
+    $(".migaDoc[tipo='" + tipo + "'][item_id='" + item + "']").remove();
+    switch (tipo) {
+      case "viv":
+        $(".treeCaja[tipo='viv'][item_id='" + s_viv + "']").parent().find("[tipo='expansion'][viv='" + s_viv + "']").remove();
+        $(".treeCaja[tipo='viv'][item_id='" + s_viv + "']").empty();
+        s_viv = "";
+        break;
+      case "prop":
+        s_prop = "";
+        break;
+      case "inq":
+        s_inq = "";
+        break;
+      case "mto":
+        s_mto = "";
+        break;
+      case "cont":
+        s_cont = "";
+        break;
+    }
+    console.log("JoSE");
+    console.log(s_viv+s_prop+s_inq+s_cont+s_mto);
+    listadoDocumentos(s_viv, s_prop, s_inq, s_cont, s_mto, "", "#listadoDocumento");
+  }
+
+  function buscaTree() {
+    
+    valor = $("#buscaTree").val();
+    if(valor.length>3){
+      console.log("busca: "+valor);
+      $("#buscaDoc").find(".expand").removeClass("collapse");
+      $(".item").parent().hide();
+      $(".item:contains("+valor+")").parent().show();
+
+    }else{
+      $("#buscaDoc").find(".expand").addClass("collapse");
+      $(".item").parent().show();
+    }
+  }
+
+  ;
+
+
+
+
+</script>

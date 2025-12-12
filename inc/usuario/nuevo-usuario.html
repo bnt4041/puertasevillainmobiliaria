@@ -1,0 +1,24 @@
+<div class="row">
+    <div class="col-12"><h5>Nuevo Usuario</h5><hr>
+        <p title="Source Title" id="tipo" style="text-align: center"></p>
+        <hr>
+        <br>
+    </div>
+</div>
+<script>
+if (nuevoUsuario == "administrador"){
+        //PREPARAR DISPLAY
+        $("#tipo").append('<img src="img/administrador.png" width="150"><br>');
+        $("#tipo").append("<b>"+nuevoUsuario+"</b>");
+    }
+if (nuevoUsuario == "propietario"){
+        //PREPARAR DISPLAY
+        $("#tipo").append('<img src="img/propietario.png" width="150"><br>');
+        $("#tipo").append("<b>"+nuevoUsuario+"</b>");
+    }
+if (nuevoUsuario == "inquilino"){
+        //PREPARAR DISPLAY
+        $("#tipo").append('<img src="img/inquilino.png" width="150"><br>');
+        $("#tipo").append("<b>"+nuevoUsuario+"</b>");
+    }
+</script>

@@ -1,0 +1,54 @@
+<div id="listadoInquilino"></div>
+
+<script>
+var table = new Tabulator("#listadoInquilino", {
+    
+    ajaxURL: "servidor/servidor.php", //ajax URL
+      dataLoaderLoading: "Un momento!",
+      progressiveLoad:"scroll",
+      placeholder: "Un momento, por favor",
+      ajaxConfig: "POST", //ajax HTTP request type
+      ajaxParams: { listadoInquilino: "ok" },  
+    height: "300px",
+    width: "33%",
+    layout:"fitColumns",      //fit columns to width of table
+    initialSort:[             //set the initial sort order of the data
+        {column:"id", dir:"asc"},
+    ],
+    columns:[                 //define the table columns
+    {formatter:"rowSelection", width:10, titleFormatter:"rowSelection", hozAlign:"center", headerSort:false, cellClick:function(e, cell){
+             cell.getRow().toggleSelect();
+          }   },
+        {title:"id", field:"id", with:"40px", cellClick:function(e, cell){
+                
+            }},
+        {title:"nombre", field:"nombre", cellClick:function(e, cell){
+
+
+                // var valorCelda = cell.getRow().getData().id;
+                // tercero_id=valorCelda;
+                // urlMain = "inc/usuario/usuario-principal.html";
+                // pestana = "pestana-principal-propietario";
+                // ventanaActual['url'] = "inc/usuario/usuario-principal.html";
+                // ventanaActual['contenedor'] = "main";
+                // linkLogin("inc/propietario/opciones-propietario.html","inc/propietario/menu-propietario.html","inc/usuario/usuario-principal.html");
+                
+                
+                
+            }},
+        {title:"telefono", field:"telefono",with:"60px", cellClick:function(e, cell){
+
+
+                // var valorCelda = cell.getRow().getData().id;
+                // tercero_id=valorCelda;
+                // urlMain = "inc/usuario/usuario-principal.html";
+                // pestana = "pestana-principal-propietario";
+                // ventanaActual['url'] = "inc/usuario/usuario-principal.html";
+                // ventanaActual['contenedor'] = "main";
+                // linkLogin("inc/propietario/opciones-propietario.html","inc/propietario/menu-propietario.html","inc/usuario/usuario-principal.html");
+
+            }
+        }] 
+    } 
+);
+</script>

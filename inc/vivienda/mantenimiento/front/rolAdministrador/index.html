@@ -1,0 +1,129 @@
+
+        <div id="tablaMantenimiento"></div>
+
+        <div class="row">
+            <div class="col-10">    
+                    <a href="#" class="btn btn-primary" data-toggle="modal" data-target="#nuevaIncidencia">
+                        Crear incidencia
+                    </a>
+            </div>
+            <div class="col-2">
+                <button class="btn btn-outline-success" id="expExcelListado">Excel</button>
+                <button class="btn btn-outline-danger" id="expPDFListado">PDF</button>
+            </div>
+        </div>
+        <div class="modal fade" id="nuevaIncidencia" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <form id="formNuevaIncidencia">
+                            <div class="form-group" id="conceptoDiv">
+                                <label for="concepto">Concepto: </label>
+                                <input type="text" id="concepto" class="form-control" name="concepto" placeholder="Introduzca el concepto..." >
+                            </div> 
+                            <div class="form-group">
+                                <label for="descripcion">Tipo: </label>
+                                <select class="form-control" id="tipo" required name="tipo">
+                                    <option value="electricidad">electricidad</option>
+                                    <option value="agua/atasco">agua/atasco</option>
+                                    <option value="agua/humedad">agua/humedad</option>
+                                    <option value="agua/desagüe">agua/desagüe</option>
+                                    <option value="agua/suministro">agua/suministro</option>
+                                    <option value="ventana">ventana</option>
+                                    <option value="puerta">puerta</option>
+                                    <option value="electrodomestico">electrodomestico</option>
+                                    <option value="mueble">mueble</option>
+                                    <option value="tv">tv</option>
+                                    <option value="suelo">suelo,techo,pared</option>
+                                    <option value="plaga">plaga</option>
+                                    <option value="vecino">vecino</option>
+                                    <option value="varios">arreglos varios</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="descripcion">Descripción: </label>
+                                <input type="text" class="form-control" id="descripcion" placeholder="Introduzca la Descripción..." required name="descripcion">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="descripcion">Forma: </label>
+                                <select class="form-control" id="forma" required name="forma">
+                                    <option val="pedido">pedido</option>
+                                    <option val="es">Entrada/Salida</option>
+                                    <option val="seguro">seguro</option>
+                                    <option val="trabajo">trabajo</option>
+                                    <option val="mantenimiento">mantenimiento</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="viviendas">Elija la vivienda:</label>	
+                                <select id="viviendas" class="form-control" name="viviendas"></select>						
+                            </div>
+                            <input type="submit" name="crearIncidencia" id="crearIncidencia" tabindex="5" class="form-control btn btn-block btn-success" value="Crear incidencia">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+<!-- ------- -->
+<!--   Js:   -->
+<!-- ------- -->
+
+<script src="inc/vivienda/mantenimiento/js/script.js"></script>
+
+<script src="inc/vivienda/mantenimiento/js/cargarViviendas/cargarViviendas.js"></script>
+<!-- <script src="inc/vivienda/mantenimiento/js/cargarIncidencias/cargarIncidencias.js"></script> -->
+
+<script>
+    $("#conceptoDiv").hide();
+    /*$("#descripcion").trumbowyg({
+        lang: 'es'
+    });
+    $(".trumbowyg-editor").attr("style","background-color: white");
+    var respuestaArray = new Array();
+    */
+    /*
+        FUNCIÓN QUE CARGAR EN UN SELECT DESPLEGABLE LAS VIVIENDAS ACTIVAS PARA PODER
+        ADJUDICARLES UNA INCIDENCIA (ROL ADMINISTRADOR)
+    */
+function cargarViviendas(){
+    if (vivienda_id !=""){
+        var modelList = document.getElementById("viviendas");
+        var opt = document.createElement("option");
+        opt.value = vivienda_id;
+        opt.textContent = vivienda_id + " - " + datosVivienda[0].direccion;
+        modelList.options.add(opt);
+    }else{
+      $.ajax({
+        url: 'servidor/vivienda/mantenimiento/php/cargarViviendas/index.php',
+        data: {preguntaServidorAjax: "ok"},
+        method: "POST",
+        async: false,
+        error: function () {
+            alert("No se encuentra el servidor");
+        },
+        success: function (respuesta) {
+            respuestaArray = JSON.parse(respuesta);
+            console.log(respuestaArray);
+        },
+        complete: function () {      	
+            var options = respuestaArray; 
+            var modelList = document.getElementById("viviendas");
+
+            for (var i in options) { 
+                var opt = document.createElement("option");
+                opt.value = options[i].id;
+                opt.textContent = options[i].ref + " - " + options[i].direccion;
+                modelList.options.add(opt);
+            }
+            $("#viviendas").select2();
+        }
+    });  
+    }
+}
+
+cargarViviendas();       
+</script>

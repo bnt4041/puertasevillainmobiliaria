@@ -1,0 +1,195 @@
+<!-- Este HTML se carga cuando queremos subir un documento y lo hace a través de un modal.-->
+<div id="formDocs" class="card p-1 bg-light p-2 m-2">
+    <!-- DOCUMENTOS -->
+    <div id="subirDocumento">
+      <form id="subirDocumento">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group" style="">
+              <label for="nombre">Nombre</label>
+              <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Nombre" required>
+              <p class="help-block">Escriba el nombre del Documento</p>
+            </div>
+            <div class="form-group" style="position: static;">
+              <label for="nivel">Pueden ver</label>
+              <select class="form-control" id="nivel" name="nivel">
+                <option value="0">Inquilinos y Propietarios</option>
+                <option value="1">Sólo Propietario</option>
+                <option value="2">Sólo gestores</option>
+              </select>
+              <p class="help-block">Elija quién quiere que vea estos documentos</p>
+            </div>
+          </div>
+          <div class='col-md-6'>
+            <div class="form-group" style="position: static;">
+              <label for="observaciones">Observaciones</label>
+              <input type="text" class="form-control" id="observaciones" name="observaciones"
+                placeholder="Cualquier aclaración">
+              <p class="help-block">Cualquier aclaración</p>
+            </div>
+            <div class="form-group" style="position: static;">
+              <label for="archivos" class='form-label'>Documentos</label>
+              <input type="file" class="form-control" name="archivos[]" multiple required>
+              <p class="help-block">Documentos para subir.</p>
+            </div>
+          </div>
+
+        </div>
+        <div class='row'>
+          <div class='col-6'>
+            <input type="submit" name="subir" id="subir" value="subir" class="btn btn-primary" style="width: 60px;">
+          </div>
+          <div class="col-6"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+<br>
+<div id="listadoDocumento">
+
+</div>
+<br>
+<div id="acciones-documentos">
+    <div class="row">
+        <div class="col-10">
+        </div>
+        <div class="col-2">    
+            <button class="btn btn-outline-success" id="expExcel" style="align-items: stretch;">Excel</button>
+            <button class="btn btn-outline-danger" id="expPDF">PDF</button>
+        </div>
+
+    </div>
+
+    <script>
+        //funciones globales
+        var datosDocumento = new Array();
+        //Display
+        //roles
+        if (rol == "inquilino") {
+            $("#subirDocumento").hide();
+        }
+
+        if (pestana == "pestana-documento-vivienda") { // ficha en vivienda
+            if (rol == "propietario"){
+                $('#nivel option[value="2"]').hide();
+                $('#nivel option[value="0"]').hide();
+                $("#nivel option[value='1']").attr("selected",true);
+            }
+            $("#titulo-id").children().remove();
+            $("#titulo-id").append("<h5>" + viviendaTitulo + "</h5>");
+            //Cargamos datos 
+            datosDocumento['vivienda'] = vivienda_id;
+            //Cargamos listado documentos
+            $("#listadoDocumentos").empty();
+            listadoDocumentos(vivienda_id, "", "", "", "", "", "#listadoDocumento");
+
+        } else if (pestana == "pestana-documento-propietario") { // ficha en propietario
+            //Cargar Cabecera 
+            $("#titulo-id").children().remove();
+            $("#titulo-id").append("<h5>Propietario: " + datosTercero['nombre'] + " " + datosTercero['apellido1'] + " " + datosTercero['apellido2'] + "</h5>");
+            $('#nivel option[value="0"]').hide();
+            $("#nivel option[value='2']").attr("selected",true);
+            //Cargamos datos 
+            datosDocumento['propietario'] = tercero_id;
+            //Cargamos listado documentos
+            listadoDocumentos("", tercero_id, "", "", "", "", "#listadoDocumento");
+            console.log("prop");
+        }
+        else if (pestana == "pestana-mantenimiento-vivienda") { // ficha en mantenimiento
+          //Cargamos datos 
+          datosDocumento['rma'] = parseInt(rmaId);
+          datosDocumento['vivienda'] = vivienda_id;
+          //Cargamos listado documentos
+          listadoDocumentos("", "", "", "", rmaId, "", "#listadoDocumento");
+          console.log("vivienda :"+vivienda_id);
+          console.log("rmaId :"+rmaId);
+          console.log("mantvivienda");
+
+        } else if (rmaId !== undefined && rmaId !== "" && !Number.isNaN(rmaId) ) {
+            //Cargamos datos 
+            datosDocumento['rma'] = parseInt(rmaId);
+            //Cargamos listado documentos
+            listadoDocumentos(vivienda_id, "", "", "", rmaId, "", "#listadoDocumento");
+            console.log(rmaId);
+            console.log("rma");
+        } else if (contaId !== undefined && contaId !== "") {
+            //Cargamos datos 
+            datosDocumento['gasto'] = parseInt(contaId);
+            //Cargamos listado documentos
+            listadoDocumentos("", "", "", contaId, "", "", "#listadoDocumento");
+            console.log("contaId");
+        } else if (rol == "propietario"){
+            var datosTercero = registroID("tercero",tercero_id);
+            $('#nivel option[value="2"]').hide();
+            $("#titulo-id").children().remove();
+            $("#titulo-id").append("<h5>Propietario: " + datosTercero['nombre'] + " " + datosTercero['apellido1'] + " " + datosTercero['apellido2'] + "</h5>");
+            $('#nivel option[value="0"]').hide();
+            $("#nivel option[value='1']").attr("selected",true);
+            //Cargamos datos 
+            datosDocumento['propietario'] = tercero_id;
+            //Cargamos listado documentos
+            listadoDocumentos("", tercero_id, "", "", "", "", "#listadoDocumento");
+        }
+
+        else {
+            //CARGAR DOCUMENTOS POR NIVEL AUXILIARES
+           
+        }
+
+
+        function validarNombreFichero(){
+          //Comprueba
+          let valorNombre= $("#nombre").val().trim();
+          var regex = /^[a-zA-Z0-9áéíóúÁÉÍÓÚüÜ\-_ $()]+$/; //"regex"= "Regular Expression"->Nos sirve para validar strings
+          if(valorNombre==""){
+            aviso("<div class='btn btn-danger btn-sm'>El nombre no puede estar vacio</div>");
+          }else if (!regex.test(valorNombre)) {
+            aviso("<div class='btn btn-danger btn-sm'>El nombre solo puede contener caracteres alfanuméricos, '-' y '_'</div>");
+          }else if(valorNombre.replace(/[^\w]/g, "").length<5){  //No contamos los caracteres en blanco o especiales en el tamaño del texto
+            aviso("<div class='btn btn-danger btn-sm'>El nombre es demasiado corto</div>");
+          }else if(valorNombre.length>200){
+            aviso("<div class='btn btn-danger btn-sm'>El nombre es demasiado largo</div>");
+          }else{
+            return true;
+          }
+          return false;
+        }
+
+        //Disparadores
+        //SUBIR DOCUMENTOS
+        $('form').submit(function (e) {
+            e.preventDefault(); //Evitamos que se mande del formulario de forma convencional
+
+            if(validarNombreFichero()){
+              console.log("Nombre válido"); 
+              var data = new FormData(this);
+              data.append("documentoSubir", "ok"); //Creamos los datos a enviar con el formulario
+              //añade los datos del array de la variable global
+              data.append("vivienda", datosDocumento['vivienda'] === undefined ? "" : datosDocumento['vivienda']);
+              data.append("propietario", datosDocumento['propietario'] === undefined ? "" : datosDocumento['propietario']);
+              data.append("gasto", datosDocumento['gasto'] === undefined ? "" : datosDocumento['gasto']);
+              data.append("rma", datosDocumento['rma'] === undefined ? "" : datosDocumento['rma']);
+              data.append("chat", datosDocumento['chat'] === undefined ? "" : datosDocumento['chat']);
+              $.ajax({
+                  url: 'servidor/servidor.php', //URL destino
+                  data: data,
+                  processData: false, //Evitamos que JQuery procese los datos, daría error
+                  contentType: false, //No especificamos ningún tipo de dato
+                  type: 'POST',
+                  beforesend: function () {
+                      esperaAlert();
+                  },
+                  error: function () {
+                      alert("No se puede conectar al Servidor");
+                  },
+                  success: function (resultado) {
+                      eliminaspam();
+                      aviso(resultado);
+                      $("#main").load(urlMain);
+                  }
+              });
+            }
+        });
+
+
+    </script>  

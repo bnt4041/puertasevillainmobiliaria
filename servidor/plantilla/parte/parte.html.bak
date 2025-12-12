@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <title>plantilla</title>
+    <style type="text/css">
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+    body{
+    font-family: 'Roboto', sans-serif;  
+    }  
+  </style>
+  </head>
+  <body>
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td><img src="http://app.xn--morriarealestate-bub.com/img/firma-correo.png"
+
+              alt="logo" style="width: 40%"></td>
+          <td style="text-align:center">
+            <h1>PARTE DE TRABAJO</h1>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr> <br>
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td>
+            <h5> Morriña Real Estate </h5>
+            <p> Carretera Carmona 59 Local<br>
+              41008 - Sevilla<br>
+              info@morriña.com<br>
+            </p>
+          </td>
+          <td style="text-align: center">
+            <h5> Fecha
+              <hr> </h5>
+            <p> ${fecha} </p>
+            <br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+    <div style="background-color: #ECF1F1" id="cliente">
+      <p> <b>${nombreInquilino}</b> <br>
+        ${direccionInquilino}<br>
+        ${emailInquilino}</p>
+      <p> <br>
+      </p>
+    </div>
+    <br>
+    <div style="min-height:300px">
+      <table style="border-style:solid; width:100%; border-color:#82B4E0">
+        <tbody>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white">
+            <th style="width: 70%; color:black">${concepto}</th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> ${descripcion} </th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> <br>
+            </th>
+          </tr>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white">
+            <th style="text-align: right"><br>
+            </th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="observaciones" style="position:fixed; bottom: 10px; width: 100%; height: 100px; background-color: #ECF1F1">
+      <p><br>
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+<div id="vivienda">
+    <div id="vivienda-menu">
+        
+    </div>
+    <div id="vivienda-apartado">
+        
+    </div>
+</div>
+
+<script>
+    if (vivienda_id != ""){
+        $("#vivienda-menu").load("inc/vivienda/menu-vivienda.html");
+        $("#vivienda-apartado").load("inc/vivienda/vivienda-principal.html");
+    }else{
+            if (nuevaVivienda == 1){
+            $("#vivienda-menu").load("inc/vivienda/nueva-vivienda.html");
+            $("#vivienda-apartado").load("inc/vivienda/vivienda-principal.html");
+        }
+    }
+</script>
+

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head></head>
+    <body>
+        </html>
+        <h5>REGISTRO DE SUMINISTROS</h5> <!--aqui empieza donde tengo que poner la tabla-->
+        <div id="suminitrosCard" class="card-m-1 p-1">
+        <!-- <label for="suministros">Anadir suministros</label> -->
+            <div class="form-group">
+                <div class="form-group">
+                    <form id="formularioSuministro" class="form-group">
+                        <!-- aqui quiero poner la fecha del dia en el que se esta haciendo el añadir suministro -->
+                        <div class="form-row">
+                            <!-- <div class="form-group col-md-4"></div> -->
+                            <div class="form-group col-md-6">
+                                <label for="fecha">Fecha</label>
+                                <input type="date" class="form-control" id="fechasuministro" name="fechaSuministro" required>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="tipo">Tipo</label>
+                                <select class="form-control" id="tipoSuministro" name="tipoSuministro" placeholder="Escribe el tipo de suministro"  required>
+                                <option value="Luz">Luz</option>
+                                <option value="Gas">Gas</option>
+                                <option value="Electrico">Electrico</option>
+                                <option value="Comunicacion">Comunicacion</option>
+                                </select>     
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <!-- input para el tipo -->
+                            <div  class="form-group col-md-6 ">
+                                <label for="cups">CUPS</label>
+                                <input type="number" class="form-control" id="cupsSuministro" name="cupsSuministro" placeholder="Ingrese el numero del contador" required>
+                            </div>
+                            <!-- input para el CUPS -->
+                            <div  class="form-group col-md-6">
+                                <label for="referencia">Numero de referencia</label>
+                                <input type="number" class="form-control" id="referenciaSuministro" name="referenciasuministro" placeholder="Numero de referencia" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <!-- input para la referencia -->
+                            <div  class="form-group col-md-6">
+                                <label for="suministrador">Suministrador</label>
+                                <input type="text" class="form-control" id="suministradorSuministro" name="suministradorsuministro" placeholder="Nombre del Suministrador" required>
+                            </div>
+                            <!-- input para el suministrador -->
+                            <div class="form-group col-md-6">
+                                <label for="pagador">Pagador</label>
+                                <input type="text" class="form-control" id="pagadorSuministro" name="pagadorsuministro" placeholder="Nombre del pagador" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <!-- input para la referencia -->
+                            <div  class="form-group col-md-6">
+                                <label for="suministrador">DNI pagador</label>
+                                <input type="text" class="form-control" id="dniPagador" name="dniPagador" placeholder="DNI del pagador" required>
+                            </div>
+                            <!-- input para el suministrador -->
+                            <div class="form-group col-md-6">
+                                <label for="pagador">Domiciliado</label>
+                                <select class="form-control" id="domiciliar" name="domiciliar" required>
+                                    <option value="SI">SI</option>
+                                    <option value="NO">NO</option>
+                                </select>
+                            </div>
+                        </div>
+                            <!-- input para el elemento fk_vivienda, este elemento esta oculto al usuario -->
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <!-- <button name="limpiarSuministro" type="reset" class="btn btn-secondary" style="margin-bottom: 20px;">
+                                    Limpiar Formulario
+                                    </button> -->
+                            </div>
+                            <div class="form-group col-md-2"></div>
+                                <button name="addSuministro" class="btn btn-primary" style="margin-bottom: 40px;">
+                                Añadir Documento
+                                </button>
+                            <div class="form-group col-md-4"></div>
+                        </div>
+                    </form> 
+                </div>
+                    <!-- <button name="addSuministro" type="addSuministro" class="btn btn-primary" style="margin-bottom: 20px;" onclick="addSuministro()">
+                    Añadir Documento
+                    </button> -->
+                    <div id="listaSuministros"></div>
+                    <div class="form-group"></div>
+                    <!-- <div id="print" class="btn btn-danger m-3" onclick=imprimirPDF()>Imprimir/PDF</div> -->
+            </div>
+        </div>
+
+    </body>
+
+
+    <script>
+
+
+        
+            
+            $('button[name="addSuministro"]').click(function(event) {
+            event.preventDefault();
+            // Verificar si los campos obligatorios están vacíos antes de enviar los datos
+            if (!camposObligatoriosVacios()) {
+            enviarSuministro();
+            eliminaspam();
+            generarTablaSuministro();
+
+            } else {
+            aviso('Por favor, complete todos los campos obligatorios.');
+            }
+            });
+
+            // Función para verificar si los campos obligatorios están vacíos
+            function camposObligatoriosVacios() {
+                let camposVacios = false;
+
+            $('#formularioSuministro input[required]').each(function() {
+            if ($(this).val() === '') {
+                camposVacios = true;
+
+            // Agregar una clase de estilo para resaltar los campos vacíos
+                $(this).addClass('campo-vacio');
+            } else {
+                // Eliminar la clase de estilo si el campo no está vacío
+                $(this).removeClass('campo-vacio');
+            }
+            });
+            return camposVacios;
+            }
+
+
+         
+
+            function enviarSuministro() {
+                
+                let datosFormularios = new FormData();
+                datosFormularios.append('enviarSuministro', "ok");
+                datosFormularios.append('fecha', $("#fechaSuministro").val());
+                datosFormularios.append('tipo', $("#tipoSuministro").val());
+                datosFormularios.append('cups', $("#cupsSuministro").val());
+                datosFormularios.append('referencia', $("#referenciaSuministro").val());
+                datosFormularios.append('suministrador', $("#suministradorSuministro").val());
+                datosFormularios.append('pagador', $("#pagadorSuministro").val());
+                datosFormularios.append('ref', $("#ref").text());
+                datosFormularios.append('dniPagador', $("#dniPagador").val());
+                datosFormularios.append('domiciliar', $("#domiciliar").val());
+                    // for (let i = 0; i < arrImages.length; i++) {
+                    //   datosFormularios.append('file' + i, arrImages[i]);
+                    // }
+                $.ajax({
+                  url: "servidor/servidor.php",
+                  data: datosFormularios,
+                  processData: false, //Evitamos que JQuery procese los datos, daría error
+                  contentType: false, //No especificamos ningún tipo de dato
+                  method: "POST",
+                  async: false,
+                  
+                  success: function (respuestaTexto) {
+                    console.log(respuestaTexto);
+                  },
+                  complete: function () {
+                    aviso("El suministro se ha subido correctamente");
+    
+                  },
+                });
+              };
+
+            
+
+    </script>
+
+</html>

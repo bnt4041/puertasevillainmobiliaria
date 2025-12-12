@@ -1,0 +1,167 @@
+#EstiloLabel {
+    color: #0099cc;
+    font-family: 'Cabin';
+    font-size: 3rem;
+    text-align: center;
+  
+}
+
+.Encabezado {
+    color: #0099cc;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+#EstiloTabla {
+    background-color: whitesmoke;
+    border-radius: 10px;
+    border-top: 5px solid gold;
+    border-bottom: 5px solid gold;
+    border-right: 5px solid gold;
+    border-left: 5px solid gold;
+    
+}
+
+#BotonNuevoMto{
+
+    margin-top: 2rem;
+    width: 40rem;
+    height: 7rem;
+    font-size: 3rem;
+    margin-left: 10rem;
+    color: gold;
+}
+
+#Labelform{
+    font-size: 3rem;
+    margin-top: 1cm;
+}
+
+#Formulario{
+
+    border-radius: 1ch;
+    margin-top: 10cm;
+    border-top: 0.3cm solid #0099cc;
+    border-bottom: 0.3cm solid #0099cc;
+    border-right: 0.3cm solid #0099cc;
+    border-left: 0.3cm solid #0099cc;
+}
+
+.file-select {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .file-select::before {
+    background-color: #0099cc;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border:inset black 3px ;
+    border-radius: 0.2rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 10rem;
+    margin-left: 0.5rem;
+  }
+  
+  .file-select input[type="file"] {
+    opacity: 0;
+    width: 200px;
+    height: 32px;
+    display: inline-block;
+  }
+  
+  #src-file1::before {
+    content: 'Añadir foto';
+  }
+  
+  #src-file2::before {
+    content: 'Añadir foto';
+  }
+
+  #src-file3::before {
+    content: 'Añadir foto';
+  }
+
+  #src-file4::before {
+    content: 'Añadir foto';
+  }
+
+  #src-file5::before {
+    content: 'Añadir foto';
+  }
+  
+  #src-file6::before {
+    content: 'Añadir foto';
+  }
+
+  #src-file7::before {
+    content: 'Añadir foto';
+  }
+
+  #src-file8::before {
+    content: 'Añadir foto';
+  }
+  
+  #header{
+    height: 25px;
+    width: 100%;
+    top:0px;
+  }
+
+  #footer{
+    position: fixed;
+    width: 100%;
+    bottom:0px;
+    height: 50px;
+  }
+
+  #main{
+    margin-top:50px;
+    height:100%;
+    /* position:relative; */
+  }
+
+  
+
+.kv-avatar .krajee-default.file-preview-frame,.kv-avatar .krajee-default.file-preview-frame:hover {
+  margin: 0;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+}
+.kv-avatar {
+  display: inline-block;
+}
+.kv-avatar .file-input {
+  display: table-cell;
+  width: 213px;
+}
+.kv-reqd {
+  color: red;
+  font-family: monospace;
+  font-weight: normal;
+}
+
+.fileinput-remove{
+  width: 100%;
+}
+
+.requerido{
+  border-color: orangered;
+}
+
+.tabulator-row {
+  margin-top: 2px;
+  margin-bottom: 2px;
+  border: 2px solid black;
+
+}

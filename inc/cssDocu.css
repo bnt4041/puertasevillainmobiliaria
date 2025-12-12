@@ -1,0 +1,59 @@
+
+      
+      a:hover {
+        background-color: gold;
+      }
+
+      .documentos{
+      
+        height: 200px;
+        width: 300px;
+        clear: right;
+        float: right;
+        background-color: #6A737C;
+
+      }
+
+      .menu{
+
+        width: 200px;
+        margin-top: 20px;
+        margin-left: 20px;
+
+      }
+
+      #lista-propietarios{
+        
+        margin-left: 50px;
+        margin-right: 50px;
+      }
+
+
+      #lista-inquilinos{
+        
+        margin-left: 50px;
+        margin-right: 50px;
+        
+      }
+
+      #encabezado-1{
+
+        margin-top: 20px;
+        text-align: center;
+        background-color: #FFE033;
+
+      }
+
+      #encabezados{
+        text-align: center;
+        color: black;
+        
+      }
+
+    /* a{
+        color: black;
+    }
+
+    a:hover {
+        color: red;
+    } */

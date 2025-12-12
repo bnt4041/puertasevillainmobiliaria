@@ -1,0 +1,15 @@
+modify=20231016075316;perm=adfrw;size=544;type=file;unique=810UBE4FD8;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; pre-receive.sample
+modify=20231016075316;perm=adfrw;size=896;type=file;unique=810UBE4FD0;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; commit-msg.sample
+modify=20231016075316;perm=adfrw;size=4898;type=file;unique=810UBE4FD7;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; pre-rebase.sample
+modify=20231016075316;perm=adfrw;size=416;type=file;unique=810UBE4FD5;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; pre-merge-commit.sample
+modify=20231016075316;perm=adfrw;size=1374;type=file;unique=810UBE4FD6;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; pre-push.sample
+modify=20231016075316;perm=adfrw;size=478;type=file;unique=810UBE4FCF;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; applypatch-msg.sample
+modify=20231016075316;perm=adfrw;size=4726;type=file;unique=810UBE4FD1;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; fsmonitor-watchman.sample
+modify=20231016075316;perm=adfrw;size=2783;type=file;unique=810UBE4FDA;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; push-to-checkout.sample
+modify=20231016075316;perm=adfrw;size=424;type=file;unique=810UBE4FD3;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; pre-applypatch.sample
+modify=20231016075316;perm=flcdmpe;type=cdir;unique=810UBE4BCF;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0755;UNIX.owner=277686881;UNIX.ownername=puertasefb; .
+modify=20231016075316;perm=adfrw;size=1492;type=file;unique=810UBE4FD9;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; prepare-commit-msg.sample
+modify=20231016075316;perm=adfrw;size=3650;type=file;unique=810UBE4FDB;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; update.sample
+modify=20231016075316;perm=adfrw;size=189;type=file;unique=810UBE4FD2;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; post-update.sample
+modify=20231016075951;perm=flcdmpe;type=pdir;unique=810UBE4B9E;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0755;UNIX.owner=277686881;UNIX.ownername=puertasefb; ..
+modify=20231016075316;perm=adfrw;size=1643;type=file;unique=810UBE4FD4;UNIX.group=277686881;UNIX.groupname=puertasefb;UNIX.mode=0644;UNIX.owner=277686881;UNIX.ownername=puertasefb; pre-commit.sample

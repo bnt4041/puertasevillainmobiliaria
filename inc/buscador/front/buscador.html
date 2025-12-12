@@ -1,0 +1,39 @@
+
+	<div class="form-group row form-busqueda p-5">
+        <div class="col-12">
+            <div class="input-group">
+                <input id="text" name="text" placeholder="Virgen de Setefilla" type="text" class="form-control">
+            </div>   
+        </div>
+     
+        <div id="listado-busqueda" class="w-100">
+            <!--
+                - Viviendas -> Dirección
+                - Usuario -> Nombre, apellido1, apellido2, email, nif, email
+                - Mantenimiento -> descripción, observaciones
+            -->
+            
+            <div id="buscaVivienda">
+                <div id="tituloViviendas"></div>
+                <div id="listaViviendas"></div>
+            </div>
+        </div>
+    </div>
+    
+<script src="inc/buscador/js/buscadorVivienda.js"></script>
+	
+<script>
+    
+    // FUNCIONES GENERALES
+    
+$("#buscador").hover(function() {
+    
+},
+
+    function(){
+    $("#text").empty();          
+    $("#tituloViviendas").empty();          
+    $("#listaViviendas").empty();
+    $("#listaViviendas").removeClass("tabulator");
+  });
+</script>

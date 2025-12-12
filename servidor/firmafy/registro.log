@@ -1,0 +1,133 @@
+[]
+{"email":"beni4041@gmail.com"}
+[]
+[]
+{"Prueba2":"Hola"}
+{"Prueba3":"Hola caracola"}
+{"Prueba3":"Hola caracola"}
+{"Prueba5":"Nice message"}
+{"_ga":"GA1.1.922313154.1672141983","_ga_MZ6PPB00H5":"GS1.1.1673443880.8.1.1673443938.0.0.0","_ga_T169Y9V5R1":"GS1.1.1673443880.8.1.1673443938.0.0.0"}
+{"_ga":"GA1.1.922313154.1672141983","_ga_MZ6PPB00H5":"GS1.1.1673443880.8.1.1673443938.0.0.0","_ga_T169Y9V5R1":"GS1.1.1673443880.8.1.1673443938.0.0.0"}
+[]
+{"Prueba7":"Hola, que tal"}
+{"Prueba7":"Hola, que tal"}
+{"Prueba8":"Hola, que tal"}
+{"Prueba8":"Hola, que tal"}
+{"type":"saved","daterequest":"2021-10-08 14:00:10","datesign":"2021-10-09 13:52:15","status":"FIRMADO","subject":"Firma de prueba de documento","csv":"xxxxxxxxxxxxxxxxxxxx","size":"389801","sender":"EMPRESA S.L.","filename":"NUEVO Documento de prueba_Firmafy.pdf","signer":"[{\"name\":\"FIRMANTE 1 APELLIDO\",\"phone\":\"600000000\",\"nif\":\"A123456789\",\"email\":\"firmante1@firmafy.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"08-10-2021 14:04\"},{\"name\":\"FIRMANTE 2 APELLIDO\",\"phone\":\"600000000\",\"nif\":\"B123456789\",\"email\":\"firmante2@firmafy.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"08-10-2021 14:04\"}]"}
+[]
+2023-01-12 16:56:02: {"Prueba":"Saludos"}
+2023-01-12 17:35:11: []
+2023-01-12 17:38:50: Saludos Benito
+2023-01-12 17:44:09: 
+2023-01-12 17:44:13: Saludos Benito
+2023-01-12 17:44:24: Saludos Benito
+2023-01-12 17:53:30: signed 2023-01-12 17:49:48 a06bd671de2028f3e1aa5c50e7f2eabe 2023-01-12 17:53:29 FIRMADO Firmafy | Solicitud de Firma 65edd32ab8b35e77c1c1 62863 Benito Barrios contrato.pdf [{"name":"Andrés","phone":"624230960","nif":"77937349D","email":"beni4041@gmail.com","status":"1","compliance":"1","datesign":"2023-01-12 17:52:12"},{"name":"Benito","phone":"650926309","nif":"28778763J","email":"bbarrios@alrescate.com","status":"1","compliance":"1","datesign":"2023-01-12 17:51:09"}]
+2023-01-13 09:33:35: {"csv":"77e9a449a4a2f3789f38","estado":"FIRMADO","type":"signed","daterequest":"2023-01-13 09:30:53","creator":"a06bd671de2028f3e1aa5c50e7f2eabe","datesign":"2023-01-13 09:33:34","status":"FIRMADO","subject":"Firmafy | Solicitud de Firma","size":"62863","sender":"Benito Barrios","filename":"contrato.pdf","signer":"[{\"name\":\"Andr\u00e9s\",\"phone\":\"638983128\",\"nif\":\"77937349D\",\"email\":\"alozano@alrescate.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"2023-01-13 09:32:29\"},{\"name\":\"Benito\",\"phone\":\"650926309\",\"nif\":\"28778763J\",\"email\":\"bbarrios@alrescate.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"2023-01-13 09:32:58\"}]"}
+2023-01-13 10:20:22: {"csv":"8f92d2ad724c1b735982","estado":"FIRMADO","type":"signed","daterequest":"2023-01-13 10:17:40","creator":"a06bd671de2028f3e1aa5c50e7f2eabe","datesign":"2023-01-13 10:20:22","status":"FIRMADO","subject":"Firmafy | Solicitud de Firma","size":"62863","sender":"Benito Barrios","filename":"contrato.pdf","signer":"[{\"name\":\"Carmen\",\"phone\":\"622782891\",\"nif\":\"77937349D\",\"email\":\"infopuertasevillainmobiliaria@gmail.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"2023-01-13 10:19:58\"},{\"name\":\"Benito\",\"phone\":\"650926309\",\"nif\":\"28778763J\",\"email\":\"bbarrios@alrescate.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"2023-01-13 10:19:59\"}]"}
+2023-01-13 12:01:23: {"csv":"ce0fb010a5ef60dce5d2","estado":"FIRMADO","type":"signed","daterequest":"2023-01-13 11:49:44","creator":"a06bd671de2028f3e1aa5c50e7f2eabe","datesign":"2023-01-13 12:01:23","status":"FIRMADO","subject":"Firmafy | Solicitud de Firma","size":"62863","sender":"Benito Barrios","filename":"contrato.pdf","signer":"[{\"name\":\"Carmen\",\"phone\":\"624230960\",\"nif\":\"77937349D\",\"email\":\"alozano@alrescate.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"2023-01-13 11:59:50\"},{\"name\":\"Benito\",\"phone\":\"650926309\",\"nif\":\"28778763J\",\"email\":\"bbarrios@alrescate.com\",\"status\":\"1\",\"compliance\":\"1\",\"datesign\":\"2023-01-13 11:57:01\"}]"} {"docoriginal":{"name":"contrato.pdf","type":"application\/pdf","tmp_name":"\/tmp\/phpG3aaH2","error":0,"size":62863},"docsigned":{"name":"contrato.pdf","type":"application\/pdf","tmp_name":"\/tmp\/phpxNsv1U","error":0,"size":221880},"docaudit":{"name":"Auditoria ce0fb010a5ef60dce5d2.pdf","type":"application\/pdf","tmp_name":"\/tmp\/phpIr6ImN","error":0,"size":323818}}
+2023-01-13 12:24:10: 014f48224a7a2c027d3d - ESTADO: FIRMADO
+2023-01-13 12:24:10: DOC FIRMA:  - AUDITADO: 1
+2024-01-30 13:25:40:  - ESTADO: 
+2024-01-30 13:25:40: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:45:59:  - ESTADO: 
+2024-01-30 13:45:59: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:52:58:  - ESTADO: 
+2024-01-30 13:52:58: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:53:55:  - ESTADO: 
+2024-01-30 13:53:55: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:55:31:  - ESTADO: 
+2024-01-30 13:55:31: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:55:32:  - ESTADO: 
+2024-01-30 13:55:32: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:55:32:  - ESTADO: 
+2024-01-30 13:55:32: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:55:32:  - ESTADO: 
+2024-01-30 13:55:32: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:55:40:  - ESTADO: 
+2024-01-30 13:55:40: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:55:44:  - ESTADO: 
+2024-01-30 13:55:44: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:07:  - ESTADO: 
+2024-01-30 13:56:07: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:07:  - ESTADO: 
+2024-01-30 13:56:07: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:07:  - ESTADO: 
+2024-01-30 13:56:07: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:19:  - ESTADO: 
+2024-01-30 13:56:19: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:20:  - ESTADO: 
+2024-01-30 13:56:20: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:21:  - ESTADO: 
+2024-01-30 13:56:21: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:21:  - ESTADO: 
+2024-01-30 13:56:21: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:21:  - ESTADO: 
+2024-01-30 13:56:21: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:21:  - ESTADO: 
+2024-01-30 13:56:21: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:21:  - ESTADO: 
+2024-01-30 13:56:21: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:21:  - ESTADO: 
+2024-01-30 13:56:21: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:21:  - ESTADO: 
+2024-01-30 13:56:21: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:56:22:  - ESTADO: 
+2024-01-30 13:56:22: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:10:  - ESTADO: 
+2024-01-30 13:57:10: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:12:  - ESTADO: 
+2024-01-30 13:57:12: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:12:  - ESTADO: 
+2024-01-30 13:57:12: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:12:  - ESTADO: 
+2024-01-30 13:57:12: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:13:  - ESTADO: 
+2024-01-30 13:57:13: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:13:  - ESTADO: 
+2024-01-30 13:57:13: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:23:  - ESTADO: 
+2024-01-30 13:57:23: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:24:  - ESTADO: 
+2024-01-30 13:57:24: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:24:  - ESTADO: 
+2024-01-30 13:57:24: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:24:  - ESTADO: 
+2024-01-30 13:57:24: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:33:  - ESTADO: 
+2024-01-30 13:57:33: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:34:  - ESTADO: 
+2024-01-30 13:57:34: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:34:  - ESTADO: 
+2024-01-30 13:57:34: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:35:  - ESTADO: 
+2024-01-30 13:57:35: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:35:  - ESTADO: 
+2024-01-30 13:57:35: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:35:  - ESTADO: 
+2024-01-30 13:57:35: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:35:  - ESTADO: 
+2024-01-30 13:57:35: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:57:35:  - ESTADO: 
+2024-01-30 13:57:35: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:03:  - ESTADO: 
+2024-01-30 13:58:03: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:04:  - ESTADO: 
+2024-01-30 13:58:04: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:04:  - ESTADO: 
+2024-01-30 13:58:04: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:04:  - ESTADO: 
+2024-01-30 13:58:04: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:04:  - ESTADO: 
+2024-01-30 13:58:04: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:05:  - ESTADO: 
+2024-01-30 13:58:05: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:30:  - ESTADO: 
+2024-01-30 13:58:30: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:36:  - ESTADO: 
+2024-01-30 13:58:36: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:44:  - ESTADO: 
+2024-01-30 13:58:44: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:58:45:  - ESTADO: 
+2024-01-30 13:58:45: DOC FIRMA:  - AUDITADO: 
+2024-01-30 13:59:01:  - ESTADO: 
+2024-01-30 13:59:01: DOC FIRMA:  - AUDITADO: 

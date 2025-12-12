@@ -1,0 +1,112 @@
+<h1>PARTES A VALORAR</h1>
+<br />
+<div id="listado-valoraciones"></div>
+
+<script>
+  var valoraciones = ListaValorar();
+
+  //Creación del Tabulator
+  var table = new Tabulator("#listado-valoraciones", {
+    data: valoraciones,
+    locale: "es",
+    layout: "fitDataFill",
+    responsiveLayout: "collapse",
+    tooltips: true,
+    addRowPos: "top",
+    history: true,
+    rowHeight: 40,
+    paginationSize: 10,
+    movableColumns: true,
+    headerFilterPlaceholder: "Filtrado...", //set column header placeholder text
+    resizableRows: true,
+
+    columns: [
+      // {formatter:"responsiveCollapse", width:30, minWidth:30, hozAlign:"center", resizable:false, headerSort:false},
+      {
+        title: "id",
+        field: "id",
+        hozAlign: "left",
+        width: 50,
+        editor: false,
+        headerFilter: "input",
+        responsive: 0,
+      },
+      {
+        title: "Vivienda",
+        field: "direccion",
+        hozAlign: "left",
+        width: 260,
+        editor: false,
+        headerFilter: "input",
+        responsive: 1,
+      },
+      {
+        title: "Fecha",
+        field: "fecha",
+        hozAlign: "left",
+        editor: false,
+        headerFilter: minMaxFilterEditor,
+        headerFilterFunc: minMaxFilterFunction,
+        headerFilterLiveFilter: false,
+        formatter: function (cell, formatterParams) {
+          //celda calculada
+          var fecha = new Date(cell.getValue()); //asi se obtiene datos de un row/celda
+          return fecha.toLocaleDateString();
+        },
+      },
+      {
+        title: "Concepto",
+        field: "concepto",
+        hozAlign: "left",
+        editor: false,
+        headerFilter: "input",
+      },
+      {
+        title: "Descripción",
+        field: "descripcion",
+        hozAlign: "left",
+        editor: false,
+        headerFilter: "input",
+        formatter: "html",
+      },
+    ],
+  });
+
+  
+  
+  //EVENTOS
+  table.on("rowClick", function(e, row){
+    //e - the click event object
+    //row - row component
+    datos = row.getData();
+    $("#main").load("formularioAdmin.html", function () {
+            //CARGAMOS VIVIENDA
+      $("#firmaDiv").hide();
+      listaVivienda("#vivSelect", datos.idVivienda);
+      $("#fecha").val(hoy.substring(0, 10));
+      $("#concepto").val(datos.concepto);
+      $("#mtoId").val(datos.id);
+      $("#firmaImg").append("<img src='"+datos.firma+"' class='w-100' alt='sin firma' />");
+      $("#firmaImg").append("<input value ='"+datos.firmante+"' class='form-control' id='firmante' name='firmante'/>");
+      $("#firmaInput").val(datos.firma);
+      $("#venta").val(datos.importe);
+      $("#descripcion").val(datos.descripcion);
+      if(datos.forma == 'entrada/salida'){
+        $("#formaMto").load("inc/formularioES.html");
+      }else{
+        $("#formaMto").load("inc/mantenimiento.html",function(){
+          galeria("#galeria",datos.id);
+        });
+      }
+      setTimeout(function(){
+        $("#actuacion").append(datos.actuacion);
+        //añadir líneas
+        lineas = cargarLineas(datos.id);
+        table.setData(lineas);
+        costeTotal();
+      },600);
+     
+    });
+});
+
+</script>

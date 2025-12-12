@@ -1,0 +1,16 @@
+<div id="mantenimiento">
+        <h4>INTERVENCIONES / MANTENIMIENTO</h4>
+        <hr>
+        <table style="width:100%; border-style:solid; border-color:#A9CBDF; border-collapse:collapse;">
+          <tbody>
+            <tr style="border-style:solid;text-align:center; border-color:#A9CBDF;color:black; background:#A9CBDF">
+              <td style="width:70px"><b>Fecha</b></td>
+              <td style="width:120px"><b>Concepto</b></td>
+              <td><b>Descripción</b></td>
+              <td style="width:120px"><b>Observaciones</b></td>
+              <td style="width:70px"><b>Estado</b></td>
+            </tr>
+            ${{mantenimientoLineas}}
+          </tbody>
+        </table>
+      </div>

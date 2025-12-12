@@ -1,0 +1,126 @@
+<h1>LISTADO DE MANTENIMIENTO</h1>
+<br />
+<div id="listado-mantenimiento"></div>
+<button
+  type="button"
+  class="btn btn-primary btn-block w-100 mb-5"
+  id="NuevoMto"
+>
+  Nuevo Mantenimiento
+</button>
+
+<script>
+  var mantenimientos = ListaMantenimiento();
+
+  //Creación del Tabulator
+  var table = new Tabulator("#listado-mantenimiento", {
+    data: mantenimientos,
+    locale: "es",
+    layout: "fitDataFill",
+    responsiveLayout: "collapse",
+    tooltips: true,
+    addRowPos: "top",
+    history: true,
+    rowHeight: 40,
+    paginationSize: 10,
+    movableColumns: true,
+    headerFilterPlaceholder: "Filtrado...", //set column header placeholder text
+    resizableRows: true,
+
+    columns: [
+      // {formatter:"responsiveCollapse", width:30, minWidth:30, hozAlign:"center", resizable:false, headerSort:false},
+      {
+        title: "id",
+        field: "id",
+        hozAlign: "left",
+        width: 50,
+        editor: false,
+        headerFilter: "input",
+        responsive: 0,
+      },
+      {
+        title: "Vivienda",
+        field: "direccion",
+        hozAlign: "left",
+        width: 260,
+        editor: false,
+        headerFilter: "input",
+        responsive: 1,
+      },
+      {
+        title: "Fecha",
+        field: "fecha",
+        hozAlign: "left",
+        editor: false,
+        headerFilter: minMaxFilterEditor,
+        headerFilterFunc: minMaxFilterFunction,
+        headerFilterLiveFilter: false,
+        formatter: function (cell, formatterParams) {
+          //celda calculada
+          var fecha = new Date(cell.getValue()); //asi se obtiene datos de un row/celda
+          return fecha.toLocaleDateString();
+        },
+      },
+      {
+        title: "Concepto",
+        field: "concepto",
+        hozAlign: "left",
+        editor: false,
+        headerFilter: "input",
+      },
+      {
+        title: "Descripción",
+        field: "descripcion",
+        hozAlign: "left",
+        editor: false,
+        headerFilter: "input",
+        formatter: "html",
+      },
+    ],
+  });
+
+  
+  
+  //EVENTOS
+  table.on("rowClick", function(e, row){
+    //e - the click event object
+    //row - row component
+    datos = row.getData();
+    console.log(datos);
+    $("#main").load("formularioAdmin.html", function () {
+      $("#valoracion").hide();
+      $("#firmaImg").hide();
+      //CARGAMOS VIVIENDA
+      listaVivienda("#vivSelect", datos.idVivienda);
+      $("#fecha").val(hoy.substring(0, 10));
+      $("#concepto").val(datos.concepto);
+      $("#mtoId").val(datos.id);
+      $("#descripcion").val(datos.descripcion);
+      console.log(datos.actuacion);
+     
+      $("#valoracion").hide();
+      console.log("literal");
+      setTimeout(function(){
+        $("#actuacion").append(datos.actuacion);
+        if(datos.forma == 'Entrada/Salida'){
+          $("#formaSelect option[value='"+datos.forma+"']").attr("selected",true);
+        $("#formaMto").load("inc/formularioES.html");
+      }else{
+        $("#formaMto").load("inc/mantenimiento.html",function(){
+          $("#formaSelect option[value='"+datos.forma+"']").attr("selected",true);
+          galeria("#galeria",datos.id);
+        });
+      }
+      },600);
+     
+    });
+});
+
+
+
+
+  $("#NuevoMto").click(function () {
+    nuevoParte();
+    $("#firmaDiv").hide();
+  });
+</script>

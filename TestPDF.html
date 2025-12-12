@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <title> JSPDF</title>
+        <meta http-equiv="Content-Type" content="text/html"; charset="UTF-8">
+        <script type="text/javascript" src="jspdf.min.js"></script>
+        <script type="text/javascript">
+
+            function genPDF(){
+                var doc = new jsPDF();
+
+                doc.text(20,20,'text Message');
+                doc.addPage();
+                doc.text(20,20,'text Message');
+                doc.save('Test.pdf');
+            }
+
+        </script>
+    </head>
+
+    <body>
+
+        <h1>jsPDF DEMOS</h1>
+
+        <a href="javascript:genPDF">Descargar pdf</a>
+    </body>
+</html>

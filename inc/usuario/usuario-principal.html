@@ -1,0 +1,280 @@
+<div id="tituloUsuario"> </div>
+
+<div class="row">
+    <div class="col-md-6" style="">
+        <div class="form-group" style="position: static;">
+            <label for="Nombre">Nombre</label>
+            <input type="text" class="form-control tercero" id="nombre" placeholder="Paco">
+            <p class="help-block">Nombre</p>
+        </div>
+        <div class="form-group" style="">
+            <label for="nombre">Primer apellido</label>
+            <input type="text" class="form-control tercero" id="apellido1" placeholder="Sánchez">
+            <p class="help-block">Primer apellido</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="apellido2">Segundo apellido</label>
+            <input type="text" class="form-control tercero" id="apellido2" placeholder="Sánchez">
+            <p class="help-block">Segundo apellido</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="nacionalidad">Nacionalidad</label>
+            <input type="text" class="form-control tercero" id="nacionalidad" placeholder="Española">
+            <p class="help-block">Nacionalidad</p>
+        </div>
+
+    </div>
+    <div class="col-md-6" style="">     
+        <div class="form-group" style="position: static;">
+            <label for="direccion">Dirección</label>
+            <input type="text" class="form-control tercero" id="direccion" placeholder="Plaza de España">
+            <p class="help-block">Dirección completa con CP</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="localidad">Localidad</label>
+            <input type="text" class="form-control tercero" id="localidad" placeholder="Plaza de España">
+            <p class="help-block">Localidad</p>
+        </div>
+        <div class="form-group datos-pago" style="position: static;">
+            <label for="entidad">Entidad Bancaria</label>
+            <input type="text" class="form-control tercero" id="entidad" placeholder="BANCO">
+            <p class="help-block">entidad bancaria</p>
+        </div>
+        <div class="form-group datos-pago" style="position: static;">
+            <label for="iban">IBAN *</label>
+            <input type="text" class="form-control tercero" id="iban" placeholder="IBAN">
+            <p class="help-block">CCC del Banco</p>
+        </div>
+        <div class="form-group datos-pago" style="position: static;">
+            <label for="iban2">IBAN2</label>
+            <input type="text" class="form-control tercero" id="iban2" placeholder="IBAN2 opcional">
+            <p class="help-block">CCC del Banco</p>
+        </div>
+        <div class="form-group datos-pago" style="position: static;">
+            <label for="forma-pago">Forma de pago</label>
+            <select class="form-control tercero" id="forma-pago">
+                <option value="efectivo">Efectivo</option>
+                <option value="transferencia">Transferencia bancaria</option>
+                <option value="domiciliacion">Domiciliación bancaria</option>
+            </select>
+            <p class="help-block">Forma principal de pago en facturas.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row acceso">
+    <div class="col-md-12">
+        <hr>
+        <h5><b>Acceso web</b></h5>
+        <hr>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group" style="">
+            <label for="email">email</label>
+            <input type="email" class="form-control tercero" id="email" placeholder="email del cliente">
+            <p class="help-block">email de acceso a la aplicación.</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="telefono">teléfono</label>
+            <input type="text" class="form-control tercero" id="telefono" placeholder="699999999">
+            <p class="help-block">el teléfono con el que te comunicaras</p>
+        </div>
+        <div class="form-group" style="position: static;">
+            <label for="nif">NIF</label>
+            <input type="text" class="form-control tercero" id="nif" placeholder="AXXX">
+            <p class="help-block">Nif donde será utilizado para las facturas</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12" id="errores">
+
+        </div>
+    </div>
+</div>
+<br>
+<div class="alert alert-success" role="alert" id="estadoUsuario">
+</div>
+<br>
+<div id="botones-acciones">
+    <div class="btn-group btn-group-toggle" data-toggle="buttons">
+        <label class="btn btn-secondary active nuevo">
+            <input type="radio" name="boton-nuevoUsuario" id="boton-nuevoUsuario"> Generar
+        </label>
+        <label class="btn btn-secondary Usuario-creado modificarClass" id="modificar">
+            <input type="radio" name="boton-modificarUsuario" id="boton-modificarUsuario"> Modificar
+        </label>
+        <label class="btn btn-secondary Usuario-creado actualizar">
+            <input type="radio" name="boton-ActualizarUsuario" id="boton-actualizarUsuario"> Actualizar
+        </label>
+        <label class="btn btn-secondary Usuario-creado generarClass">
+            <input type="radio" name="boton-passNueva" id="boton-passNueva"> Generar contraseña
+        </label>      
+        <label class="btn btn-secondary Usuario-creado anulaClass" id="anular">
+            <input type="radio" name="boton-anulaUsuario" id="boton-anulaUsuario"> Bloquear
+        </label>
+        <label class="btn btn-secondary Usuario-creado activaClass" id="activar">
+            <input type="radio" name="boton-activaUsuario" id="boton-activaUsuario"> Desbloquear
+        </label>
+
+    </div>
+</div>
+
+<script>
+    //autodireccion();
+    $("input").blur(function () {
+        $(this).removeClass('error');
+        $(this).addClass('rellenado');
+    });
+    $("#telefono").blur(function () {
+        existeTelefono($("#telefono").val(), $("#telefono"));
+    });
+    $("#nif").blur(function () {
+        existeNif($("#nif").val(), $("#nif"));
+    });
+    $("#email").blur(function () {
+        existeCorreo($("#email").val(), $("#email"));
+    });
+
+    if (tercero_id !== "") {
+        // CARGAR USUARIO SOLICITADO
+        //Display
+        $(".nuevo").hide();
+        $(".actualizar").hide();
+        $(".tercero").attr("disabled", true);
+        //ROL: Sólo el administrador puede cambiar los datos de usuario de entrada
+        if (rol != "administrador") {
+            $(".acceso").hide();
+        }
+        //Cargar tercero
+        var datosTercero = registroID("tercero", tercero_id);
+        //Cargar Cabecera
+        $("#titulo-id").children().remove();
+        $("#titulo-id").append("<h5>Propietario: " + datosTercero['nombre'] + " " + datosTercero['apellido1'] + " " + datosTercero['apellido2'] + "</h5>");
+        //Cargar Estado
+        if (datosTercero['activo'] == 1) {
+            $("#estadoUsuario").children().remove();
+            $("#estadoUsuario").append("<h5>Usuario con acceso web</h5>");
+            $("#activar").hide();
+        } else {
+            $("#estadoUsuario").children().remove();
+            $("#estadoUsuario").removeClass("alert-success");
+            $("#estadoUsuario").addClass("alert-danger");
+            $("#estadoUsuario").append("<h5>Usuario Bloqueado</h5>");
+            $("#anular").hide();
+        }
+        //añadir en form
+        $("#nombre").val(datosTercero['nombre']);
+        $("#apellido1").val(datosTercero['apellido1']);
+        $("#apellido2").val(datosTercero['apellido2']);
+        $("#direccion").val(datosTercero['direccion']);
+        $("#iban").val(datosTercero['iban']);
+        $("#iban2").val(datosTercero['iban2']); //IBAN2
+        $("#entidad").val(datosTercero['entidad']);
+        $("#nacionalidad").val(datosTercero['nacionalidad']);
+        $("#localidad").val(datosTercero['localidad']);
+        $("#formaPago").val(datosTercero['forma-pago']);
+        if (rol == "administrador") {
+            $("#email").val(datosTercero['email']);
+        } else {
+            $("#email").val(datosTercero['email']);
+            $("#email")[0].type = 'password';
+        }
+        $("#telefono").val(datosTercero['telefono']);
+        $("#nif").val(datosTercero['nif']);
+
+    } else {
+        ///// NUEVO USUARIO
+        if (nuevoUsuario == "administrador") {
+            //ACCIONES NO NECESARIAS
+            $("input[name='boton-modificarUsuario']").hide();
+            $("#usuarioEstado").hide();
+            $(".Usuario-creado").hide();
+            $(".datos-pago").hide();
+
+            //ACCIONES
+            $("input[name='boton-nuevoUsuario']").click(function () {
+                $("#errores").children().remove();
+                ingresarUsuario();
+            });
+        }
+        ;
+
+        if (nuevoUsuario == "propietario") {
+            //ACCIONES NO NECESARIAS
+            $("input[name='boton-modificarUsuario']").hide();
+            $(".Usuario-creado").hide();
+
+            //ACCIONES
+            $("input[name='boton-nuevoUsuario']").click(function () {
+                $("#errores").children().remove();
+                ingresarUsuario(); //login.js
+            }); 
+        }
+        ;
+
+        if (nuevoUsuario == "inquilino") {
+            //ACCIONES NO NECESARIAS
+            $("input[name='boton-modificarUsuario']").hide();
+            $(".Usuario-creado").hide();
+            //ACCIONES
+            $("#tituloUsuario").append("<h5>Nuevo Usuario</h5>")
+            $("input[name='boton-nuevoUsuario']").click(function () {
+                $("#errores").children().remove();
+                ingresarUsuario(); //login.js
+            });
+        }
+
+    }
+
+    //DISPARADORES
+    $(".modificarClass").click(function () {
+        $(".actualizar").show();
+        $("#modificar").hide();
+        $(".tercero").attr("disabled", false);
+
+    });
+
+    $(".actualizar").click(function () {
+        modificarUsuario();
+    });
+
+    $(".activaClass").click(function () {
+        modificaID("tercero", tercero_id, "activo", 1);
+        aviso("Usuario Activado");
+    });
+    $(".anulaClass").click(function () {
+        modificaID("tercero", tercero_id, "activo", 0);
+        aviso("Usuario desactivado");
+    });
+
+    $(".generarClass").click(function () {
+        //Solicitud Ajax para envio de email
+        $.ajax({
+            url: "servidor/servidor.php",
+            method: "POST",
+            async: false,
+            data: {
+                solicitaPass: "ok",
+                email: datosTercero['email']
+            },
+            method: "POST",
+
+            error: function () {
+                alert("No se puede conectar al Servidor");
+            },
+            beforeSend: function () {
+                resString = "";
+                esperaAlert();
+            },
+            success: function (respuesta) {
+                resString = "";
+                var salida = respuesta;
+            },
+            complete: function () {
+                aviso("Se reenvia Contraseña al correo de usuario");
+                $("#main").load(urlMain);
+            }
+        });
+    })
+
+</script>

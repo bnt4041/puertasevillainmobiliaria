@@ -1,0 +1,450 @@
+<br>
+<div id="verContrato">
+    <h3>Contrato a Inquilino</h3><hr>
+    <br>
+    <form id="contratoForm">
+        <div class="form-group row justify-content-end fv-plugins-icon-container">
+            <label for="inquilino" class="col-sm-2 col-form-label">Inquilino <sup class="text-danger">* </sup></label>
+            <div class="col-sm-4">
+                <select id="inquilino" name="inquilino" required class="form-control fv-group">
+                </select>    
+                <small class="form-text text-muted">Elija el inquilino</small>
+            </div>
+            <div class="col-sm-2">
+                <button id="nuevoInquilinoButton" class="btn btn-link">Nuevo Inquilino</button>
+            </div>
+            <div class="col-sm-4">
+            </div>
+        </div>
+        <div id="nuevoInquilinoBox">
+            
+        </div>
+        <div class="form-group row justify-content-end fv-plugins-icon-container">
+            <label for="avalista" class="col-sm-2 col-form-label">Nombre Avalista</label>
+            <div class="col-sm-6">
+                <input id="avalista" name="avalista" type="text" value="" class="form-control fv-group">
+                <small class="form-text text-muted">Nombre de Avalista</small>
+                <div class="fv-plugins-message-container">  
+                </div>
+            </div>
+            <label for="avalistaDNI" class="col-sm-2 col-form-label">DNI/CIF Avalista</label>
+            <div class="col-sm">
+                <input id="avalistaDNI" name="avalistaDNI" type="text" value="" class="form-control fv-group">
+                <small class="form-text text-muted">DNI/CIF</small>
+                <div class="fv-plugins-message-container">
+                </div>
+            </div>        
+        </div>
+        <div class="form-group row justify-content-end fv-plugins-icon-container">
+            <label for="finicio" class="col-sm-2 col-form-label">Fecha Inicio <sup class="text-danger">* </sup></label>
+            <div class="col-sm-4">
+                <input id="finicio" name="finicio" type="date" value="" required="required" class="form-control fv-group">
+                <small class="form-text text-muted">Inicio del contrato</small>
+                <div class="fv-plugins-message-container">  
+                </div>
+            </div>
+            <label for="ffinal" class="col-sm-2 col-form-label">fecha fin <sup class="text-danger">* </sup></label>
+            <div class="col-sm-4">
+                <input id="ffinal" name="ffinal" type="date" value="" placeholder="" required="required" class="form-control fv-group">
+                <small class="form-text text-muted">Finalización del contrato</small>
+                <div class="fv-plugins-message-container">
+                </div>
+            </div>        
+        </div>
+        <div class="form-group row justify-content-end fv-plugins-icon-container" ">
+            <label class="main-label col-sm-2 col-form-label" style="font-size: 20px; background-color: rgb(117, 169, 204);">Vigente <sup class="text-danger">* </sup></label>
+            <div class="col-sm-4" style="font-size: 20px; background-color: rgb(117, 169, 204);"><div class="form-check form-check-inline">
+                    <input type="radio" id="vigente_0" name="vigente" value="1" required="" class="form-check-input">
+                    <label for="vigente_0" class="form-check-label">si</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" id="vigente_1" name="vigente" value="0" required="" checked="" class="form-check-input">
+                    <label for="vigente_1" class="form-check-label">no</label>
+                </div>
+                <small class="form-text text-muted">Vigencia del contrato</small>
+                <div class="fv-plugins-message-container">
+
+                </div>
+
+            </div>
+            <label for="periodo" class="col-sm-2 col-form-label">Periodo Facturación <sup class="text-danger">* </sup></label>
+            <div class="col-sm-4">
+                <select id="periodo" name="periodo" required="required" class="form-control">
+                    <option value="mensual">mensual</option>
+                    <option value="anual" selected="">anual</option>
+                </select>
+                <small class="form-text text-muted">Elige el periodo de Facturación</small>
+                <div class="fv-plugins-message-container">
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="form-group row justify-content-end fv-plugins-icon-container">
+            <label for="representante" class="col-sm-2 col-form-label">Nombre Representante</label>
+            <div class="col-sm-6">
+                <input id="representante" name="representante" type="text" value="" class="form-control fv-group">
+                <small class="form-text text-muted">Nombre de representante de la propiedad, en blanco si es el mismo</small>
+                <div class="fv-plugins-message-container">  
+                </div>
+            </div>
+            <label for="representanteDNI" class="col-sm-2 col-form-label">DNI/CIF Representante</label>
+            <div class="col-sm">
+                <input id="representanteDNI" name="representanteDNI" type="text" value="" class="form-control fv-group">
+                <small class="form-text text-muted">DNI/CIF</small>
+                <div class="fv-plugins-message-container">
+                </div>
+            </div>        
+        </div>
+        <div class="form-group row justify-content-end">
+            <label for="clausulaInc" class="col-sm-4 col-form-label">Clausulas incluidas</label>
+            <div class="col-sm-8">
+                <textarea id="clausulaInc" name="clausulaInc" placeholder="Puede vivir animales..." class="form-control"></textarea>
+            </div>
+        </div>
+        <div class="form-group row justify-content-end">
+            <label for="ClausulaExc" class="col-sm-4 col-form-label">Clausulas excluidas</label>
+            <div class="col-sm-8">
+                <textarea id="ClausulaExc" name="ClausulaExc" placeholder="No se permite subarrendar..." class="form-control"></textarea>
+            </div>
+        </div>
+        <div class="form-group row justify-content-end">
+            <label for="inventario" class="col-sm-4 col-form-label">Inventario inicial</label>
+            <div class="col-sm-8">
+                <textarea id="inventario" name="inventario" placeholder="COCINA..." class="form-control"></textarea>
+            </div>
+        </div>
+        <div class="form-group row justify-content-end">
+            <label class="main-label col-sm-2 col-form-label">Autofacturar</label>
+            <div class="col-sm-4"><div class="form-check form-check-inline">
+                    <input type="radio" id="autofactura_0" name="autofactura" value="1" checked="" class="form-check-input">
+                    <label for="autofactura_0" class="form-check-label">Si</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" id="autofactura_1" name="autofactura" value="0" class="form-check-input">
+                    <label for="autofactura_1" class="form-check-label">No</label>
+                </div>
+                <small class="form-text text-muted">Crear factura automáticamente el día del periodo</small>
+            </div>
+            <label for="Importe" class="col-sm-2 col-form-label">Importe (SIN IVA)<sup class="text-danger">* </sup></label>
+            <div class="col-sm-4">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-money-bill-wave" aria-hidden="true"></i></span>
+                    </div>
+                    <input id="Importe" name="Importe" type="text" required class="form-control fv-group" placeholder="200.50">
+                </div>
+                <small class="form-text text-muted">Importe del periodo</small>
+            </div>
+        </div>
+        <div class="form-group row justify-content-end">
+            <label for="iva" class="col-sm-2 col-form-label">Iva(%)</label>
+            <div class="col-sm-2"><input id="iva" name="iva" type="number" value="21" class="form-control fv-group">
+                <small class="form-text text-muted">IVA en factura</small>
+            </div>
+            <label for="dia_pago" class="col-sm-2 col-form-label">Día de Pago</label>
+            <div class="col-sm-2"><input id="dia_pago" name="dia_pago" type="number" value="1" class="form-control fv-group" min="1" max="31">
+                <small class="form-text text-muted">Día de cobro</small>
+            </div>
+            <label class="main-label col-sm-2 col-form-label">Firmado</label>
+            <div class="col-sm-2"><div class="form-check form-check-inline">
+                    <input type="radio" id="firma_0" name="firma" value="1" class="form-check-input">
+                    <label for="firma_0" class="form-check-label">Si</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" id="firma_1" name="firma" checked="" value="0" class="form-check-input">
+                    <label for="firma_1" class="form-check-label">No</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <button class="btn btn-primary" id="btn-nuevoContrato">Nuevo ContratoSS</button>
+                <input type="submit" class="btn btn-warning" name="modificar" value="Modificar Contrato">
+            </div>
+        </div>
+    </form>
+    <br>
+    <div id="contenedor-errores">
+        <div class="row">
+            <div class="col-12">
+                <div id="mensaje-errores"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="vivienda/contrato/contrato.js"></script>
+<script>
+//Display
+  $("#verContrato").blur(function(){
+    $("#aviso").show();
+  });  
+//Acciones
+    $("#mensaje-errores").hide();
+    if (nuevoContratoInquilino == 1) {
+        $("input").removeAttr("disabled");
+        $("select").removeAttr("disabled");
+        $("radio").removeAttr("disabled");
+        $("input[name=modificar]").hide();
+        $("input[name=anular]").hide();
+        //cargar inquilinos
+            $.ajax({
+                url: "servidor/servidor.php",
+                method: "POST",
+                data: {
+                    inquilinosLibres: "ok",
+                },
+                async: false,
+                method: "POST",
+                beforeSend: function () {
+                    resString = "";
+                    
+                },
+                error: function () {
+                    avisoindex("No se puede conectar al Servidor");
+                },
+                success: function (respuesta) {
+                    listadoPropietarios = JSON.parse(respuesta);
+                    console.log(respuesta);
+
+                },
+                complete: function () {
+                    $.each(listadoPropietarios,function(key,value){
+                       $("#inquilino").append("<option value="+value['id']+" >"+value['nombre']+"</option>"); 
+                    });
+                }
+            }); 
+    } else if (modificarContratoInquilino == 1) {
+        $("input").removeAttr("disabled");
+        $("select").removeAttr("disabled");
+        $("radio").removeAttr("disabled");
+        $("#btn-nuevoContrato").hide();
+        //cargar datos
+        var datosContrato = registroID('contratoUsuario',contratoId);
+        console.log(datosContrato);
+            //Imputar los datos
+            $("#inquilino").append("<option value="+datosContrato['inquilino_id']+" >"
+                    +consultaID("tercero",datosContrato['inquilino_id'],"nombre")+
+                    " "+consultaID("tercero",datosContrato['inquilino_id'],"apellido1")+
+                     " "+consultaID("tercero",datosContrato['inquilino_id'],"apellido2")+
+                "</option>");
+            $("#inquilino").attr("disabled",1)
+            $("#finicio").val(datosContrato['finicio']);
+            $("#ffinal").val(datosContrato['ffin']);
+            $("#periodo").val(datosContrato['periodo']);
+            $("#Importe").val(datosContrato['importe']);
+            $("#iva").val(datosContrato['IVA']);
+            $("#dia_pago").val(datosContrato['dia_pago']);
+            $("#clausulaInc").append(datosContrato['clausulaInc']);
+            $("#ClausulaExc").append(datosContrato['clausulaExc']);
+            $("#inventario").append(datosContrato['inventario']);
+            $("#avalista").val(datosContrato['avalista']);
+            $("#avalistaDNI").val(datosContrato['cif_avalista']);
+            $("#representante").val(datosContrato['representante']);
+            $("#representanteDNI").val(datosContrato['cif_representante']);
+              // cambiar los radios
+            if(datosContrato['vigente']==1){
+                $("#vigente_0").attr("checked",true);
+            }
+            if(datosContrato['autofactura']== 1){
+                $("#autofactura_0").attr("checked",true);
+            }if(datosContrato['firma']==1){
+                $("#firma_0").attr("checked",true);
+            }
+               
+               
+    } else if (renovarContratoInquilino == 1){
+        //renovar contrato inquilino
+       $("input").removeAttr("disabled");
+        $("select").removeAttr("disabled");
+        $("radio").removeAttr("disabled");
+        $("input[name=modificar]").hide();
+        $("input[name=anular]").hide();
+        //cargar datos
+        var datosContrato = registroID('contratoUsuario',contratoId);
+        console.log(datosContrato);
+            //Imputar los datos
+            $("#inquilino").append("<option value="+datosContrato['inquilino_id']+" selected >"
+                    +consultaID("tercero",datosContrato['inquilino_id'],"nombre")+
+                    " "+consultaID("tercero",datosContrato['inquilino_id'],"apellido1")+
+                     " "+consultaID("tercero",datosContrato['inquilino_id'],"apellido2")+
+                "</option>");
+            $("#inquilino").attr("disabled",1)
+            $("#periodo").val(datosContrato['periodo']);
+            $("#Importe").val(datosContrato['importe']);
+            $("#dia_pago").val(datosContrato['dia_pago']);
+            $("#iva").val(datosContrato['IVA']);
+            $("#clausulaInc").append(datosContrato['clausulaInc']);
+            $("#ClausulaExc").append(datosContrato['clausulaExc']);
+            $("#inquilino").val(datosContrato['inquilino_id']);
+            $("#avalista").append(datosContrato['avalista']);
+            $("#avalistaDNI").val(datosContrato['cif_avalista']);
+            $("#inventario").append(datosContrato['inventario']);
+            $("#representante").val(datosContrato['representante']);
+            $("#representanteDNI").val(datosContrato['cif_representante']);
+               
+        
+    }else {
+        //cargar datos
+        $("button").hide();
+        $("input").attr("disabled", 1);
+        $("select").attr("disabled", 1);
+        $("radio").attr("disabled", 1);
+    }
+
+//Disparadores
+    $("form").submit(function (e) {
+        e.preventDefault();
+    });
+    
+    $("#nuevoInquilinoButton").click(function(){
+       nuevoUsuario = "inquilino";
+       tercero_id = "";
+       eliminaspam();
+       emergenteForm("inc/usuario/usuario-principal.html");
+    });
+    
+    
+    $("input").focus(function(){
+        $(this).removeClass("bg-danger");
+    })
+
+    //NUEVO CONTRATO INQUILINO
+    
+    $("#btn-nuevoContrato").click(function () {
+        //Comprobación de datos
+        var datosOk = true;
+        var errores = "";
+        /// Fecha fin
+        if ($("#ffinal").val() < $("#finicio").val()) {
+            $("#ffinal").addClass("bg-danger");
+            errores += "La fecha fin es anterior a la inicial. <br>";
+            datosOk = false;
+        };
+        
+        /// Importe
+        
+        if (!revisaNumero($("#Importe").val())){
+            $("#Importe").addClass("bg-danger");
+            errores += " Revisa el importe, los decimales marcalos con punto y sin simbolo de Euro. <br>";
+            datosOk = false;
+        };
+        
+        // Una vez revisado, se envia a Servidor
+        if (datosOk == true) {
+            var salida = "";
+            var data = new FormData(document.getElementById("contratoForm"));
+            data.append("inquilino",$("#inquilino").val());
+            data.append("vivienda_id", vivienda_id);
+            data.append("nuevo-Contrato-Inquilino", "ok");
+            $.ajax({
+                url: 'servidor/servidor.php',
+                data: data,
+                processData: false, 
+                contentType: false, 
+                type: 'POST',
+                beforesend: function () {
+                    esperaAlert();
+                },
+                error: function () {
+                    alert("No se puede conectar al Servidor");
+                },
+                success: function (resultado) {
+                    console.log(resultado);
+                    salida = resultado;
+                },
+                complete: function(){
+                    $("#mensaje-errores").children().remove();
+                    $("#mensaje-errores").show();
+                    $("#mensaje-errores").removeClass();
+                    $("#mensaje-errores").addClass("alert alert-success");
+                    $("#mensaje-errores").append("<p>"+salida+"</p>");
+                    $("#contenidoEmergente").hide();
+                    aviso("Contrato nº "+salida+" Realizado correctamente");
+                    $("#main").load(urlMain);
+                    
+                }
+            });
+        } else {
+            $("#mensaje-errores").children().remove();
+            $("#mensaje-errores").show();
+            $("#mensaje-errores").removeClass();
+            $("#mensaje-errores").addClass("alert alert-danger");
+            $("#mensaje-errores").append("<p>"+errores+"</p>");
+        }
+
+    });
+    
+    $("input[name='modificar']").click(function () {
+        //Comprobación de datos
+        var datosOk = true;
+        var errores = "";
+        /// Fecha fin
+        if ($("#ffinal").val() < $("#finicio").val()) {
+            $("#ffinal").addClass("bg-danger");
+            errores += "La fecha fin es anterior a la inicial. <br>";
+            datosOk = false;
+        };
+        
+        /// Importe
+        
+        if (!revisaNumero($("#Importe").val())){
+            $("#Importe").addClass("bg-danger");
+            errores += " Revisa el importe, los decimales marcalos con punto y sin simbolo de Euro. <br>";
+            datosOk = false;
+        };
+        // Día de Pago
+        
+        if($("#dia_pago").val()<0 || $("#dia_pago").val()>31 ){
+            $("#dia_pago").addClass("bg-danger");
+            errores += " Revisa el día de pago, no puede ser ni negativo, ni mayor de 31 <br>";
+            datosOk = false;
+        }
+        
+        // Una vez revisado, se envia a Servidor
+        if (datosOk == true) {
+            var salida = "";
+            var data = new FormData(document.getElementById("contratoForm"));
+            data.append("contratoId", contratoId);
+            data.append("modificarContratoInquilino", "ok");
+            $.ajax({
+                url: 'servidor/servidor.php',
+                data: data,
+                processData: false, 
+                contentType: false, 
+                type: 'POST',
+                beforesend: function () {
+                    esperaAlert();
+                },
+                error: function () {
+                    alert("No se puede conectar al Servidor");
+                },
+                success: function (resultado) {
+                    console.log(resultado);
+                    salida = resultado;
+                },
+                complete: function(){
+                    $("#mensaje-errores").children().remove();
+                    $("#mensaje-errores").show();
+                    $("#mensaje-errores").removeClass();
+                    $("#mensaje-errores").addClass("alert alert-success");
+                    $("#mensaje-errores").append("<p>"+salida+"</p>");
+                    $("#contenidoEmergente").hide();
+                    aviso("Contrato modificado correctamente");
+                    $("#main").load(urlMain);
+                }
+            });
+            
+        } else {
+            $("#mensaje-errores").children().remove();
+            $("#mensaje-errores").show();
+            $("#mensaje-errores").removeClass();
+            $("#mensaje-errores").addClass("alert alert-danger");
+            $("#mensaje-errores").append("<p>"+errores+"</p>");
+        }
+    });
+    
+    
+</script>

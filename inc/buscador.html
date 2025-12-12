@@ -1,0 +1,18 @@
+<div class="form-group row form-busqueda">
+    <div class="col-12">
+        <div class="input-group">
+            <input id="text" name="text" placeholder="Virgen de Setefilla" type="text" class="form-control">
+        </div>   
+    </div>
+   
+</div>
+
+<script>
+    $("form").submit(function () {
+        event.preventDefault();
+    });
+    $("#busqueda-personalizado").hide();
+    $("#boton-filtro").click(function () {
+        $("#busqueda-personalizado").toggle();
+    });
+</script>

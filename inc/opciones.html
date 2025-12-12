@@ -1,0 +1,48 @@
+<div id="icono-opciones">
+    <img src="img/opciones.png" alt="Opciones" width="30">
+</div>
+<div class="menu-flotante" id="listado-opciones">
+    <div class="btn-group-vertical">
+        <button class="btn btn-light" id="nuevaVivienda"><img src="img/vivienda.png" width="35"><p>Nueva Vivienda</p></button>
+        <button class="btn btn-light" id="nuevoPropietario"><img src="img/propietario.png" width="35"><p>Nuevo Propietario</p></button>
+        <button class="btn btn-light" id="nuevoInquilino"><img src="img/inquilino.png" width="35"><p>Nuevo Inquilino</p></button>
+        <button class="btn btn-light" id="nuevoAdministrador"><img src="img/administrador.png" width="35"><p>Nuevo Administrador</p></button>
+        <button class="btn btn-light" id="informes"><img src="img/informe.png" width="35"><p>Informes</p></button>
+    </div>
+</div>
+
+<script>
+    
+    $("#listado-opciones").toggle();
+    $("#icono-opciones").click(function () {
+        $("#listado-opciones").toggle();
+    });
+    $("#nuevoAdministrador").click(function(){
+       tercero_id = "";
+       nuevoUsuario = "administrador";
+       $("#contenido").children().remove();
+       $("#contenido").load("inc/usuario.html");
+       $("#listado-opciones").toggle();
+    });
+    $("#nuevoPropietario").click(function(){
+       tercero_id = ""; 
+       nuevoUsuario = "propietario";
+       $("#contenido").children().remove();
+       $("#contenido").load("inc/usuario.html");
+       $("#listado-opciones").toggle();
+    });
+    $("#nuevoInquilino").click(function(){
+       tercero_id = ""; 
+       nuevoUsuario = "inquilino";
+       $("#contenido").children().remove();
+       $("#contenido").load("inc/usuario.html");
+       $("#listado-opciones").toggle();
+    });
+    $("#nuevaVivienda").click(function(){
+       vivienda_id = ""; 
+       nuevaVivienda = 1; 
+       $("#contenido").children().remove();
+       $("#contenido").load("inc/vivienda.html");
+       $("#listado-opciones").toggle();
+    });
+</script>

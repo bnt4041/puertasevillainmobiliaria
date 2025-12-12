@@ -1,0 +1,77 @@
+<div id="listado-vivienda"></div>
+
+<button type="button" class="btn btn-success">EXCEL</button>
+<script>
+    var table = new Tabulator("#listado-vivienda", {
+            data:listadoVivienda,      //load row data from array
+            layout:"fitColumns",      //fit columns to width of table
+            initialSort:[             //set the initial sort order of the data
+                {column:"direccion", dir:"asc"},
+            ],
+            columns:[                 //define the table columns
+                {title:"nombre", field:"direccion", cellClick:function(e, cell){
+                        vivienda_id = cell.getRow().getData().id;
+                        urlMain = "inc/vivienda/vivienda-principal.html";
+                        pestana = "pestana-principal-vivienda";
+                        linkLogin("inc/vivienda/opciones-vivienda.html","inc/vivienda/menu-vivienda.html","inc/vivienda/vivienda-principal.html");        
+                    }},
+                {title:"propietario", field:"propietario", 
+                        cellClick:function(e, cell){
+                        var valorCelda = cell.getRow().getData().propietario_id;
+                        vivienda_id="";
+                        tercero_id=valorCelda;
+                        pestana = "pestana-principal-propietario";
+                        urlMain = "inc/usuario/usuario-principal.html";
+                        ventanaActual['url'] = "inc/usuario/usuario-principal.html";
+                        ventanaActual['contenedor'] = "main";
+                        linkLogin("inc/propietario/opciones-propietario.html","inc/propietario/menu-propietario.html","inc/usuario/usuario-principal.html");
+                    }
+                },
+                {title:"Estado", field:"estado", hozAlign: "center", width: 50, formatter: function(cell){
+                    var valor = cell.getValue();
+                    if (valor == 1){
+                        return "<i style ='color: green; font-size: 18px;' class='fas fa-check-square'></i>";
+                    }else{
+                        return "<i style ='color: red; font-size: 18px;' class='fas fa-calendar-times'></i>";
+                    }
+                }
+                },
+                {title:"Ocupada", field:"ffin", hozAlign: "center", width: 150, formatter: function(cell){
+                    var valor = cell.getValue();
+                    var vigente = cell.getRow().getData().vigente;
+                    if (valor == null || vigente == '0'){
+                        return "libre";
+                    }else{
+                        var fecha = new Date(valor); //asi se obtiene datos de un row/celda
+                        return fecha.toLocaleDateString();
+                    }
+                },
+                }
+                    
+            ],     
+});
+
+if(filtro == "ok"){
+    var hoy = new Date;
+    hoy = Date.now();
+    var antesHoy = new Date(hoy + (15 * 24 * 60 * 60 * 1000));
+    table.setFilter(
+        [
+        {field: "ffin",type:"<", value: fechaISO(antesHoy)},
+        {field: "vigente",type:"=", value: '1'},
+        ]
+    );
+    filtro = "";
+}else if (filtro == "propietario"){
+    table.setFilter(
+        [
+        {field: "propietario_id",type:"=", value: tercero_id},
+        ]
+    );
+    filtro == "";
+}else{
+    filtro = "";
+}
+
+
+</script>

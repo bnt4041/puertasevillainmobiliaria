@@ -1,0 +1,189 @@
+<br>
+<h5>Manteniminento e incidencias Propietario</h5><hr>
+
+<div id='tablaMantenimiento'>
+</div>
+<br>
+<div id="acciones-mantenimiento">
+    <div class="row">
+    <div class="col-10">
+        <div class="alert alert-info avisoPropietario" role="alert">
+            Para editar, tienes que hacerlo desde la vivienda!
+        </div>
+    </div>
+    <div class="col-2">    
+    <button class="btn btn-outline-success" id="expExcelmantProp">Excel</button>
+    <button class="btn btn-outline-danger" id="expPDFmantProp">PDF</button>
+    </div>
+</div>
+<br> 
+
+<script>
+ //CONSULTA BASE    
+ var mant = queryMYSQL("SELECT * FROM mantenimiento LEFT JOIN vivienda ON mantenimiento.idVivienda = vivienda.id WHERE vivienda.propietario_id ="+tercero_id,1);
+    var salida = new Array;
+for(var nFila in mant){
+    var contenido = new Array;
+    for(var clave in mant[nFila]){
+        switch (clave){
+            case "estado":
+                if (mant[nFila][clave] == "1"){
+                    contenido[clave] = "Cerrado";
+                }else{
+                    contenido[clave] = "Tramitándose";
+                }
+            break; 
+
+            default:
+                contenido[clave] = mant[nFila][clave];
+            break;   
+        }
+       
+    };
+    salida.push(contenido);
+}
+    
+              
+            // Filtro Fechas
+            var minMaxFilterEditor = function (cell, onRendered, success, cancel, editorParams) {
+
+                var end;
+                var hoy = new Date();
+                var fecha = hoy.getFullYear() + '-' + (hoy.getMonth() + 1) + '-' + hoy.getDate();
+                var container = document.createElement("span");
+
+                //create and style inputs
+                var start = document.createElement("input");
+                start.setAttribute("type", "date");
+                start.setAttribute("placeholder", "Min");
+                start.setAttribute("min", "1990-01-01");
+                start.setAttribute("max", fecha);
+                start.style.padding = "4px";
+                start.style.width = "50%";
+                start.style.boxSizing = "border-box";
+
+                start.value = cell.getValue();
+
+                function buildValues() {
+                    success({
+                        start: start.value,
+                        end: end.value,
+                    });
+                }
+
+                function keypress(e) {
+                    if (e.keyCode == 13) {
+                        buildValues();
+                    }
+
+                    if (e.keyCode == 27) {
+                        cancel();
+                    }
+                }
+
+                end = start.cloneNode();
+                end.setAttribute("placeholder", "Max");
+
+                start.addEventListener("change", buildValues);
+                start.addEventListener("blur", buildValues);
+                start.addEventListener("keydown", keypress);
+
+                end.addEventListener("change", buildValues);
+                end.addEventListener("blur", buildValues);
+                end.addEventListener("keydown", keypress);
+
+
+                container.appendChild(start);
+                container.appendChild(end);
+
+                return container;
+            }
+
+//custom max min filter function
+            function minMaxFilterFunction(headerValue, rowValue, rowData, filterParams) {
+                //headerValue - the value of the header filter element
+                //rowValue - the value of the column in this row
+                //rowData - the data for the row being filtered
+                //filterParams - params object passed to the headerFilterFuncParams property
+
+                if (rowValue) {
+                    if (headerValue.start != "") {
+                        if (headerValue.end != "") {
+                            return rowValue >= headerValue.start && rowValue <= headerValue.end;
+                        } else {
+                            return rowValue >= headerValue.start;
+                        }
+                    } else {
+                        if (headerValue.end != "") {
+                            return rowValue <= headerValue.end;
+                        }
+                    }
+                }
+
+                return true; //must return a boolean, true if it passes the filter.
+            }
+
+            var table = new Tabulator("#tablaMantenimiento", {
+                data: salida,
+                locale: "es",
+                layout: "fitColumns",
+                responsiveLayout: "hide",
+                tooltips: true,
+                addRowPos: "top",
+                history: true,
+                paginationSize: 10,
+                movableColumns: true,
+                headerFilterPlaceholder: "Filtrado...", //set column header placeholder text
+                resizableRows: true,
+                initialSort: [
+                    {column: "fecha", dir: "desc"},
+                ],
+                pagination: "local",
+                rowFormatter: function (row) {
+                    var data = row.getData();
+                    if (data.estado == "Tramitándose") {
+                        row.getElement().style.backgroundColor = "#eecaca";
+                    }
+                },
+                columns: [
+                    {title: "Fecha", field: "fecha", hozAlign: "left", editor: false, width: 250,
+                        headerFilter: minMaxFilterEditor, headerFilterFunc: minMaxFilterFunction, headerFilterLiveFilter: false,
+                        formatter: function (cell, formatterParams) { //celda calculada
+                            var fecha = new Date(cell.getValue()); //asi se obtiene datos de un row/celda
+                            return fecha.toLocaleDateString();
+                        }, },
+                    {title: "Concepto", field: "concepto", hozAlign: "left", editor: false, headerFilter: "input"},
+                    {title: "Descripción", field: "descripcion", hozAlign: "left", editor: false, headerFilter: "input"},
+                    {title: "Observaciones", field: "observaciones", hozAlign: "left", editor: false, headerFilter: "input"},
+                    {title: "Estado", field: "estado", hozAlign: "left", editor: false, width: 150, headerFilter: "input"},
+                    {title: "Vivienda", field: "direccion", hozAlign: "left", editor: false, headerFilter: "input",
+                    },
+                    {title: "Doc", hozAlign: "center", width: 50, formatter: function () {
+                            return "<img src='img/link.jpg' width=20 alt='link'>";
+                        },
+                        cellClick: function (e, cell) {
+                            var valorid = cell.getRow().getData().id; //asi se obtiene datos de un row/celda
+                            tercero_id = "";
+                            contratoId = "";
+                            facturaId = "";
+                            rmaId = valorid;
+                            console.log("rmaId");
+                            emergenteForm("inc/documentos.html");
+                        }
+                    }
+                ],
+            });
+
+            $("#expExcelmantProp").click(function () {
+                table.download("xlsx", "lista.xlsx", {sheetName: "Contratos"});
+            });
+
+            $("#expPDFmantProp").click(function () {
+                table.download("pdf", "listado.pdf", {
+                    orientation: "portrait",
+                    title: "Listado Contratos de " + consultaID("vivienda", vivienda_id, "landscape")})
+            });
+
+            eliminaspam();
+
+</script>

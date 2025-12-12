@@ -1,0 +1,160 @@
+<div id="cm" class="container">
+    <div class="row">
+        <div class="col-12">
+            <h5>Viviendas Activas</h5>
+            <hr>
+            <div id="tablaVivienda"></div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <h5>Informes Generados</h5>
+            <hr>
+            <div id="tablaInforme"></div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    esperaAlert();
+    // VARIABLES GLOBALES
+    var hoy = new Date;
+    hoy = Date.now();
+    var antesHoy = new Date(hoy + (15 * 24 * 60 * 60 * 1000));
+    var antesHoy = antesHoy.getFullYear() + "-" + (parseInt(antesHoy.getMonth()) + 1) + "-" + antesHoy.getDate();
+    console.log(antesHoy);
+    var alarmaInquilino = queryMYSQL("SELECT COUNT(id) FROM contratoUsuario WHERE ffin < '"+antesHoy+"' AND vigente = 1",0);
+    var alarmaFactura = selectMYSQL("COUNT(id)", "facturaProp", "pagada = 0");
+    var alarmaContabilidad = selectMYSQL("COUNT(id)", "contabilidad", "estado = 0", 0);
+    var alarmaRma = selectMYSQL("COUNT(id)", "mantenimiento", "estado = 0");
+    var facturaPendiente = queryMYSQL("select sum(importe),concat(nombre,' ',apellido1,' ',apellido2) from facturaProp,tercero where facturaProp.propietario_id = tercero.id and facturaProp.pagada = 0 group by facturaProp.propietario_id", 1);
+    var rmaPendiente = queryMYSQL("select count(mantenimiento.id), direccion from mantenimiento,vivienda where mantenimiento.idVivienda = vivienda.id and mantenimiento.estado = 0 group by mantenimiento.idVivienda", 1);
+    var contaPendiente = queryMYSQL("select sum(contabilidad.importe), direccion from contabilidad,vivienda where contabilidad.idVivienda = vivienda.id and contabilidad.estado = 0 group by contabilidad.idVivienda", 1);
+    var logDatos = queryMYSQL("SELECT * FROM log order by cts desc LIMIT 10", 1);
+
+    //DISPLAY
+    $(".datosAlarma").empty();
+
+    // Facturas Pendientes
+    if (alarmaFactura < 5) {
+        $("#iFactura").append("<p style='color:green'>" + alarmaFactura + "</p>");
+    } else {
+        $("#iFactura").append("<p style='color:red'>" + alarmaFactura + "</p>");
+    }
+    Morris.Bar({
+        element: 'facturaPendientesGrafico',
+        data: facturaPendiente,
+        xkey: '1',
+        ykeys: '0',
+        labels: ["Importe", "Propietario"]
+    });
+    $("#iFactura").click(function(){
+        filtro = "ok";
+        tercero_id = "";
+        vivienda_id = "";
+        urlMain = "inc/vivienda/contrato/listado-facturas.html";
+        linkLogin("inc/opciones.html","inc/vivienda/contrato/cabecera-facturas.html","inc/vivienda/contrato/listado-facturas.html");
+    });
+
+    // Rmas Pendientes
+    if (alarmaRma < 1) {
+        $("#irma").append("<p style='color:green'>" + alarmaRma + "</p>");
+    } else {
+        $("#irma").append("<p style='color:red'>" + alarmaRma + "</p>");
+    }
+    Morris.Bar({
+        element: 'rmaPendientesGrafico',
+        data: rmaPendiente,
+        xkey: '1',
+        ykeys: '0',
+        labels: ["Incidencias Abiertas", "Vivienda"]
+    });
+
+    $("#irma").click(function(){
+        filtro = "ok";
+        tercero_id = "";
+        vivienda_id = "";
+        urlMain = "inc/vivienda/mantenimiento/front/rolAdministrador/index.html";
+        linkLogin("inc/opciones.html","inc/cabecera-mantenimiento.html","inc/vivienda/mantenimiento/front/rolAdministrador/index.html");
+    });
+
+    //Contratos Pendientes
+
+    $("#icontrato").append("<p style='color:blue'>" + alarmaInquilino + "</p>");
+        //datos
+    var contratosVigentes = queryMYSQL("SELECT COUNT(id) FROM contratoUsuario WHERE vigente = 1",0);
+    var totalViviendas = queryMYSQL("SELECT COUNT(id) FROM vivienda WHERE estado = 1",0);
+        //donut
+
+    Morris.Donut({
+        element: "contratoGrafico",
+        data: [
+                {label: "Ocupadas", value: contratosVigentes},
+                {label: "Libres", value: totalViviendas-contratosVigentes}
+        ]
+    });
+    
+    $("#icontrato").click(function(){
+        filtro = "ok";
+        tercero_id = "";
+        vivienda_id = "";
+        listadoviviendas(); //login.js
+        esperaAlert();
+        setTimeout(
+               // carga
+               'eliminaspam();linkLogin("inc/opciones.html","inc/vivienda/cabecera-listado-vivienda.html","inc/vivienda/listado-vivienda.html")',
+               500
+               );
+    });
+
+    //Contratos Pendientes
+
+    $("#iconta").append("<p style='color:red'>" + alarmaContabilidad + "</p>");
+
+    Morris.Bar({
+        element: 'contaPendientesGrafico',
+        data: contaPendiente,
+        xkey: '1',
+        ykeys: '0',
+        labels: ["nº", "Vivienda"]
+    });
+
+    $("#iconta").click(function(){
+        filtro = "ok";
+        tercero_id = "";
+        vivienda_id = "";
+        urlMain = "inc/vivienda/contabilidad/front/rolAdministrador/index.html";
+        linkLogin("inc/opciones.html","inc/cabecera-gastos.html","inc/vivienda/contabilidad/front/rolAdministrador/index.html");
+    });
+
+    //tabla log
+
+    var log = new Tabulator("#log", {
+        data: logDatos, //assign data to table
+        layout: "fitColumns",
+        columns: [
+            {
+                title: "Fecha", field: "CTS", hozAlign: "left", width: "100",
+                formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue();
+                            var fechaCorta = valor.split(" ");
+                            var fecha = new Date(fechaCorta[0]);
+                            //console.log(fechaCorta);
+                            return fecha.toLocaleDateString();
+                            //return valor;
+                        },
+            },
+            {
+                title: "Tipo", field: "tipo", hozAlign: "left", width:"200"
+                
+            },
+            {
+                title: "Descripción", field: "descripcion", hozAlign: "left"
+            }
+        ]
+    }
+    );
+    eliminaspam();
+
+</script>

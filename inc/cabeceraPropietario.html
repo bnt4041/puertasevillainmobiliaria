@@ -1,0 +1,111 @@
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="#"><img src="img/firma-correo.png" width="200"></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menu-principal" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-principal">
+                <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="login.html" id="inicio-menu">Inicio <span class="sr-only">Inicio</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-listado-vivienda">Viviendas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-documentos">Documentos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-informes">Informes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-factura">Facturas/Recibos</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav" style="margin-right: 80px;">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="nombre-usuario" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false"><div id="nombre-logado"></div></a>
+                    <div class="dropdown-menu mr-auto">
+                        <a class="dropdown-item" href="#!" id="datos">Tus Datos</a>
+                        <a class="dropdown-item" href="#!" id="deslogar">Desconectar</a>
+                    </div>
+                </li>
+                </ul>
+            </div>
+        </nav>
+
+<script>
+    vivienda_id = "";
+    $.ajax({
+        url: "servidor/servidor.php",
+        method: "POST",
+        data: {
+            verNombre: "ok",
+        },
+        method: "POST",
+        beforeSend: function () {
+            resString = "";
+            esperaAlert();
+        },
+        error: function () {
+            avisoindex("No se puede conectar al Servidor");
+        },
+        success: function (respuesta) {
+            resString = respuesta;
+            console.log(resString);
+        },
+        complete: function () {
+            eliminaspam();
+           $("#nombre-logado").children().remove(); 
+           $("#nombre-logado").append("<span>"+resString+"</span>");
+        }
+    });
+    //ACCIONES
+    $("#inicio").click(function(){
+        window.location.href = dominio;
+        //Cambiar acciones de nuevo
+    });
+    
+    $("#deslogar").click(function(){
+        deslogar();
+    });
+    
+    $("#menu-listado-vivienda").click(function(){
+       filtro = "propietario"; 
+       listadoviviendas(); //login.js
+       esperaAlert();
+       setTimeout(
+               // carga
+               'eliminaspam();linkLogin("inc/vacio.html","inc/vivienda/cabecera-listado-vivienda.html","inc/vivienda/listado-vivienda.html")',
+               500
+               );
+       
+    });
+    
+    $("#menu-informes").click(function(){
+        urlMain = "inc/propietario/informePropietario.html";
+        pestana = "pestana-informes-propietario";
+        linkLogin("inc/vacio.html","inc/rolPropietario/tituloGeneral.html","inc/rolPropietario/informes.html");
+    });
+
+    $("#menu-documentos").click(function(){
+        urlMain = "inc/documentos.html";
+        vivienda_id = "";
+        linkLogin("inc/vacio.html","inc/rolPropietario/tituloGeneral.html","inc/documentos.html");
+    });
+
+    $("#datos").click(function(){
+        urlMain = "inc/vivienda/listado-vivienda.html";
+        vivienda_id = "";
+        tercero_id = usuarioID();
+        linkLogin("inc/vacio.html","inc/usuario/menu-usuario.html","inc/usuario/usuario-principal.html");
+    });
+
+    $("#menu-factura").click(function(){
+        urlMain = "inc/rolPropietario/facturaPropietario.html";
+        vivienda_id = "";
+        linkLogin("inc/vacio.html","inc/rolPropietario/tituloGeneral.html","inc/rolPropietario/facturaPropietario.html");
+    });
+
+    
+    
+</script>

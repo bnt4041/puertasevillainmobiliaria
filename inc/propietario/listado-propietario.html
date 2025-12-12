@@ -1,0 +1,55 @@
+<div id="listado-propietario"></div>
+
+<script>
+    var propietarios = selectMYSQL("`id`,CONCAT(`nombre`,' ',`apellido1`,' ',`apellido2`) as 'NOMBRE', telefono", "tercero", "`rol_id` = 2", 1);
+    // var viviendas= selectMYSQL("propietario_id","vivienda","`propietario_id` =".propietarios['id'],1);
+    var table = new Tabulator("#listado-propietario", {
+        data: propietarios,      //load row data from array
+        layout: "fitColumns",      //fit columns to width of table
+
+        columns: [                 //define the table columns
+            {
+                title: "Numero de Viviendas", field: "id", with: "40px", sorter:"number", bottomCalc:"avg", bottomCalcParams:{precision:0}, formatter:function(cell, formatterParams, onRendered){
+                    var valor = cell.getValue();
+                    var viviendas = queryMYSQL("SELECT COUNT(vivienda.id) as 'numerovivienda' FROM vivienda WHERE vivienda.propietario_id = "+valor,1);
+                    return viviendas[0]['numerovivienda']; //return the contents of the cell;
+                },
+                 cellClick: function (e, cell) {
+                    var valorCelda = cell.getValue();
+                    tercero_id = valorCelda;
+                    pestana = "pestana-principal-propietario";
+                    ventanaActual['url'] = "inc/usuario/usuario-principal.html";
+                    ventanaActual['contenedor'] = "main";
+                    urlMain = "inc/usuario/usuario-principal.html";
+                    linkLogin("inc/propietario/opciones-propietario.html", "inc/propietario/menu-propietario.html", "inc/usuario/usuario-principal.html");
+                }
+            },
+            {
+                title: "nombre", field: "NOMBRE",bottomCalc:"count", bottomCalcParams:{precision:0}, cellClick: function (e, cell) {
+                    var valorCelda = cell.getRow().getData().id;
+                    tercero_id = valorCelda;
+                    urlMain = "inc/usuario/usuario-principal.html";
+                    pestana = "pestana-principal-propietario";
+                    ventanaActual['url'] = "inc/usuario/usuario-principal.html";
+                    ventanaActual['contenedor'] = "main";
+                    linkLogin("inc/propietario/opciones-propietario.html", "inc/propietario/menu-propietario.html", "inc/usuario/usuario-principal.html");
+
+
+
+                }
+            },
+            {
+                title: "telefono", field: "telefono", with: "60px", cellClick: function (e, cell) {
+                    var valorCelda = cell.getRow().getData().id;
+                    tercero_id = valorCelda;
+                    urlMain = "inc/usuario/usuario-principal.html";
+                    pestana = "pestana-principal-propietario";
+                    ventanaActual['url'] = "inc/usuario/usuario-principal.html";
+                    ventanaActual['contenedor'] = "main";
+                    linkLogin("inc/propietario/opciones-propietario.html", "inc/propietario/menu-propietario.html", "inc/usuario/usuario-principal.html");
+
+                }
+            }]
+    }
+    );
+</script>

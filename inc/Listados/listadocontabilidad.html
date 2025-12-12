@@ -1,0 +1,73 @@
+<div id="listado-contabilidad"></div>
+
+<script>
+/*
+ CARGAR TABLAS DE DE CONTABILIDAD
+ */
+
+ esperaAlert();
+
+ var contabilidad= selectMYSQL("SELECT contabilidad.id, contabilidad.descripcion,vivienda.direccion FROM contabilidad INNER JOIN vivienda ON contabilidad.idVivienda = vivienda.id ;");
+
+
+/*
+ CARGAR TABLAS DE LAS FACTURAS DE CONTABILIDAD
+ */
+
+
+
+function cargarConta() {
+    esperaAlert();
+    contaId = "";
+   
+            $("#tablaContabilidad").empty();
+            
+            //custom max min filter function
+            function minMaxFilterFunction(headerValue, rowValue, rowData, filterParams) {
+                //headerValue - the value of the header filter element
+                //rowValue - the value of the column in this row
+                //rowData - the data for the row being filtered
+                //filterParams - params object passed to the headerFilterFuncParams property
+
+                if (rowValue) {
+                    if (headerValue.start != "") {
+                        if (headerValue.end != "") {
+                            return rowValue >= headerValue.start && rowValue <= headerValue.end;
+                        } else {
+                            return rowValue >= headerValue.start;
+                        }
+                    } else {
+                        if (headerValue.end != "") {
+                            return rowValue <= headerValue.end;
+                        }
+                    }
+                }
+
+                return true; //must return a boolean, true if it passes the filter.
+            }
+
+            ////// TABLA
+
+            var tableContabilidad = new Tabulator("#listado-contabilidad", {
+                data:contabilidad,      //load row data from array
+                height: "300px",
+                width: "33%",
+                layout:"fitColumns",      //fit columns to width of table
+                initialSort:[             //set the initial sort order of the data
+            {column:"id", dir:"asc"},
+        ],
+                 columns: [
+                   
+                    {title: "ID", field: "id", hozAlign: "center", editor: "input", width: 150,
+                        headerFilter: minMaxFilterEditor, headerFilterFunc: minMaxFilterFunction, headerFilterLiveFilter: false,
+                        formatter: function (cell, formatterParams) { //celda calculada
+                            var fecha = new Date(cell.getValue());
+                            return fecha.toLocaleDateString();
+                        }},
+                    {title: "Descripción", field: "descripcion", hozAlign: "left", editor: false, headerFilter: "input"},
+                    {title: "Vivienda", field: "direccion", hozAlign: "left", width: 250, editor: false, headerFilter: "input"},
+                    
+                ],
+            });
+        }
+</script>

@@ -1,0 +1,44 @@
+<div id="icono-alarma">
+    <div id="alarmaKo">
+        <img src="img/alarma-ko.gif" alt="Alarma" width="40">
+    </div>
+    <div id="alarmaOk">
+        <img src="img/alarma-ok.gif" alt="Alarma" width="40">
+    </div>
+    
+</div>
+<div class="menu-flotante" id="listado-alarmas">
+    <div id="contratos-pendientes">
+        <h5>Contratos pendientes</h5><hr>
+        <div class="alert alert-danger" role="alert">
+            <strong><div id="boxAlarmaContratos"></div> </strong> Contratos pendientes de vencer
+        </div>
+    </div>
+    <div id="facturas-pendientes">
+        <h5>Facturas pendientes de cobro</h5><hr>
+        <div class="alert alert-danger" role="alert">
+            <strong><div id="boxAlarmaFacturas"></div> </strong> Facturas pendientes
+        </div>
+    </div>
+    <div id="contabilidad-pendientes">
+        <h5>Apuntes contables pendientes de cobroRR</h5><hr>
+        <div class="alert alert-danger" role="alert">
+            <strong><div id="boxAlarmaContabilidad"></div> </strong> Facturas pendientes
+        </div>
+    </div>
+     
+    <div id="intervenciones-pendientes">
+        <h5>Intervenciones</h5><hr>
+        <div class="alert alert-success" role="alert">
+            <strong><div id="boxAlarmaIntervenciones"></div></strong> Mantenimientos Pendientes
+        </div>
+    </div>
+    
+</div>
+
+<script>
+    $("#listado-alarmas").toggle();
+    $("#icono-alarma").click(function () {
+        $("#listado-alarmas").toggle();
+    });
+</script>

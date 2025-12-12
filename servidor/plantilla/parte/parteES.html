@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>plantilla</title>
+  <style type="text/css">
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+
+    body {
+      font-family: 'Century', sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <table style="width: 100%">
+    <tr>
+      <td style="width: 33%;">
+      <img src="https://www.gd3globalservices.com/assets/images/logo-cabecera.png" alt="logo" style="width: 30%">
+      </td>
+      <td style="width: 33%;">
+        <div style="text-align: center;"><h1>INFORME DE SALIDA GD3</h1></div>
+      </td>
+      <td>
+        DIRECCIÓN: <br>${direccionInquilino}<br>
+        FECHA: <br>${fecha}<br>
+      </td> 
+      </tr>
+  </table>
+  <hr style="color: orange;"> <br>
+  <table style="width: 100%;">
+      <tr>
+        <td colspan="5" style="text-align:center; background-color: darkgreen; color:white">GENERAL</td>
+      </tr>
+      <tr>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">COPIA DE LLAVES</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${llaves}</td>
+        <td style="width:6%"></td>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">LIMPIEZA</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${limpieza}</td>
+      </tr>
+      <tr>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">PAREDES</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${paredes}</td>
+        <td style="width:6%"></td>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">FUMIGACIÓN</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${fumigacion}</td>
+      </tr>
+      <tr>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">CUADRO ELÉCTRICO</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${cgbt}</td>
+        <td style="width:6%"></td>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">AGUA</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${agua}</td>
+      </tr>
+      <tr>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">CONTADORES</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${contadores}</td>
+        <td style="width:6%"></td>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">ANTENA TV</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${antena}</td>
+      </tr>
+      <tr>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">SUELO</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${suelo}</td>
+        <td style="width:6%"></td>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">TENDEDERO</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${tendedero}</td>
+      </tr>
+      <tr>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);">BUZÓN</td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${buzon}</td>
+        <td style="width:6%"></td>
+        <td style="width: 35%;background-color: rgb(181, 179, 179);"></td>
+        <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;"></td>
+      </tr>
+      <tr>
+        <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">OBS</td>
+      </tr>
+      <tr>
+        <td colspan="5" style="text-align:center; background-color: rgb(250, 248, 248)">${obsGeneral}</td>
+      </tr>
+      <tr>
+        <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">FOTOGRAFIAS</td>
+      </tr>
+      <tr>
+        <td colspan="5" style="text-align:center;">${fotosGeneral}</td>
+      </tr>
+  </table>
+  <hr>
+  <table style="width: 100%;">
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: darkgreen; color:white">SALÓN</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">ELECTRICIDAD</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${electSalon}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">PUERTA</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${puertaSalon}</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">VENTANAS</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${ventanaSalon}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLES (Sofá)</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${sofaSalon}</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLES (Mesa)</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${mesaSalon}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLES (3 sillas)</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${sillasSalon}</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">A/A</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${aaSalon}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLE TV</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${tvSalon}</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">OBS</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: rgb(250, 248, 248)">${obsSalon}</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">FOTOGRAFIAS</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center;">${fotosSalon}</td>
+    </tr>
+</table>
+<hr>
+  <table style="width: 100%;">
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: darkgreen; color:white">COCINA</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">ELECTRICIDAD</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${elecCocina}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">PUERTA</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${puertaCocina}</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">VENTANAS</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${ventanaCocina}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">TUBERÍAS</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${tuberiaCocina}</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLES (Muebles y encimera)</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${muebleCocina}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">VITROCERÁMICA</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${vitroCocina}</td>
+    </tr>
+    <tr>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">LAVADORA</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${lavadoraCocina}</td>
+      <td style="width:6%"></td>
+      <td style="width: 35%;background-color: rgb(181, 179, 179);">FRIGORIFICO</td>
+      <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${frigoCocina}</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">OBS</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: rgb(250, 248, 248)">${obsCocina}</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">FOTOGRAFIAS</td>
+    </tr>
+    <tr>
+      <td colspan="5" style="text-align:center;">${fotosCocina}</td>
+    </tr>
+</table>
+
+
+<table style="width: 100%;">
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: darkgreen; color:white">BAÑO</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">ELECTRICIDAD</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${elecAseo}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">PUERTA</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${puertaAseo}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">VENTANA/AS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${ventanaAseo}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">TUBERIAS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${tuberiaAseo}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">SANITARIOS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">-------</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">DUCHAS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${duchaAseo}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">LAVABO</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${lavaboAseo}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">BATER</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${baterAseo}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">BIDE</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${bideAseo}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">TERMO</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${termoAseo}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">LAVADORA</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${lavadoraAseo}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);"></td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;"></td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">OBS</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: rgb(250, 248, 248)">${obsAseo}</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">FOTOGRAFIAS</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center;">${fotosAseo}</td>
+  </tr>
+</table>
+
+<table style="width: 100%;">
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: darkgreen; color:white">HABITACION 1</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">ELECTRICIDAD</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${elecHab}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">PUERTA</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${puertaHab}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">VENTANA/AS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${ventanaHab}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLES (Muebles)</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${camaHab}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">SOMIERS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${camaHab}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">ROPERO</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${roperoHab}</td>
+  </tr>
+
+</table>
+
+<table style="width: 100%;">
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: darkgreen; color:white">HABITACION 2</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">ELECTRICIDAD</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${electHab2}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">PUERTA</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${puertaHab2}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">VENTANA/AS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${ventanaHab2}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLES (Muebles)</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${camaHab2}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">SOMIERS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${camaHab2}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">ROPERO</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${ropHab2}</td>
+  </tr>
+
+</table>
+<table style="width: 100%;">
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: darkgreen; color:white">HABITACION 3</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">ELECTRICIDAD</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${elecHab3}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">PUERTA</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${puertaHab3}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">VENTANA/AS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${ventanaHab3}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">MUEBLES (Muebles)</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${camaHab3}</td>
+  </tr>
+  <tr>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">SOMIERS</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${camaHab3}</td>
+    <td style="width:6%"></td>
+    <td style="width: 35%;background-color: rgb(181, 179, 179);">ROPERO</td>
+    <td style="width: 17%;background-color: rgb(250, 248, 248);text-align: right;">${roperoHab3}</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">OBS</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: rgb(250, 248, 248)">${obsHab}</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center;">${fotosHabit}</td>
+  </tr>
+</table>
+  <div>
+    <div style="float: left;">        
+    <ul type="5">
+        <li><u style="color: green;">EXTRAS:</u></li>
+          </ul>
+        <p>-TRASTERO:${trastero}<br><br>
+         -PATIO:${patio}<br><br>
+         -TERRAZA:${terraza}<br><br>
+        </div>
+        </p>
+  </div>
+
+  <!-- TablaCostes -->
+  <div id="TablaCostes">
+    ${datoscoste}
+  </div>
+
+  <br>
+  <h3>IMPORTE VENTA: ${venta} €</h3>
+
+
+  <table style="width: 100%;">
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: rgb(181, 179, 179);">OBS</td>
+  </tr>
+  <tr>
+    <td colspan="5" style="text-align:center; background-color: rgb(250, 248, 248)">${obsOtros}</td>
+  </tr>
+</table>
+<br><br><br><br><br><br><br><br><br><br>
+<hr>
+  
+<div id="observaciones"
+style="width: 100%; height: 100px; background-color: #FDEBD0;">
+<table style='width: 100%; border-style: solid; font-size: 25px;'>
+  <tr>
+    <td style='width: 100%; font-size: 40px;'><h5>CONFIRMACIÓN PARTE</h5></td>
+  </tr>
+  <tr>
+    <td style='width: 50%; font-size: 40px;'>Firma: ${firmante}
+      <br> 
+      <img src="${firma}" alt="" width="380px">
+    </td>
+    <td style='width: 50%; font-size: 40px;text-align: center;'>
+      <p>
+      </p>
+    </td>
+  </tr>
+  </tr>
+</table>
+</div>
+
+  
+</body>
+
+</html>

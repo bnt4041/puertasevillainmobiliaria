@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<!-- Cabecera del pdf -->
+<head>
+    <!-- jQuery library -->
+<script src="js/jquery.min.js"></script>
+
+<!-- jsPDF library -->
+<script src="js/jsPDF/dist/jspdf.min.js"></script>
+
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>Plantilla Contrato a Inquilinos</title>
+  <style type="text/css">
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+  </style>
+</head>
+<!-- Cuerpo de la plantilla para el pdf -->
+<body>
+
+<div id="content"></div>
+  <div>
+    <h3 style="text-align: center;">CONTRATO DE ARRENDAMIENTO DE VIVIENDA</h3>
+    <br>
+    <p>En Sevilla, ${finicio}</p>
+    <br>
+    <h4 id="Encabezados" style="text-align: center;">Reunidos</h4>
+    <p>
+        De una parte, y como ARRENDADOR, D/Dña ${nombrePropietario} mayor de edad, domiciliado/a en C/ Arroyo 87, y con NIF nº  ${nifPropietario}. A efectos de comunicaciones, como complemento al domicilio indicado, señala como correo electrónico info@puertasevillainmobiliaria.com, y el siguiente número de teléfono: 633 812 649
+    </p>
+    <br>
+    ${representacion}
+    <br>
+    <br>
+    <p>
+        De otra parte, y como ARRENDATARIO, D/Dña ${nombreInquilino}, mayor de edad, domiciliado en ${direccionInquilino}, y con NIF nº ${nifInquilino}. A efectos de comunicaciones, además de la vivienda que es objeto de este contrato,  señala como el siguiente número de teléfono: ${telefonoInquilino}  
+    </p>
+    <br>
+    ${aval}
+    <br>
+    <br>
+    <h4 id="Encabezados" style="text-align: center;"><b>Intervienen</b></h4>
+    <p>Todas las partes en su propio nombre y representación.</p>
+    <p>Ambas partes se reconocen la capacidad legalmente necesaria para el otorgamiento del presente contrato de arrendamiento, y a tal efecto,</p>
+    <br>
+    <br>
+    <h4 id="Encabezados" style="text-align: center;"> <b>Exponen</b> </h4>
+    <p>
+        1º.Que D/Dña ${nombrePropietario}, es propietario de la vivienda sita en ${direccion}, con una superficie aproximada de ${m2} m2 útiles. La vivienda contiene el mobilirario que se indica en el inventario adjunto. La vivienda se encuentra en la actualidad libre de ocupantes
+    </p>
+    <br>
+    <p>
+        2º. Que teniendo interés D/Dña ${nombreInquilino} en habilitar la vivienda en calidad de arrendatario y el arrendador en arrendar la vivienda, ambas partes acuerdan la celebración del presente CONTRATO DE ARRENDAMIENTO DE VIVIENDA, y ello conforme a las siguientes:
+    </p>
+    <br>
+    <br>
+    <br>
+    <h4 id="Encabezados" style="text-align: center ;"><b> C L Á U S U L A S </b></h4>
+    <br>
+    <p>
+        <b>PRIMERA.-</b>El arrendamiento se establece por un plazo de UN AÑO, a contar desde el dia ${finicio} De acuerdo con la legislación vigente la 0firma de este contrato, el arrendatario tendrá la faculta de su renovación anual hasta que el arrendamiento alcance la duración de 5 años; no habrá lugar a dicha renovación si el arrendatario notificase por escrito la renuncia con al menos 30 días de antelación a la finalización del plazo pactado o cualquiera de sus prórrogas.
+    </p>
+    <p>
+        Una vez finalizado el plazo máximo, llegada la fecha de vencimiento del contrato o de cualquiera de sus prórrogas, y una vez transcurrido el periodo de prórroga obligatoria, si no existe comunicación de alguna de las partes en la que se establezca la voluntad de no renovarlo, se prorrogará el contrato durante tres años más, con lo que se dota al inquilino de una mayor estabilidad que deja de estar expuesto a la prórroga anual establecida en 2013. 
+    </p>
+    <br>
+    <p>
+        <b>SEGUNDA.-</b> Expresamente se pacta un periodo mínimo de validez del contrato de seis meses. El incumplimiento de
+         dicho plazo por el arrendatario dará lugar a una indemnización dineraria equivalente al periodo de renta que falte por
+          cumplir para llegar al periodo mínimo pactado. Pasado el periodo mínimo, el arrendatario podrá desistir en todo momento
+           del contrato siempre que realice un preaviso con treinta días de antelación.
+    </p>
+    <p>
+        Realizado el preaviso con la antelación pactada, queda convenido el pago por el arrendatario que desiste de una
+        indemnización, en concepto de perjuicios para el propietario, equivalente a un mes de renta por cada año de contrato
+        que reste por cumplir. Los períodos de tiempo inferiores al año darán lugar a la parte proporcional de la indemnización.
+        En el caso de que no se hubiese realizado dicho preaviso en el tiempo convenido, la indemnización a pagar al arrendador
+        se verá incrementada en la cantidad equivalente a un mes de renta  
+    </p>
+    <br>
+    <p>
+        <b>TERCERA.-</b> Como precio del arrendamiento, se fija como renta anual la cantidad de ${pagoAnual} euros, pagadera
+        mensualmente por meses anticipados de ${importe} euros, dentro de los cinco primeros días de cada mes. El precio del
+        arrendamiento incluye los gastos generales del inmueble, servicios, tributos, cargas y demás responsabilidades no susceptibles
+        de individualización, pero no así los gastos por servicios con que cuenta la vivienda arrendada y que se individualicen mediante
+        aparatos contadores, que serán de cuenta exclusiva del arrendatario. Queda expresamente convenido que la tasa municipal anual de 
+        basuras sea por cuenta del ARRENDATARIO.
+    </p>
+    <p>
+        La renta se actualizará anualmente, en la fecha en que se cumpla cada año de vigencia de contrato, conforme a la variación del Índice
+        General Nacional de Precios al Consumo (el IPC general) en el período de los 12 meses anteriores a la fecha de celebración
+        (o de ocupación si esta fue posterior) del contrato. Para la primera actualización se toma como mes de referencia el último índice
+        publicado a la fecha de celebración del contrato. Las sucesivas actualizaciones a partir de la primera se realizarán sobre la renta
+        anteriormente actualizada. La renta actualizada será exigible al arrendatario a partir del mes siguiente a aquel en que la parte
+        interesada lo notifique a la otra parte por escrito, expresando el porcentaje de alteración aplicado.
+  
+    </p>
+    <br>
+    <br>
+    <p>
+        <b>CUARTA.-</b> El pago se realizará mediante ingreso en metálico o transferencia bancaria a favor del Arrendador en la cuenta que
+        a nombre de éste último y con el nº ${cuenta} .Dicho pago se acreditará de manera suficiente mediante el oportuno resguardo del ingreso
+        o transferencia realizados, sin necesidad de expedir recibo alguno por parte del arrendador. 
+    </p>
+    <br>
+    <p>
+        <b>QUINTA.-</b> La falta de pago y el retraso en el pago de la renta y en el resto de cantidades debidas se consideran causas expresas
+        de resolución del presente contrato, salvo pacto contrario. El arrendatario se obliga en tal caso a restituir inmediatamente el inmueble
+        al arrendador. Expresamente se acuerda que la renta adeudada y no satisfecha generará un interés de demora anual equivalente al interés 
+        legal del dinero más dos puntos. Todos los gastos derivados de una reclamación judicial o extrajudicial por incumplimiento serán por cuenta
+        de la parte deudora.
+    </p>
+    <p>
+        El impago de una sola mensualidad de la renta en los plazos estipulados dará derecho al arrendador a resolver el contrato e 
+        iniciar el correspondiente desahucio por impago de rentas, siendo por cuenta del arrendatario los gastos que estas acciones
+        originen. La demanda podrá ser instada a partir del día 10 del mes en que el arrendatario hubiera impagado dicha mensualidad.
+    </p> 
+    <br>   
+    <p>
+        <b>SEXTA.-</b> El arrendatario no podrá realizar en la vivienda obras que modifiquen su configuración o la de cualquiera de sus
+        accesorios, o que provoquen una disminución de la estabilidad o seguridad de la misma, sin el permiso de la parte arrendadora
+        expresado por escrito. La contravención de esta cláusula será causa de resolución del presente contrato y el arrendador podrá
+        exigir la reposición de las cosas al estado anterior. Las obras autorizadas se realizarán a expensas del arrendatario y,
+        al término del contrato, quedarán a beneficio de la propiedad sin generar derecho a indemnización alguna. Todas las reparaciones
+        y obras que hayan de realizarse en la vivienda como consecuencia del uso ordinario de la vivienda serán por cuenta del arrendatario
+        salvo las que legalmente le correspondan al arrendador. Este está obligado a realizar, sin derecho a elevar por ello la renta,
+        todas las reparaciones que sean necesarias para conservar la vivienda en condiciones de habitabilidad, salvo que aquellas sean 
+        consecuencia de un deterioro imputable al arrendatario, sus dependientes o visitantes, por acción, omisión o negligencia.
+    </p>
+    <p>
+        La realización por el arrendador de obras de mejora transcurridos tres años de duración del contrato le dará derecho a elevar la
+        renta anual en la cuantía que resulte de aplicar al capital invertido en la mejora el tipo de interés legal del dinero en el momento
+        de la terminación de las obras incrementado en tres puntos, sin que pueda exceder el aumento del veinte por ciento de la renta vigente
+        en aquel momento.
+    </p>
+    <br>
+  
+    <p>
+        <b>SÉPTIMA.-</b>OBLIGACIONES DEL ARRENDATARIO
+    </p>
+    <br>
+    <p>
+        El arrendatario se compromete y obliga expresamente a:  
+    </p>
+    <p>
+        a) que en la vivienda no se realicen actividades de tipo industrial o actividades molestas, insalubres, nocivas o peligrosas; 
+    </p>
+    <p>
+        b) no ceder ni subarrendar la vivienda sin el permiso expreso por escrito del arrendador; 
+    </p>
+    <p>
+        c) se prohíbe la tenencia de animales peligrosos en el piso, salvo previo permiso expreso por escrito del arrendador.  
+    </p>
+    <p>
+        d) Comunicar a la propiedad o al Administrador de Fincas, en el plazo de veinticuatro horas, cualquier incidencia o desperfecto hallado en el interior de la vivienda.  
+    </p>
+    <p>
+        e) A permitir el acceso en la vivienda a la propiedad, su Administrador, y a los operarios o industriales mandados por cualquiera de ambos, para la realización, inspección y comprobación de cualquier clase de obras o reparaciones que afecten al inmueble. 
+    </p>
+    <p>
+        f) A cumplir en todo momento las Normas Estatutarias Reglamentarias y los acuerdos de la Comunidad de Propietarios tenga establecidas o establezcan, en orden a la utilización de los servicios, elementos comunes y buen régimen de convivencia.  
+    </p>
+    <p>
+        g) A sufragar las pequeñas reparaciones que exija el desgaste por el uso ordinario de la vivienda, así como el deterioro de cuya reparación se trate, sea imputable al arrendatario.  
+    </p>
+    <br>
+    <p>
+       OBLIGACIONES DE LA ARRENDEDORA.-
+    </p>
+    <p>
+        El arrendatario se compromete y obliga expresamente a:
+    </p>
+    <p>
+        a) La devolución de la fianza a la parte arrendataria, según lo dispuesto en el pacto decimocuarto. 
+    </p>
+    <p>
+        b) A comunicar al arrendatario la actualización de la renta anual conforme al I.P.C., acompañando Certificación del Instituto Nacional
+        de Estadística acreditativa de la variación del citado Índice.
+    </p>
+    <p>
+        c) A la reparación y/o sustitución de los servicios comunes que dejaren de funcionar.  
+    </p>
+    <br>
+    <p>
+        La contravención de cualquiera de estas obligaciones, constatada por el arrendador, constituirá causa de resolución del contrato,
+        al igual que el resto de causas de resolución previstas en la ley o en el presente contrato  
+    </p>
+    <br>
+    <p>
+        <b>OCTAVA.-</b>En el momento de la firma de este este contrato, el Arrendatario hace entrega del importe de una mensualidad de renta,
+        ${importe} euros, en concepto de fianza legal. La fianza legal queda establecida en garantía de las obligaciones legales y contractuales
+        del arrendatario. El arrendador se compromete a realizar el depósito de la fianza legal según la normativa autonómica aplicable,
+        y entregará copia del resguardo de dicho depósito al arrendatario, a petición de éste.
+    </p>
+    <br>
+    <p>
+        En este acto a parte de la fianza, entrega el arrendatario/a la cantidad de ${importe} euros en concepto de la renta del mes ${mes} y los pagos se realizaran como bien se menciona anteriormente los cinco primero días del mes.
+    </p>
+    <br>
+    <br>
+    <br>
+    <p>
+        <b>NOVENA.-</b> El arrendatario reconoce la veracidad y certeza del inventario que del mobiliario de la vivienda se relaciona al final del contrato,
+        y se compromete a devolver la posesión de la vivienda y conviene la afección de la fianza que se entrega en el acto de la firma como garantia
+        del cumplimiento de esta obligación, y ademas se compromete el arrendatario a entregar al propietario el importe de los daños causados que sobrepasan
+        esta cuantía
+    </p>
+    <br>
+    <p>
+        SUMINISTROS.- La adquisición, conservación, reparación o sustitución de los contadores de suministros y el importe del consumo,
+        son de cuenta y cargo exclusivo del arrendatario. El inmueble se alquila en el estado actual de las acometidas generales y ramales
+        o líneas existentes correspondientes al mismo, para los suministros de los que está dotado el inmueble. El arrendatario podrá concertar
+        con las respectivas compañías suministradoras todos o algunos de los suministros de que está dotado el inmueble, con total indemnidad
+        de la propiedad y del administrador. Si se hubiere de efectuar alguna modificación, en las instalaciones particulares del inmueble arrendado,
+        su costo será íntegramente a cargo del arrendatario, caso de que le interese y desee continuar con el suministro de que se trata,
+        pero previamente deberá someter a la propiedad, para su aprobación, el informe y proyecto de las variaciones que en cada caso deban 
+        realizarse, exigidas por la respectiva compañía suministradora
+    </p>
+    <br>
+    <p>
+        Queda exenta la propiedad de toda la responsabilidad por la falta de cualquier momento
+    </p>
+    <br>
+    <p>
+        En particular, el arrendatario se compromete a facilitar, al término del contrato, los trámites para modificar la titularidad
+        de los suministros, respondiendo de los daños que puede generar al arrendador, por ejemplo por dar de baja alguno de los contratos
+        sin el acuerdo escrito del arrendador
+    </p>
+    <br>
+    <p>
+        En caso de que el ARRENDATARIO diera de baja alguno de los suministros de agua o electricidad, una vez finalizado el contrato, se penalizará con 400 euros, que podrán detraerse de la fianza.
+    </p>
+    <br>
+    <br>
+    <br>
+    <p>
+        <b>DÉCIMA.-</b>En caso de venta de la vivienda arrendada, las partes acuerdan la renuncia por parte del arrendatario al derecho
+        de adquisición preferente, de acuerdo con la previsión establecida en el artículo 25.8 de la Ley de Arrendamientos Urbanos.
+        El arrendador se compromete a comunicar al arrendatario su intención de vender la vivienda con una antelación mínima de treinta días
+        a la fecha de formalización del contrato de compraventa. Realizada la venta, en el caso de que el presente contrato no haya sido
+        inscrito en el Registro de la Propiedad por iniciativa de una de las partes, el arrendamiento podrá extinguirse a voluntad del
+        comprador. En ese caso el arrendatario deberá abandonar la vivienda en el plazo de tres meses a contar desde que el adquirente le
+        notifique fehacientemente su propósito. Para este supuesto, las partes fijan como indemnización por daños y perjuicios, que el
+        vendedor deberá pagar al arrendatario, la suma equivalente a un mes de renta por cada año que quede de contrato, o la cantidad 
+        proporcional para periodos inferiores al año.
+    </p>
+    <br>
+    <p>
+        <b>UNDÉCIMA.-</b> REGULACION.- El presente contrato se otorga conforme a lo establecido en la Ley 29/1994 de 24 de noviembre,
+        de Arrendamientos Urbanos, modificada por la Ley 4/2013 de 5 de junio, y por lo pactado en el presente contrato. Con carácter
+        supletorio es de aplicación lo dispuesto al efecto por el Código Civil.
+
+    </p>
+    <p>
+        Se adjuntan fotografías de la vivienda a los efectos de dejar constancia del estado del inmueble en el momento del arriendo.  
+    </p>
+    <p>
+        El arrendatario declara recibir la vivienda en buen estado de conservación y en buenas condiciones de habitabilidad y se obliga a conservarla en perfecto estado.
+    </p>
+    <br>
+    <p>
+        <b>DUODÉCIMA.-</b>CAUSAS DE TERMINACIÓN DEL ARRIENDO.- Serán causas de terminación del presente contrato de arrendamiento de vivienda,
+        además de las legalmente establecidas y de las previstas en este contrato, las que expresamente se mencionan a continuación:
+    </p>
+    <p>
+        a) La falta de pago de una mensualidad, así como de las cantidades que, según contrato, corresponda satisfacer a la parte arrendataria.
+        <br>
+        b) La falta de pago del importe de la fianza.
+        <br>
+        c) Cuando en la vivienda arrendada no se destine al uso establecido en el objeto de este contrato, y que es la vivienda habitual y permanente del arrendatario.
+        <br>
+        d) El incumplimiento por ambas partes de las obligaciones que se asumen en este contrato, de acuerdo con lo dispuesto en el artículo 1.124 del Código Civil, y en especial el incumplimiento por parte de la parte arrendataria de cualquiera de las obligaciones asumidas en el pacto Octavo del presente contrato.
+        <br>
+        e) La necesidad del ARRENDADOR de ocupar la vivienda arrendada a partir del primer año de celebración del contrato, para destinarla a vivienda permanente para sí o sus familiares en primer grado de consanguinidad o por adopción o para su cónyuge en los supuestos de sentencia firme de separación, divorcio o nulidad matrimonial (art. 9.3 Ley arrendamientos Urbanos). Dicha comunicación deberá hacerse con al menos dos meses de antelación a la fecha en la que la vivienda se vaya a necesitar y el arrendatario estará obligado a entregar la finca arrendada en dicho plazo si las partes no llegan a un acuerdo distinto.
+        <br>
+        f) En caso de haberse pactado entre las partes el reemplazo total o parcial de la obligación del pago de la renta por el compromiso del arrendatario de reformar o rehabilitar el inmueble.
+        g) Cuando la vivienda arrendada no se destine al satisfacer las necesidades de vivienda del arrendatario, o en la misma se lleven a cabo actividades nocivas, molestas, peligrosas, insalubres o ilícitas.
+        <br>
+        h) Por causar molestias a los vecinos, y por haber requerido la presencia policial o de guardia urbana en al menos dos ocasiones por molestias a los vecinos ya sea por ruido, olores o conductas inapropiadas.
+    </p>
+    <br>
+    <p>
+        <b>DECIMOTERCERA.- Clausulas adicionales.</b> Se considera las siguientes clausulas adicionales a tener en cuenta en dicho contrato
+    </p>
+    <p>
+       <i>Clausulas Inclusivas</i>
+       <br>
+       ${incluye}
+       <i>Clausulas exclusivas</i>
+       <br>
+       ${excluye} 
+    </p>
+    <br>
+    <br>
+    <p>
+        <b>DECIMOCUARTA.-</b> .- JURISDICCION.- Las partes se someten a los Juzgados y Tribunales de Sevilla y los superiores que le correspondan.
+    </p>
+    <p>
+        -NOTIFICACIONES
+        <br>
+        <br>
+        14.1 Todas las notificaciones, requerimientos, peticiones y otras comunicaciones que hayan de efectuarse en relación con el presente Contrato deberán realizarse por escrito
+        <br>
+        y se entenderá que han sido debidamente recibidas cuando hayan sido entregadas en mano o bien remitidas por correo certificado a las direciones que figuran en el encabezamiento del presente Contrato, o a las direcciones que cualquiera de las Partes comunique a la otra por escrito en la forma prevista en esta cláusula.
+        <br>
+        <br>
+        14.2 Asimismo, y a fin de facilitar las comunicaciones entre las partes se designan las siguientes direciones de correo electrónico, siempre que se garantice la autenticidad de la comunicación y de su contenido y quede constancia fehaciente de la remisión y recepción íntegras y del momento en que se hicieron.
+        <br>
+        <br>
+        <b>Por el arrendatario : </b>
+        <br>
+        -Mail: ${emailInquilino}
+        <br>
+        -Número de teléfono: ${telefonoInquilino} 
+        <br>
+        <b>Por el arrendador:</b>
+        <br>
+        -Mail:info@puertasevillainmobiliaria.com
+        <br>
+        -Número de teléfono: 633812649
+    </p>
+    <p>
+        ACEPTACIÓN.- Las partes aceptan el presente contrato asi como sus correspondientes anexos y sus efectos jurídicos y se compromenten a su cumplimientos de buena fe.
+        <br>
+        En prueba de total conformidad, las partes firman el presente contrato, que extiende por duplicado, en el lugar y fecha arriba indicados
+    </p>
+    <p>
+        Firma( )
+        <br>
+        </p>
+        <table style="width: 100%;text-align: center;"><tr><td><h5>Arrendador</h5></td><td><h5>Arrendatario</h5></td></tr></table>
+            
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <h4 id="Encabezados" style="text-align: center;page-break-before:always;"><b> INVENTARIO QUE ACOMPAÑA AL CONTRATO DE ARRENDAMIENTO </b></h4>
+    <p>
+        De la vivienda sita en ${direccion}, firmado ${finicio}, entre D/Dña. ${nombrePropietario}, como arrendador y D/Dña. ${nombreInquilino}, como arrendatario.
+        <br>
+        ${inventario}
+        <br>
+        <br>
+        Y en prueba de conformidad, firman el presente a un solo efecto en el lugar y fecha del contrato anexo.
+
+    </p>
+    <p>
+        
+      <table style="width: 100%;text-align: center;"><tr><td><h5>Firma del arrendador.</h5></td><td><h5>Firma del arrendatario.</h5></td></tr></table>
+       
+    </p>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+    <h4 id="Encabezados"><b>Mandato para cambio de suministros</b></h4>
+    <p>
+        D.  ${nombreInquilino}, con DNI  ${nifInquilino}  , en calidad de MANDANTE, por medio del presente documento, DECLARA:
+        <br>
+        <br>
+        I. Que confiere MANDATO CON REPRESENTACIÓN a favor de PUERTA SEVILLA INMOBILIARIA (en adelante la “Inmobiliaria”), con domicilio en, calle PINZONES nº 2, C.P. 41008, quien actuará en calidad de MANDATARIO para la realización de las acciones expresamente recogidas en este documento.
+       <br>
+       <br>
+        II. Que el presente MANDATO, se confiere de forma amplia para realizar todos los trámites necesarios para el cambio de los suministros de luz, gas, agua e internet del inmueble titularidad del MANDANTE sito en, ${direccion}, lo cual se llevará a cabo a través de la empresa RUNUP BUSINESS, S.L. cuyo nombre comercial es QLIP.
+        <br>
+        <br>
+        III. Que el presente MANDATO se confiere para su actuación ante todos los órganos y entidades que resulten competentes en relación con los trámites descritos en el apartado precedente.
+        <br>
+        <br>
+        IV. Que declara bajo su responsabilidad que ha comunicado y entregado la información veraz y auténtica para efectuar los servicios solicitados correctamente.
+        <br>
+        <br>
+        V. Que el presente MANDATO mantendrá su vigencia mientras no sea expresamente revocado y comunicada fehacientemente su revocación al MANDATARIO.
+        <br>
+        <br>
+
+        Fdo. EL MANDANTE
+        <br>
+        <br>
+        <br>
+        Acepto el MANDATO conferido y me obligo a cumplirlo de conformidad con las instrucciones del MANDANTE, y declaro bajo mi responsabilidad que los documentos recibidos del MANDANTE son verificados en cuanto a la corrección de los datos contenidos en los mismos.
+        <br>
+        Fdo. EL MANDATARIO (la Inmobiliaria)
+        <br>
+        <br>
+        <br>
+        <br>
+    </p>
+    <p style="font-size: 10px;">
+      Los datos personales facilitados en el presente documento serán tratados por RUNUP BUSINESS, S.L. en su calidad de responsable del tratamiento para poder prestar al MANDANTE los servicios solicitados para el cambio de los suministros. Los datos facilitados podrán ser cedidos o comunicados a las empresas externas suministradoras de agua, luz, electricidad, internet, etc. para poder realizar los cambios de titularidad. La base legítima para el tratamiento de los datos recogidos en el presente documento reside en la ejecución de las medidas contractuales. RUNUP BUSINESS, S.L. cuenta con la colaboración de terceros proveedores de servicios que podrán tener acceso a sus datos personales y que tratarán los referidos datos en nombre y por cuenta de RUNUP BUSINESS, S.L., como consecuencia de su prestación de servicios. En determinados supuestos, los destinatarios mencionados anteriormente pueden estar situados fuera del Espacio Económico Europeo (EEE). En estos casos, RUNUP BUSINESS, S.L. exige a dichos destinatarios el cumplimiento de las garantías necesarias en materia de protección de datos personales, por ejemplo, mediante las cláusulas contractuales tipo, salvo en aquellos casos en los que la Comisión Europea haya determinado que el país donde se encuentra el destinatario ofrece un nivel adecuado de protección de los datos personales, o la transferencia pueda basarse en alguna de las excepciones previstas en la normativa. El MANDANTE puede obtener una copia de las medidas adoptadas por RUNUP BUSINESS, S.L. en el marco de transferencias internacionales de datos personales, así como ejercitar los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de los mismos, mediante escrito dirigido a nuestro delegado de protección de datos dpo@qlip.es. Asimismo, en el caso de que lo estime oportuno, podrá presentar una reclamación ante la Agencia Española de Protección de Datos.
+    </p>
+  </div>
+</div>
+<div id="elementH"></div>
+
+<script>
+    var doc = new jsPDF();
+    var elementHTML = $('#content').html();
+    var specialElementHandlers = {
+    '#elementH': function (element, renderer) {
+        return true;
+    }
+};
+doc.fromHTML(elementHTML, 15, 15, {
+    'width': 170,
+    'elementHandlers': specialElementHandlers
+});
+
+doc.save('files/PlantillaContratoInquilinoPDF');
+</script>
+  

@@ -1,0 +1,22 @@
+<div id="icono-opciones">
+    <img src="img/propietario.png" alt="Opciones" width="30">
+</div>
+<div class="menu-flotante" id="listado-opciones">
+    <div class="btn-group-vertical">
+        <button class="btn btn-light" id="nuevoDocumennto"><img src="img/documento.png" width="35"><p>Nuevo Documento</p></button>
+        <button class="btn btn-light" id="nuevoPropietario"><img src="img/propietario.png" width="35"><p>Nuevo Propietario</p></button>
+        <button class="btn btn-light" id="informes"><img src="img/informe.png" width="35"><p>Informes</p></button>
+    </div>
+</div>
+
+<script>
+    $("#listado-opciones").toggle();
+    $("#icono-opciones").click(function () {
+        $("#listado-opciones").toggle();
+    });
+    $("#nuevoPropietario").click(function(){
+       nuevoUsuario = "propietario";
+       emergenteForm("inc/usuario/usuario-principal.html");
+       $("#listado-opciones").toggle();
+    });
+</script>

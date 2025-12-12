@@ -1,0 +1,152 @@
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <a class="navbar-brand" href="#"><img src="img/firma-correo.png" width="200"></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menu-principal" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu-principal">
+                <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="login.html" id="inicio-menu">Inicio <span class="sr-only">Inicio</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-usuario">Usuarios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-propietario">Propietarios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-listado-vivienda">Viviendas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="menu-gastos">Gastos e Ingresos</a>
+                    </li>
+                    <li class="nav-item"> 
+                        <a class="nav-link" href="#" id="menu-mantenimiento">Mantenimientos e Incidencias</a>
+                    </li>
+                    <!-- <li class="nav-item"> 
+                        <a class="nav-link" href="#" id="menu-facturas"><b>Facturas Morriña</b></a>
+                    </li> -->
+                    <li class="nav-item"> 
+                        <a class="nav-link" href="#" id="menu-documentos">Documentos</a>
+                    </li>
+                    <li class="nav-item"> 
+                        <a class="nav-link" href="#" id="menu-config">Ajustes</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav" style="margin-right: 80px;">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="nombre-usuario" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false"><div id="nombre-logado"></div></a>
+                    <div class="dropdown-menu mr-auto">
+                        <a class="dropdown-item" href="#!" id="datos">Tus Datos</a>
+                        <a class="dropdown-item" href="#!" id="deslogar">Desconectar</a>
+                    </div>
+                </li>
+                </ul>
+            </div>
+        </nav>
+
+<script>
+    tercero_id = "";
+    vivienda_id = "";
+    $.ajax({
+        url: "servidor/servidor.php",
+        method: "POST",
+        data: {
+            verNombre: "ok",
+        },
+        method: "POST",
+        beforeSend: function () {
+            resString = "";
+            esperaAlert();
+        },
+        error: function () {
+            avisoindex("No se puede conectar al Servidor");
+        },
+        success: function (respuesta) {
+            resString = respuesta;
+            console.log(resString);
+        },
+        complete: function () {
+            eliminaspam();
+           $("#nombre-logado").children().remove(); 
+           $("#nombre-logado").append("<span>"+resString+"</span>");
+        }
+    });
+    //ACCIONES
+    $("#inicio").click(function(){
+        window.location.href = dominio;
+        //Cambiar acciones de nuevo
+    });
+    
+    $("#deslogar").click(function(){
+        deslogar();
+    });
+    
+    $("#menu-listado-vivienda").click(function(){
+       listadoviviendas(); //login.js
+       esperaAlert();
+       setTimeout(
+               // carga
+               'eliminaspam();linkLogin("inc/opciones.html","inc/vivienda/cabecera-listado-vivienda.html","inc/vivienda/listado-vivienda.html")',
+               500
+               );
+       
+    });
+    $("#menu-config").click(function(){
+        tercero_id = "";
+        vivienda_id = "";
+        urlMain = "inc/config.html";
+        linkLogin("inc/opciones.html","inc/cabecera-ajustes.html","inc/config.html");
+    });
+    
+    $("#menu-propietario").click(function(){
+        tercero_id = "";
+        vivienda_id = "";
+        urlMain = "inc/propietario/listado-propietario.html";
+        linkLogin("inc/propietario/opciones-propietario.html","inc/propietario/cabecera-listado-propietario.html","inc/propietario/listado-propietario.html");
+    });
+    $("#menu-mantenimiento").click(function(){
+        tercero_id = "";
+        vivienda_id = "";
+        urlMain = "inc/vivienda/mantenimiento/front/rolAdministrador/index.html";
+        linkLogin("inc/opciones.html","inc/cabecera-mantenimiento.html","inc/vivienda/mantenimiento/front/rolAdministrador/index.html");
+    });
+    
+    $("#menu-gastos").click(function(){
+        esperaAlert();
+        tercero_id = "";
+        vivienda_id = "";
+        urlMain = "inc/cabecera-gastos.html","inc/vivienda/contabilidad/front/rolAdministrador/index.html";
+        linkLogin("inc/opciones.html","inc/cabecera-gastos.html","inc/vivienda/contabilidad/front/rolAdministrador/index.html");
+    });
+    
+    $("#menu-usuario").click(function(){
+        urlMain = "inc/usuario/listado-usuario.html";
+        vivienda_id = "";
+        tercero_id = "";
+        linkLogin("inc/opciones.html","inc/cabecera-usuario.html","inc/usuario/listado-usuario.html");
+    });
+    
+    $("#menu-facturas").click(function(){
+        urlMain = "inc/vivienda/contrato/listado-facturas.html";
+        vivienda_id = "";
+        tercero_id = "";
+        linkLogin("inc/opciones.html","inc/vivienda/contrato/cabecera-facturas.html","inc/vivienda/contrato/listado-facturas.html");
+    });
+
+    $("#menu-documentos").click(function(){
+        urlMain = "inc/documentoPrincipal.html";
+        vivienda_id = "";
+        tercero_id = "";
+        linkLogin("inc/opciones.html","inc/tituloDocumentos.html","inc/documentoPrincipal.html");
+    });
+
+    $("#datos").click(function(){
+        urlMain = "inc/vivienda/contrato/listado-facturas.html";
+        vivienda_id = "";
+        tercero_id = usuarioID();
+        linkLogin("inc/opciones.html","inc/usuario/menu-usuario.html","inc/usuario/usuario-principal.html");
+    });
+    
+    
+</script>

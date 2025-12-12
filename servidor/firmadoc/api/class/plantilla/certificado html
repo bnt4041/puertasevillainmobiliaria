@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificado de Validez</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&display=swap');
+
+        body {
+            font-family: 'Hedvig Letters Serif', sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <img src="https://media.licdn.com/dms/image/C4D12AQGKLgpphD-Nrw/article-cover_image-shrink_600_2000/0/1592831654250?e=2147483647&v=beta&t=sV4SdetzqniwLbaUsvf8kZ2ol1as_0DBfsq74PhIfIU" alt="Logo eIDAS">
+    <h1>CERTIFICADO DE VALIDEZ DE DOCUMENTO PDF FIRMADO DIGITALMENTE</h1>
+
+    <p>El presente documento certifica que el archivo PDF adjunto ha sido firmado digitalmente de acuerdo con las disposiciones establecidas en la ley eIDAS (Reglamento (UE) Nº 910/2014 del Parlamento Europeo y del Consejo, relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior).</p>
+
+    <h2>CONDICIONES DE ACEPTACIÓN:</h2>
+
+    <ol>
+        <li><strong>Validez del Documento:</strong> Este certificado reconoce la validez del documento PDF adjunto, el cual ha sido firmado digitalmente y cumple con los requisitos legales establecidos por la ley eIDAS.</li>
+
+        <li><strong>Vencimientos:</strong> Este certificado reconoce que la validez del documento firmado digitalmente puede estar sujeta a fechas de vencimiento específicas, según lo estipulado en el propio documento o en las normativas aplicables.</li>
+
+        <li><strong>Aceptación de Condiciones:</strong> El receptor de este certificado y del documento PDF adjunto acepta las condiciones establecidas en el documento, así como cualquier término o disposición adicional expresada en el mismo.</li>
+
+        <li>
+            <strong>Ley Orgánica de Protección de Datos (LOPD) y Derechos ARCO:</strong>
+            <ul>
+                <li><strong>Protección de Datos (LOPD):</strong> El receptor también acepta y reconoce que la entidad emisora del documento PDF puede recopilar, procesar y almacenar datos personales de acuerdo con la Ley Orgánica de Protección de Datos (LOPD) y las regulaciones de privacidad aplicables.</li>
+
+                <li><strong>Derechos ARCO:</strong> El receptor tiene el derecho de ejercer los derechos de Acceso, Rectificación, Cancelación y Oposición (ARCO) en relación con sus datos personales, de conformidad con lo establecido en la LOPD.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <p>Al aceptar este certificado, el receptor confirma haber leído y entendido las condiciones de validez, vencimientos, aceptación de la LOPD y derechos ARCO, comprometiéndose a cumplir con todas las disposiciones establecidas.</p>
+
+    <p>Fecha: [Fecha de emisión del certificado]</p>
+
+    <p>Firma Digital: [Firma digital generada de acuerdo con las normativas eIDAS]</p>
+
+    <p>Este certificado es válido únicamente en su forma electrónica y no requiere de firma física.</p>
+</body>
+</html>

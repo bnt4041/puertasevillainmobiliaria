@@ -1,0 +1,775 @@
+<div class="container">
+  <div class="accordion" id="accordionPanelsStayOpenExample">
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="panelsStayOpen-headingOne">
+        <button class="accordion-button seccion" type="bu secciontton" data-bs-toggle="collapse"
+          data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+          General
+        </button>
+      </h2>
+      <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show"
+        aria-labelledby="panelsStayOpen-headingOne">
+        <div class="accordion-body">
+            <h5 class="Encabezado" style="background-color: gold;">GENERAL</h5>
+            <div class="form-group row">
+              <label for="llaves" class="col-4 col-form-label">Copia de llaves</label>
+              <div class="col-8">
+                <select id="llaves" name="llaves" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select" class="col-4 col-form-label">Limpieza</label>
+              <div class="col-8">
+                <select id="limpieza" name="limpieza" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select3" class="col-4 col-form-label">Paredes</label>
+              <div class="col-8">
+                <select id="paredes" name="paredes" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select2" class="col-4 col-form-label">Fumigación</label>
+              <div class="col-8">
+                <select id="fumigacion" name="fumigacion" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select4" class="col-4 col-form-label">Cuadro electrico</label>
+              <div class="col-8">
+                <select id="cgbt" name="cgbt" class="form-select">
+                  <option value="funciona">Funciona</option>
+                  <option value="nofunciona">No funciona</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select5" class="col-4 col-form-label">Agua</label>
+              <div class="col-8">
+                <select id="agua" name="agua" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select6" class="col-4 col-form-label">Contadores</label>
+              <div class="col-8">
+                <select id="contadores" name="contadores" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select7" class="col-4 col-form-label">Antena TV</label>
+              <div class="col-8">
+                <select id="antena" name="antena" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select8" class="col-4 col-form-label">Suelo</label>
+              <div class="col-8">
+                <select id="suelo" name="suelo" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select9" class="col-4 col-form-label">Tendedero</label>
+              <div class="col-8">
+                <select id="tendedero" name="tendedero" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <label for="select10" class="col-4 col-form-label">Buzón</label>
+              <div class="col-8">
+                <select id="buzon" name="buzon" class="form-select">
+                  <option value="si">Si</option>
+                  <option value="no">No</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group row">
+              <div class="col-12">
+                <label for="textarea" class="col-4 col-form-label">Observaciones</label>
+                <textarea id="obsGeneral" name="obsGeneral" cols="40" rows="5" class="form-control"></textarea>
+              </div>
+            </div>
+
+            <h5 for="text1" class="Encabezado" style="background-color: gold;">AÑADIR FOTOS</h5>
+            <div id="FGENGeneral">
+              <div id="FGENInput">
+                <div id="FGEN1Div">
+                  <div class="file-loading">
+                    <input class="foto" id="FGEN1" name="FGEN1" type="file">
+                  </div>
+                </div>
+              </div>
+              <div class="card text-center p-5" onClick="addFotoES('FGEN')">
+                <i class="bi bi-plus-circle-dotted" style="font-size:25px"></i>
+              </div>
+            </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="panelsStayOpen-headingTwo">
+          <button class="accordion-button collapsed seccion" type="button" data-bs-toggle="collapse"
+            data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false"
+            aria-controls="panelsStayOpen-collapseTwo">
+            Salon
+          </button>
+        </h2>
+        <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse"
+          aria-labelledby="panelsStayOpen-headingTwo">
+          <div class="accordion-body">
+              <h5 class="Encabezado" style="background-color: gold;">SALON</h5>
+              <div class="form-group row">
+                <label for="electSalon" class="col-4 col-form-label">Electricidad</label>
+                <div class="col-8">
+                  <select id="electSalon" name="electSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="select" class="col-4 col-form-label">Puerta</label>
+                <div class="col-8">
+                  <select id="puertaSalon" name="puertaSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="ventanaSalon" class="col-4 col-form-label">Ventana/as</label>
+                <div class="col-8">
+                  <select id="ventanaSalon" name="ventanaSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <h6 style="background-color: #0099cc; color: white;text-align: center;">MUEBLES</h6>
+              <div class="form-group row">
+                <label for="sofaSalon" class="col-4 col-form-label">Sofa</label>
+                <div class="col-8">
+                  <select id="sofaSalon" name="sofaSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="mesaSalon" class="col-4 col-form-label">Mesa con dos</label>
+                <div class="col-8">
+                  <select id="mesaSalon" name="mesaSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="sillasSalon" class="col-4 col-form-label">Tres sillas</label>
+                <div class="col-8">
+                  <select id="sillasSalon" name="sillasSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="aaSalon" class="col-4 col-form-label">A/A</label>
+                <div class="col-8">
+                  <select id="aaSalon" name="aaSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="tvSalon" class="col-4 col-form-label">Mueble TV</label>
+                <div class="col-8">
+                  <select id="tvSalon" name="tvSalon" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <div class="col-12">
+                  <label for="textarea" class="col-4 col-form-label">Observaciones</label>
+                  <textarea id="obsSalon" name="obsSalon" cols="40" rows="5" class="form-control"></textarea>
+                </div>
+              </div>
+              <h5 for="text1" class="Encabezado" style="background-color: gold;">AÑADIR FOTOS</h5>
+              <div id="SALGeneral">
+                <div id="SALInput">
+                  <div id="SAL1Div">
+                    <div class="file-loading">
+                      <input class="foto" id="SAL1" name="SAL1" type="file">
+                    </div>
+                  </div>
+                </div>
+                <div class="card text-center p-5" onClick="addFotoES('SAL')">
+                  <i class="bi bi-plus-circle-dotted" style="font-size:25px"></i>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="panelsStayOpen-headingThree">
+          <button class="accordion-button collapsed seccion" type="button" data-bs-toggle="collapse"
+            data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false"
+            aria-controls="panelsStayOpen-collapseThree">
+            Cocina
+          </button>
+        </h2>
+        <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse"
+          aria-labelledby="panelsStayOpen-headingThree">
+          <div class="accordion-body">
+              <h5 class="Encabezado" style="background-color: gold;">COCINA</h5>
+
+              <div class="form-group row">
+                <label for="elecCocina" class="col-4 col-form-label">Electricidad</label>
+                <div class="col-8">
+                  <select id="elecCocina" name="elecCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="select" class="col-4 col-form-label">Puerta</label>
+                <div class="col-8">
+                  <select id="puertaCocina" name="puertaCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="ventanaCocina" class="col-4 col-form-label">Ventana</label>
+                <div class="col-8">
+                  <select id="ventanaCocina" name="ventanaCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="tuberiaCocina" class="col-4 col-form-label">Tuberias</label>
+                <div class="col-8">
+                  <select id="tuberiaCocina" name="tuberiaCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <h6 style="background-color: #0099cc; color: white;text-align: center;">MUEBLES</h6>
+              <div class="form-group row">
+                <label for="muebleCocina" class="col-4 col-form-label">Muebles y encimera</label>
+                <div class="col-8">
+                  <select id="muebleCocina" name="muebleCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="vitroCocina" class="col-4 col-form-label">Vitro</label>
+                <div class="col-8">
+                  <select id="vitroCocina" name="vitroCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="lavadoraCocina" class="col-4 col-form-label">Lavadora</label>
+                <div class="col-8">
+                  <select id="lavadoraCocina" name="lavadoraCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <label for="frigoCocina" class="col-4 col-form-label">Frigorifico</label>
+                <div class="col-8">
+                  <select id="frigoCocina" name="frigoCocina" class="form-select">
+                    <option value="si">Si</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group row">
+                <div class="col-12">
+                  <label for="textarea" class="col-4 col-form-label">Observaciones</label>
+                  <textarea id="obsCocina" name="obsCocina" cols="40" rows="5" class="form-control"></textarea>
+                </div>
+              </div>
+            <h5 for="text1" class="Encabezado" style="background-color: gold;">AÑADIR FOTOS</h5>
+            <div id="COCGeneral">
+              <div id="COCInput">
+                <div id="COC1Div">
+                  <div class="file-loading">
+                    <input class="foto" id="COC1" name="COC1" type="file">
+                  </div>
+                </div>
+              </div>
+              <div class="card text-center p-5" onClick="addFotoES('COC')">
+                <i class="bi bi-plus-circle-dotted" style="font-size:25px"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="panelsStayOpen-headingFour">
+            <button class="accordion-button collapsed seccion" type="button" data-bs-toggle="collapse"
+              data-bs-target="#panelsStayOpen-collapseFour" aria-expanded="false"
+              aria-controls="panelsStayOpen-collapseThree">
+              Baño
+            </button>
+          </h2>
+          <div id="panelsStayOpen-collapseFour" class="accordion-collapse collapse"
+            aria-labelledby="panelsStayOpen-headingFour">
+            <div class="accordion-body">
+                <h5 class="Encabezado" style="background-color: gold;">BAÑO</h5>
+                <div class="form-group row">
+                  <label for="elecAseo" class="col-4 col-form-label">Electricidad</label>
+                  <div class="col-8">
+                    <select id="elecAseo" name="elecAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="select" class="col-4 col-form-label">Puerta</label>
+                  <div class="col-8">
+                    <select id="puertaAseo" name="puertaAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="ventanaAseo" class="col-4 col-form-label">Ventana</label>
+                  <div class="col-8">
+                    <select id="ventanaAseo" name="ventanaAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="tuberiaAseo" class="col-4 col-form-label">Tuberias</label>
+                  <div class="col-8">
+                    <select id="tuberiaAseo" name="tuberiaAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <h6 style="background-color: #0099cc; color: white; text-align: center;">SANITARIOS</h6>
+                <div class="form-group row">
+                  <label for="duchaAseo" class="col-4 col-form-label">Duchas</label>
+                  <div class="col-8">
+                    <select id="duchaAseo" name="duchaAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="lavaboAseo" class="col-4 col-form-label">Lavabo</label>
+                  <div class="col-8">
+                    <select id="lavaboAseo" name="lavaboAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="baterAseo" class="col-4 col-form-label">Báter</label>
+                  <div class="col-8">
+                    <select id="baterAseo" name="baterAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="bideAseo" class="col-4 col-form-label">Bidé</label>
+                  <div class="col-8">
+                    <select id="bideAseo" name="bideAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="termoAseo" class="col-4 col-form-label">Termo</label>
+                  <div class="col-8">
+                    <select id="termoAseo" name="termoAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="select" class="col-4 col-form-label">Lavadora</label>
+                  <div class="col-8">
+                    <select id="lavadoraAseo" name="lavadoraAseo" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col-12">
+                    <label for="textarea" class="col-4 col-form-label">Observaciones</label>
+                    <textarea id="obsAseo" name="obsAseo" cols="40" rows="5" class="form-control"></textarea>
+                  </div>
+                </div>
+              <h5 for="text1" class="Encabezado" style="background-color: gold;">AÑADIR FOTOS</h5>
+              <div id="ASEOGeneral">
+                <div id="ASEOInput">
+                  <div id="ASEO1Div">
+                    <div class="file-loading">
+                      <input class="foto" id="ASEO1" name="ASEO1" type="file">
+                    </div>
+                  </div>
+                </div>
+                <div class="card text-center p-5" onClick="addFotoES('ASEO')">
+                  <i class="bi bi-plus-circle-dotted" style="font-size:25px"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="panelsStayOpen-headingFive">
+            <button class="accordion-button collapsed seccion" type="button" data-bs-toggle="collapse"
+              data-bs-target="#panelsStayOpen-collapseFive" aria-expanded="false"
+              aria-controls="panelsStayOpen-collapseThree">
+              Habitaciones
+            </button>
+          </h2>
+          <div id="panelsStayOpen-collapseFive" class="accordion-collapse collapse"
+            aria-labelledby="panelsStayOpen-headingFive">
+            <div class="accordion-body">
+                <h5 class="Encabezado" style="background-color: gold;">HABITACIÓN 1</h5>
+                <div class="form-group row">
+                  <label for="elecHab" class="col-4 col-form-label">Electricidad</label>
+                  <div class="col-8">
+                    <select id="elecHab" name="elecHab" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="select" class="col-4 col-form-label">Puerta</label>
+                  <div class="col-8">
+                    <select id="puertaHab" name="puertaHab" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="ventanaHab" class="col-4 col-form-label">Ventana</label>
+                  <div class="col-8">
+                    <select id="ventanaHab" name="ventanaHab" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <h6 style="background-color: #0099cc; color: white; text-align: center;">MUEBLES</h6>
+
+                <div class="form-group row">
+                  <label for="camaHab" class="col-4 col-form-label">Somiers</label>
+                  <div class="col-8">
+                    <select id="camaHab" name="camaHab" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="roperoHab" class="col-4 col-form-label">Ropero</label>
+                  <div class="col-8">
+                    <select id="roperoHab" name="roperoHab" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <h5 class="Encabezado" style="background-color: gold;">HABITACIÓN 2</h5>
+
+                <div class="form-group row">
+                  <label for="electHab2" class="col-4 col-form-label">Electricidad</label>
+                  <div class="col-8">
+                    <select id="electHab2" name="electHab2" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="select" class="col-4 col-form-label">Puerta</label>
+                  <div class="col-8">
+                    <select id="puertaHab2" name="puertaHab2" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="ventanaHab2" class="col-4 col-form-label">Ventana</label>
+                  <div class="col-8">
+                    <select id="ventanaHab2" name="ventanaHab2" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <h6 style="background-color: #0099cc; color: white; text-align: center;">MUEBLES</h6>
+
+                <div class="form-group row">
+                  <label for="camaHab2" class="col-4 col-form-label">Somiers</label>
+                  <div class="col-8">
+                    <select id="camaHab2" name="camaHab2" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="ropHab" class="col-4 col-form-label">Ropero</label>
+                  <div class="col-8">
+                    <select id="ropHab2" name="ropHab2" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <h5 class="Encabezado" style="background-color: gold;">HABITACIÓN 3</h5>
+
+                <div class="form-group row">
+                  <label for="elecHab3" class="col-4 col-form-label">Electricidad</label>
+                  <div class="col-8">
+                    <select id="elecHab3" name="elecHab3" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="select" class="col-4 col-form-label">Puerta</label>
+                  <div class="col-8">
+                    <select id="puertaHab3" name="puertaHab3" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="ventanaHab3" class="col-4 col-form-label">Ventana</label>
+                  <div class="col-8">
+                    <select id="ventanaHab3" name="ventanaHab3" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <h6 style="background-color: #0099cc; color: white; text-align: center;">MUEBLES</h6>
+
+                <div class="form-group row">
+                  <label for="camaHab3" class="col-4 col-form-label">Somiers</label>
+                  <div class="col-8">
+                    <select id="camaHab3" name="camaHab3" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="roperoHab3" class="col-4 col-form-label">Ropero</label>
+                  <div class="col-8">
+                    <select id="roperoHab3" name="roperoHab3" class="form-select">
+                      <option value="si">Si</option>
+                      <option value="no">No</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <div class="col-12">
+                    <label for="textarea" class="col-4 col-form-label">Observaciones</label>
+                    <textarea id="obsHab" name="obsHab" cols="40" rows="5" class="form-control"></textarea>
+                  </div>
+                </div>
+              <h5 for="text1" class="Encabezado" style="background-color: gold;">AÑADIR FOTOS</h5>
+              <div id="HABGeneral">
+                <div id="HABInput">
+                  <div id="HAB1Div">
+                    <div class="file-loading">
+                      <input class="foto" id="HAB1" name="HAB1" type="file">
+                    </div>
+                  </div>
+                </div>
+                <div class="card text-center p-5" onClick="addFotoES('HAB')">
+                  <i class="bi bi-plus-circle-dotted" style="font-size:25px"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="panelsStayOpen-headingSix">
+              <button class="accordion-button collapsed seccion" type="button" data-bs-toggle="collapse"
+                data-bs-target="#panelsStayOpen-collapseSix" aria-expanded="false"
+                aria-controls="panelsStayOpen-collapseThree">
+                Extras
+              </button>
+            </h2>
+            <div id="panelsStayOpen-collapseSix" class="accordion-collapse collapse"
+              aria-labelledby="panelsStayOpen-headingSix">
+              <div class="accordion-body">
+                  <h5 class="Encabezado" style="background-color: gold;">Extras</h5>
+                  <div class="form-group row">
+                    <label for="trastero" class="col-4 col-form-label">Trastero</label>
+                    <div class="col-8">
+                      <select id="trastero" name="trastero" class="form-select">
+                        <option value="si">Si</option>
+                        <option value="no">No</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="select" class="col-4 col-form-label">Patio</label>
+                    <div class="col-8">
+                      <select id="patio" name="patio" class="form-select">
+                        <option value="si">Si</option>
+                        <option value="no">No</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="terraza" class="col-4 col-form-label">Terraza</label>
+                    <div class="col-8">
+                      <select id="terraza" name="terraza" class="form-select">
+                        <option value="si">Si</option>
+                        <option value="no">No</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <div class="col-12">
+                      <label for="textarea" class="col-4 col-form-label">Observaciones</label>
+                      <textarea id="obsOtros" name="obsOtros" cols="40" rows="5" class="form-control"></textarea>
+                    </div>
+                  </div>
+                <h5 for="text1" class="Encabezado" style="background-color: gold;">AÑADIR FOTOS</h5>
+                <div id="EXTRAGeneral">
+                  <div id="EXTRAInput">
+                    <div id="EXTRA1Div">
+                      <div class="file-loading">
+                        <input class="foto" id="EXTRA1" name="EXTRA1" type="file">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card text-center p-5" onClick="addFotoES('EXTRA')">
+                    <i class="bi bi-plus-circle-dotted" style="font-size:25px"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+
+    $(".seccion").click(function () {
+      $(this).addClass("bg-warning");
+
+    });
+
+    var contFGEN = 1;
+    var contFSAL = 1;
+
+    $(".foto").fileinput({
+      overwriteInitial: true,
+      maxFileSize: 10000,
+      showClose: false,
+      showCaption: false,
+      showBrowse: false,
+      browseOnZoneClick: true,
+      removeLabel: '',
+      removeIcon: '<i class="fas fa-trash w-100"></i>',
+      removeTitle: 'elimina',
+      elErrorContainer: '#kv-avatar-errors-2',
+      msgErrorClass: 'alert alert-block alert-danger',
+      defaultPreviewContent: '<img width="80%" src="https://lh3.googleusercontent.com/EbXw8rOdYxOGdXEFjgNP8lh-YAuUxwhOAe2jhrz3sgqvPeMac6a6tHvT35V6YMbyNvkZL4R_a2hcYBrtfUhLvhf-N2X3OB9cvH4uMw=w1064-v0" alt="Your Avatar"><h6 class="text-muted">Click to select</h6>',
+      layoutTemplates: { main2: '{preview} {remove} {browse}' },
+      allowedFileExtensions: ["jpg", "png", "gif"]
+    });
+
+    function addFotoES(cont) {
+      switch (cont) {
+        case "FGEN":
+          contFGEN = contFGEN + 1;
+          fotoNum = contFGEN;
+          break;
+      }
+
+      fotoDiv = '<div id="' + cont + fotoNum + 'Div"><div class="file-loading"><input class="foto" id="' + cont + fotoNum + '" name="' + cont + fotoNum + '" type="file"></div></div>';
+      $("#" + cont + "Input").append(fotoDiv);
+      $("#" + cont + fotoNum).fileinput({
+        overwriteInitial: true,
+        maxFileSize: 10000,
+        showClose: false,
+        showCaption: false,
+        showBrowse: false,
+        browseOnZoneClick: true,
+        removeLabel: '',
+        removeIcon: '<i class="fas fa-trash w-100"></i>',
+        removeTitle: 'elimina',
+        elErrorContainer: '#kv-avatar-errors-2',
+        msgErrorClass: 'alert alert-block alert-danger',
+        defaultPreviewContent: '<img width="80%" src="https://lh3.googleusercontent.com/EbXw8rOdYxOGdXEFjgNP8lh-YAuUxwhOAe2jhrz3sgqvPeMac6a6tHvT35V6YMbyNvkZL4R_a2hcYBrtfUhLvhf-N2X3OB9cvH4uMw=w1064-v0" alt="Your Avatar"><h6 class="text-muted">Click to select</h6>',
+        layoutTemplates: { main2: '{preview} {remove} {browse}' },
+        allowedFileExtensions: ["jpg", "png", "gif"]
+      });
+
+    }
+
+  </script>

@@ -1,0 +1,115 @@
+
+<br>    
+<h5>Documentos de Pago al cliente</h5><hr>
+<div id='listadoFacturaPropietario'></div>
+<br>
+<div id="acciones-Factura">
+    <div class="row">
+    <div class="col-10">
+        <div class="alert alert-info avisoPropietario" role="alert">
+            Puede ver sus facturas o Recibos
+        </div>
+    </div>
+    <div class="col-2">    
+    <button class="btn btn-outline-success" id="expExcelListadoFactura">Excel</button>
+    <button class="btn btn-outline-danger" id="expPDFListadoFactura">PDF</button>
+    </div>
+</div>
+<br>    
+
+
+<script>
+//VARIABLES
+
+var facturas = queryMYSQL("SELECT facturaProp.*, vivienda.direccion FROM facturaProp,vivienda WHERE vivienda_id = vivienda.id AND facturaProp.propietario_id = "+tercero_id,1); 
+//DISPLAY
+
+//Titulo
+var datosTercero = registroID("tercero",tercero_id);
+$("#titulo-id").children().remove();
+$("#titulo-id").append("<h5>Propietario: " + datosTercero['nombre'] + " " + datosTercero['apellido1'] + " " + datosTercero['apellido2'] + "</h5>");
+// Tablas
+
+
+// -- CONTRATOS --
+
+
+ // -- FACTURAS -- 
+
+    var facturaTabla = new Tabulator("#listadoFacturaPropietario", {
+        data: facturas, //load row data from array
+        layout: "fitColumns", //fit columns to width of table
+
+        initialSort: [//set the initial sort order of the data
+            {column: "fecha", dir: "asc"},
+        ],
+        columns: [//define the table columns
+            {title: "Ref", field: "referencia", hozAlign: "left", width: 150},
+            {title: "Fecha", field: "fecha", hozAlign: "left", width: 150,
+                formatter: function (cell, formatterParams) { //celda calculada
+                    var fecha = cell.getValue() //asi se obtiene datos de un row/celda
+                    return "<span>"+fechaEUR(fecha)+"</span>";
+                }},
+            {title: "Descripción", field: "descripcion",
+                formatter: function (cell, formatterParams) {
+                    var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                    if (valor.length > 80) {
+                        return "<span>"+valor.substr(0, 80) + "...</span>";
+                    } else {
+                        return "<span>"+valor+"</span>";
+                    }
+                }
+            },
+            {title: "Importe", field: "importe", hozAlign: "right", width: 150,
+                formatter: function (cell, formatterParams) { //celda calculada
+                    var valor = cell.getValue() //asi se obtiene datos de un row/celda
+                    return "<span>"+EURO(valor)+"</span>";
+                }
+            },
+            {title: "PDF", hozAlign: "center", field:"id", width: 50, formatter: function () {
+                    return "<img src='img/pdf.png' width=20 alt='pdf'>";
+                },
+                cellClick: function (e, cell) {
+                    var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                    console.log(valor);
+                    var salida = "";
+                    // Llamada al Servidor
+                    $.ajax({
+                        url: "servidor/servidor.php",
+                        method: "POST",
+                        data: {
+                            pdfFactura: "ok",
+                            factura_id: valor
+                        },
+                        method: "POST",
+                                beforesend: function () {
+                                    esperaAlert();
+                                },
+                        error: function () {
+                            alert("No se puede conectar al Servidor");
+                        },
+                        success: function (respuesta) {
+                            console.log(respuesta);
+                            salida = respuesta;
+                        },
+                        complete: function () {
+                            eliminaspam();
+                            window.open("files/facturaPropietario/" + salida, "ventana1", "width=500,height=700,scrollbars=NO")
+                        }
+                    });
+                },
+            }
+        ],
+    });
+
+    $("#expExcelListadoFacturas").click(function () {
+        facturaTabla.download("xlsx", "lista.xlsx", {sheetName: "Facturas"});
+    });
+
+    $("#expPDFListadoFactura").click(function () {
+        facturaTabla.download("pdf", "data.pdf", {
+            orientation: "portrait",
+            title: "Listado Contratos de " + consultaID("vivienda", vivienda_id, "direccion")})
+    });
+
+</script>

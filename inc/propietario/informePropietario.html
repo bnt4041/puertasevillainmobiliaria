@@ -1,0 +1,433 @@
+<br>
+<h5>Informes para propietarios</h5><hr>
+<br>
+<h6>Ajustes</h6><hr>
+<div class="custom-control custom-switch">
+    <input type="checkbox" class="custom-control-input" id="autoinforme" name='autoinforme'>
+    <label class="custom-control-label" for="autoinforme">Enviar y realizar mensualmente</label>
+</div>
+
+<div class="form-group col-sm-3" id="diaSeccion">
+    <br>
+    <input type="number" class="form-control" id="dia" name='dia' min="1" max="25">
+    <label for="dia">Dia de envio (entre el 1 y 25)</label>
+</div>
+
+<div class="custom-control custom-switch">
+    <input type="checkbox" class="custom-control-input" id="mantenimiento" name='mantenimiento'>
+    <label class="custom-control-label" for="mantenimiento">con datos de Reparaciones y mantenimiento</label>
+</div>
+
+<div class="custom-control custom-switch">
+    <input type="checkbox" class="custom-control-input" id="contabilidad" name='contabilidad'>
+    <label class="custom-control-label" for="contabilidad">con datos de Gastos/ingresos</label>
+</div>
+
+<div class="custom-control custom-switch">
+    <input type="checkbox" class="custom-control-input" id="balance" name='balance'>
+    <label class="custom-control-label" for="balance">Informar de caja</label>
+</div>
+
+<div class="custom-control custom-switch">
+    <input type="checkbox" class="custom-control-input" id="facturas" name='facturas'>
+    <label class="custom-control-label" for="facturas">Documentos de pagos</label>
+</div>
+<br>
+<h6>Informes generados</h6><hr>
+<div id='informes'>
+</div>
+<br>
+<div id="acciones-informes">
+    <div class="row">
+    <div class="col-sm-1">
+        <button class="btn btn-primary" id="nuevo">Informe todas las viviendas</button>
+    </div>
+    <div class="col-sm-9">
+        <div class="alert alert-info avisoPropietario" role="alert">
+            Para editar las de vivienda, tienes que hacerlo desde el apartado de vivienda.
+        </div>
+    </div>
+    <div class="col-sm-2">    
+    <button class="btn btn-outline-success" id="ExcelinfProp">Excel</button>
+    <button class="btn btn-outline-danger" id="PDFinfProp">PDF</button>
+    </div>
+</div>
+<br> 
+
+<script>
+//DISPLAY
+var datosProp = registroID("tercero",tercero_id);
+
+//Cargar datos de cliente
+if(datosProp['autoinforme'] == "1"){
+    $("#autoinforme").prop("checked", true);
+}
+
+if(datosProp['facturaInforme'] == "1"){
+    $("#facturas").prop("checked", true);
+}
+
+if(datosProp['rmaInforme'] == "1"){
+    $("#mantenimiento").prop("checked", true);
+}
+
+if(datosProp['contInforme'] == "1"){
+    $("#contabilidad").prop("checked", true);
+}
+
+if(datosProp['balInforme'] == "1"){
+    $("#balance").prop("checked", true);
+}
+
+$("#dia").val(datosProp['diaInforme']);
+
+if(!$("#autoinforme").is(":checked")){
+    $("#diaSeccion").hide();
+}
+
+$("#autoinforme").change(function(){
+    if($(this).is(":checked")){
+        $("#diaSeccion").show();
+        modificaID("tercero", tercero_id,"autoinforme","1");
+    }else{
+        $("#diaSeccion").hide();
+        modificaID("tercero", tercero_id,"autoinforme","0");
+    }
+});
+
+$("#facturas").change(function(){
+    if($(this).is(":checked")){
+        modificaID("tercero", tercero_id,"facturaInforme","1");
+    }else{
+        modificaID("tercero", tercero_id,"facturaInforme","0");
+    }
+});
+
+$("#mantenimiento").change(function(){
+    if($(this).is(":checked")){
+        modificaID("tercero", tercero_id,"rmaInforme","1");
+    }else{
+        modificaID("tercero", tercero_id,"rmaInforme","0");
+    }
+});
+
+$("#contabilidad").change(function(){
+    if($(this).is(":checked")){
+        modificaID("tercero", tercero_id,"contInforme","1");
+    }else{
+        modificaID("tercero", tercero_id,"contInforme","0");
+    }
+});
+
+$("#balance").change(function(){
+    if($(this).is(":checked")){
+        modificaID("tercero", tercero_id,"balInforme","1");
+    }else{
+        modificaID("tercero", tercero_id,"balInforme","0");
+    }
+});
+
+$("#dia").change(function(){
+    modificaID("tercero", tercero_id,"diaInforme",$(this).val());
+});
+
+
+
+
+//Titulo
+$("#titulo-id").children().remove();
+$("#titulo-id").append("<h5>Propietario: " + datosProp['nombre'] + " " + datosProp['apellido1'] + " " + datosProp['apellido2'] + "</h5>");
+
+
+//DATOS
+
+
+// Tablas
+function cargarInforme(){
+    //VARIABLES
+    var informesDatos = queryMYSQL("SELECT informe.*, informe.id as 'informeId',vivienda.direccion, (SELECT CONCAT(tercero.nombre,' ',tercero.apellido1,' ',tercero.apellido2) FROM tercero WHERE tercero.id = informe.propietario_id) AS 'nombre' FROM informe  LEFT JOIN vivienda ON informe.vivienda_id = vivienda.id WHERE informe.propietario_id = "+tercero_id,1);
+
+    $("#informes").empty();
+    var minMaxFilterEditor = function (cell, onRendered, success, cancel, editorParams) {
+
+                var end;
+                var hoy = new Date();
+                var fecha = hoy.getFullYear() + '-' + (hoy.getMonth() + 1) + '-' + hoy.getDate();
+                var container = document.createElement("span");
+
+                //create and style inputs
+                var start = document.createElement("input");
+                start.setAttribute("type", "date");
+                start.setAttribute("placeholder", "Min");
+                start.setAttribute("min", "1990-01-01");
+                start.setAttribute("max", fecha);
+                start.style.padding = "4px";
+                start.style.width = "50%";
+                start.style.boxSizing = "border-box";
+
+                start.value = cell.getValue();
+
+                function buildValues() {
+                    success({
+                        start: start.value,
+                        end: end.value,
+                    });
+                }
+
+                function keypress(e) {
+                    if (e.keyCode == 13) {
+                        buildValues();
+                    }
+
+                    if (e.keyCode == 27) {
+                        cancel();
+                    }
+                }
+
+                end = start.cloneNode();
+                end.setAttribute("placeholder", "Max");
+
+                start.addEventListener("change", buildValues);
+                start.addEventListener("blur", buildValues);
+                start.addEventListener("keydown", keypress);
+
+                end.addEventListener("change", buildValues);
+                end.addEventListener("blur", buildValues);
+                end.addEventListener("keydown", keypress);
+
+
+                container.appendChild(start);
+                container.appendChild(end);
+
+                return container;
+            }
+
+            //custom max min filter function
+            function minMaxFilterFunction(headerValue, rowValue, rowData, filterParams) {
+                //headerValue - the value of the header filter element
+                //rowValue - the value of the column in this row
+                //rowData - the data for the row being filtered
+                //filterParams - params object passed to the headerFilterFuncParams property
+
+                if (rowValue) {
+                    if (headerValue.start != "") {
+                        if (headerValue.end != "") {
+                            return rowValue >= headerValue.start && rowValue <= headerValue.end;
+                        } else {
+                            return rowValue >= headerValue.start;
+                        }
+                    } else {
+                        if (headerValue.end != "") {
+                            return rowValue <= headerValue.end;
+                        }
+                    }
+                }
+
+                return true; //must return a boolean, true if it passes the filter.
+            }
+
+
+            
+    // TABULATOR
+
+    var tablaInformes = new Tabulator("#informes", {
+                    data: informesDatos, //load row data from array
+                    layout: "fitColumns", //fit columns to width of table
+
+                    initialSort: [//set the initial sort order of the data
+                    {column: "id", dir: "desc"}
+                    ],
+                    //Los contratos que no estén vigentes se marcan de fondo rojo
+
+                    columns: [//define the table columns
+                    {title: "Vivienda", hozAlign: "left", width: 250, field: "direccion",
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var direccion = cell.getValue();
+                            if (direccion == null){
+                                return "<b>TODAS LAS PROPIEDADES</b>";
+                            }else{
+                                 return direccion;
+                            }
+                                    
+                            }
+                    },
+                    {title: "Propietario", field: "nombre",
+                        },        
+                    {title: "fecha Inicio", field: "finicio", width: 150,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                                    var finicio = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    return fechaEUR(finicio);
+                            }
+                    },
+                    {title: "fecha fin", field: "ffin", width: 150,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var fecha = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    return fechaEUR(fecha);
+                            }
+                    },
+                    {title: "Factura/Recibo", field: "factura", hozAlign: "center", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue();
+                                    if (valor == 1){
+                                        return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                                        return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Contabilidad", field: "contabilidad", hozAlign: "center", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    if (valor == 1){
+                            return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                            return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Caja", field: "caja", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    if (valor == 1){
+                            return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                            return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Mantenimiento", field: "mantenimiento", hozAlign: "center", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    if (valor == 1){
+                            return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                            return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Observaciones", field: "observaciones"},
+                    {title: "PDF", hozAlign: "center", width: 50, formatter: function () {
+                    return "<i style='color: red; font-size: 38px' class='fas fa-file-pdf'></i>";
+                    },
+                            cellClick: function (e, cell) {
+                            var valor = cell.getRow().getData().informeId; //asi se obtiene datos de un row/celda
+                                    var salida = "";
+                                    // Llamada al Servidor
+                                    $.ajax({
+                                    url: "servidor/servidor.php",
+                                            method: "POST",
+                                            data: {
+                                            pdfInforme: "ok",
+                                            informe_id: valor
+                                            },
+                                            method: "POST",
+                                            beforesend: function () {
+                                            esperaAlert();
+                                            },
+                                            error: function () {
+                                            alert("No se puede conectar al Servidor");
+                                            },
+                                            success: function (respuesta) {
+                                            console.log(respuesta);
+                                              salida = respuesta;
+                                            },
+                                            complete: function () {
+                                            eliminaspam();
+                                                    window.open("files/informes/" + salida, "ventana1", "width=500,height=700,scrollbars=NO");
+                                            }
+                                     
+                                    });
+                            }
+                    },
+                    {title: "Borrar", field: "id", hozAlign: "center", width: 50, formatter: function () {
+                    return "<button class='btn btn-outline-danger' id='anadirPago'><i class='fas fa-trash-alt'></i></button>";
+                    },
+                            cellClick: function (e, cell) {
+                            var valorId = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    info("<p><b>¿Seguro que quieres borrar el informe?</b></p>\n\
+                               <div class='btn-group btn-group-lg' role='group' aria-label='grupo'>\n\
+                               <button type='button' class='btn btn-warning' id='borraConta'>Si,Borrar</button>\n\
+                               <button type='button' class='btn btn-secondary' id='cierraConta'>No, Volver</button>\n\
+                               </div>");
+                                    $("#cierraConta").click(function () {
+                            eliminaspam();
+                            });
+                                    $("#borraConta").click(function () {
+                            eliminaspam();
+                                    borrarID("informe", valorId);
+                                    cargarInforme();
+                            });
+                            }
+                    }
+                    
+                    ]
+                    });
+
+         $("#ExcelinfProp").click(function(){
+            tablaInformes.download("xlsx", "Contabilidad.xlsx", {sheetName: "Contabilidad"});
+         });
+
+         $("#PDFinfProp").click(function () {
+                    tablaInformes.download("pdf", "data.pdf", {
+                    orientation: "portrait",
+                            title: "Listado Informes de "+datosProp['nombre']+" "+datosProp['apellido1']+" "+datosProp['apellido2']})
+                    });
+        
+         $("#nuevo").click(function(){
+            info("<p><b style='text-align: center;'>NUEVO INFORME PROPIETARIO</b></p><br>\n\
+                               <div class='form-group>'\n\
+                                <label form='finicio'>Fecha inicio</label>\n\
+                               <input type='date' class='form-control' id='finicio'>\n\
+                               </div>\n\
+                               <div class='form-group>'\n\
+                                <label form='ffin'>Fecha Fin</label>\n\
+                               <input type='date' class='form-control' id='ffin'>\n\
+                               </div>\n\
+                               <div class='form-group>'\n\
+                                <label form='observaciones'>Observaciones</label>\n\
+                               <input type='text' class='form-control' id='observaciones'>\n\
+                               </div>\n\
+                                </div><br><div id='errores'></div><br>\n\
+                               <div class='btn-group btn-group-lg' role='group' aria-label='grupo'>\n\
+                               <button type='button' class='btn btn-success' id='creaInforme'>Crear</button>\n\
+                               <button type='button' class='btn btn-secondary' id='cierra'>Volver</button>\n\
+                               </div>");
+                                    // poner el foco en el modal
+                                    $("#mensaje").attr("style","z-index: 1");
+                                    $("#cierra").click(function () {
+                                        eliminaspam();
+                                    });
+                                    $("#creaInforme").click(function () {
+                                    $("#errores").empty();
+                                    $("#errores").removeClass();
+                                    //eliminaspam();
+                                    //errores
+                                    //creamos registro
+                                    var keys = ["propietario_id","finicio","ffin","factura","contabilidad","caja","mantenimiento","observaciones"];
+                                    var observacionesVal = $("#observaciones").val();
+                                    var finicioVal = $("#finicio").val();
+                                    var ffinVal = $("#ffin").val();
+                                    var facturaVal = $("#facturas").prop("checked")?1:0;
+                                    var contabilidadVal = $("#contabilidad").prop("checked")?1:0;
+                                    var cajaVal = $("#balance").prop("checked")?1:0;
+                                    var mantenimientoVal = $("#mantenimiento").prop("checked")?1:0;
+                                    if(finicioVal == "" || ffinVal == ""){
+                                        $("#errores").append("Por favor, introduzca dos fechas");
+                                        $("#errores").addClass("alert alert-warning");
+                                    }else if(finicioVal > ffinVal){
+                                        $("#errores").append("La fecha fin debe ser mayor a fecha inicio");
+                                        $("#errores").addClass("alert alert-warning");
+                                    }else{
+                                        var datos = [tercero_id,finicioVal,ffinVal,facturaVal,contabilidadVal,cajaVal,mantenimientoVal,observacionesVal];
+                                        var salida = registroBD("informe",keys,datos);
+                                        console.log(salida);
+                                        aviso("Registro realizado");
+                                        cargarInforme();
+                                    }
+                                    
+                            });
+        });
+}
+
+cargarInforme();
+</script>

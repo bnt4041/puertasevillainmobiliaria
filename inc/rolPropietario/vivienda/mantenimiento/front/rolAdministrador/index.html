@@ -1,0 +1,43 @@
+
+        <div id="tablaMantenimiento" class="m-2"></div>
+
+        <div class="row">
+            <div class="col-10">    
+                    <a href="#" class="btn btn-primary" data-toggle="modal" data-target="#nuevaIncidencia">
+                        Crear incidencia
+                    </a>
+            </div>
+            <div class="col-2">
+                <button class="btn btn-outline-success" id="expExcelListado">Excel</button>
+                <button class="btn btn-outline-danger" id="expPDFListado">PDF</button>
+            </div>
+        </div>
+        <div class="modal fade" id="nuevaIncidencia" tabindex="-1"  data-backdrop="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <form id="formNuevaIncidencia">
+                            <div class="form-group">
+                                <label for="concepto">Concepto: </label>
+                                <input type="text" id="concepto" class="form-control" name="concepto" placeholder="Introduzca el concepto..." required >
+                            </div> 
+                            <div class="form-group">
+                                <label for="descripcion">Descripción: </label>
+                                <input type="text" class="form-control" id="descripcion" placeholder="Introduzca la Descripción..." required name="descripcion">
+                            </div>
+                            <div class="form-group">
+                                <label for="viviendas">Elija la vivienda:</label>	
+                                <select id="viviendas" class="btn btn-block" name="viviendas"></select>						
+                            </div>
+                            <input type="submit" name="crearIncidencia" id="crearIncidencia" tabindex="5" class="form-control btn btn-block btn-success" value="Crear incidencia">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="inc/vivienda/mantenimiento/js/script.js"></script>
+        <script src="inc/vivienda/mantenimiento/js/cargarIncidencias/cargarIncidencias.js"></script>
+        <script src="inc/vivienda/mantenimiento/js/cargarViviendas/cargarViviendas.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" 
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>

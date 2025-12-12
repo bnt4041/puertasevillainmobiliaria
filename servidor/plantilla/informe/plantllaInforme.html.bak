@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <title>plantilla</title>
+    <style type="text/css">
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+    body{
+    font-family: 'Roboto', sans-serif;  
+    }  
+  </style>
+  </head>
+  <body>
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td><img src="http://app.xn--morriarealestate-bub.com/img/firma-correo.png"
+
+              alt="logo" style="width: 40%"></td>
+          <td>
+            <h1>INFORMES</h1>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+    <h2 style="text-align:center"> ${vivienda} </h2>
+    <p style="text-align:center"> ${finicio} - ${ffin} </p>
+    <hr>
+    <div id="cuerpo" style="margin-bottom:130px">
+      <!-- MODULO MANTENIMIENTO -->
+      <div id="mantenimiento">
+        <h4>INTERVENCIONES / MANTENIMIENTO</h4>
+        <hr>
+        <div id="lineasMantenimiento"> </div>
+        <table style="width:100%; border-style:solid; border-color:#A9CBDF; border-collapse:collapse;">
+          <tbody>
+            <tr style="border-style:solid;text-align:center; border-color:#A9CBDF;color:black; background:#A9CBDF">
+              <td style="width:70px"><b>Fecha</b></td>
+              <td style="width:120px"><b>Concepto</b></td>
+              <td><b>Descripción</b></td>
+              <td style="width:120px"><b>Observaciones</b></td>
+              <td style="width:70px"><b>Estado</b></td>
+            </tr>
+            ${mantenimientoLineas}
+          </tbody>
+        </table>
+      </div>
+      <div id="factura">
+        <h4> FACTURAS/RECIBOS </h4>
+        <hr>
+        <div id="lineasFacturas"> </div>
+        <table style="width:100%; border-style:solid; border-color:darkgrey; border-collapse:collapse;">
+          <tbody>
+            <tr style="border-style:solid;text-align:center; border-color:darkgrey;color:white; background:darkgrey">
+              <td style="width:120px"><b>Fecha</b></td>
+              <td style="width:120px"><b>NºDocumento</b></td>
+              <td><b>Descripción</b></td>
+              <td style="width:120px"><b>Importe</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="contabilidad">
+        <h4> CONTABILIDAD </h4>
+        <hr>
+        <div id="lineasContabilidad"> </div>
+        <table style="width:100%; border-style:solid; border-color:#A9DFBF; border-collapse:collapse;">
+          <tbody>
+            <tr style="border-style:solid;text-align:center; border-color:#A9DFBF; background:#A9DFBF">
+              <td style="width:70px"><b>Cat.</b></td>
+              <td style="width:70px"><b>Fecha</b></td>
+              <td style="width:150px"><b>Nombre</b></td>
+              <td><b>Descripción</b></td>
+              <td style="width:60px"><b>Gasto</b></td>
+              <td style="width:60px"><b>Ingreso</b></td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="graficaContabilidad"> </div>
+      </div>
+      <div id="Caja">
+        <h4> CONTABILIDAD CON CAJA</h4>
+        <hr>
+        <div id="lineasCaja"> </div>
+        <table style="width:100%; border-style:solid; border-color:#A9DFBF; border-collapse:collapse;">
+          <tbody>
+            <tr style="border-style:solid;text-align:center; border-color:#A9DFBF; background:#A9DFBF">
+              <td style="width:70px"><b>Cat.</b></td>
+              <td style="width:70px"><b>Fecha</b></td>
+              <td style="width:150px"><b>Nombre</b></td>
+              <td><b>Descripción</b></td>
+              <td style="width:60px"><b>Gasto</b></td>
+              <td style="width:60px"><b>Ingreso</b></td>
+              <td style="width:60px"><b>Cantidad Pagada</b></td>
+              <td style="width:60px"><b>Estado</b></td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="graficaCaja"> </div>
+      </div>
+    </div>
+    <div id="observaciones" style="position:fixed; bottom: 10px; width: 100%; height: 100px; margin-top: 10px; background-color: #ECF1F1">
+      <p>${observaciones} </p>
+    </div>
+  </body>
+</html>

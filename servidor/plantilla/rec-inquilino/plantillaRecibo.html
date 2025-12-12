@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <title>plantilla</title>
+  <style type="text/css">
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+
+    body {
+      font-family: 'Roboto', sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <section id="contenedor-1">
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td><img src="https://www.puertasevillainmobiliaria.com/images/conf/logo-cabecera-full.png" alt="logo"
+              style="width: 15%"></td>
+          <td>
+            <h3>RECIBO</h3>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr> <br>
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td>
+            <h5>PUERTA SEVILLA INMOBILIARIA </h5>
+            <p> Pinzones 2, Sevilla<br>
+              41008 - Sevilla<br>
+              info@puertasevillainmobiliaria.com<br>
+            </p>
+          </td>
+          <td style="text-align: center">
+            <h5> Fecha
+              <hr>
+            </h5>
+            <p> ${fechaDocumento} </p>
+            <br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+    <div style="background-color: #ECF1F1; padding: 10px" id="cliente">
+      <p> <b>${nombreInquilino}</b> <br><b>${dniInquilino}</b> <br>
+        ${direccionInquilino}<br> ${viviendaDireccion}
+      </p>
+      <p> <br>
+      </p>
+    </div>
+    <br>
+    <div style="min-height:300px">
+      <table style="border-style:solid; width:100%; border-color:#82B4E0">
+        <tbody>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white">
+            <th style="width: 70%;">Denominación</th>
+            <th>Importe</th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> ${descripcion} </th>
+            <th style="text-align: right;"> ${bi} </th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> <br>
+            </th>
+            <th style="text-align: right;"> <br>
+            </th>
+          </tr>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white; height: 20px;">
+            <th style="text-align: right; color: black"> <b>TOTAL </b></th>
+            <th style="text-align: right; color: black"> <b> ${total}</b></th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <br>
+  <section id="contenedor-2">
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td><img src="https://www.puertasevillainmobiliaria.com/images/conf/logo-cabecera-full.png" alt="logo"
+              style="width: 15%"></td>
+          <td>
+            <h3>RECIBO</h3>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr> <br>
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td>
+            <h5>PUERTA SEVILLA INMOBILIARIA </h5>
+            <p> Pinzones 2, Sevilla<br>
+              41008 - Sevilla<br>
+              info@puertasevillainmobiliaria.com<br>
+            </p>
+          </td>
+          <td style="text-align: center">
+            <h5> Fecha
+              <hr>
+            </h5>
+            <p> ${fechaDocumento} </p>
+            <br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+    <div style="background-color: #ECF1F1; padding: 10px" id="cliente">
+      <p> <b>${nombreInquilino}</b> <br><b>${dniInquilino}</b> <br>
+        ${direccionInquilino}<br> ${viviendaDireccion}
+      </p>
+      <p> <br>
+      </p>
+    </div>
+    <br>
+    <div style="min-height:300px">
+      <table style="border-style:solid; width:100%; border-color:#82B4E0">
+        <tbody>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white">
+            <th style="width: 70%;">Denominación</th>
+            <th>Importe</th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> ${descripcion} </th>
+            <th style="text-align: right;"> ${bi} </th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> <br>
+            </th>
+            <th style="text-align: right;"> <br>
+            </th>
+          </tr>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white; height: 20px;">
+            <th style="text-align: right; color: black"> <b>TOTAL </b></th>
+            <th style="text-align: right; color: black"> <b> ${total}</b></th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</body>
+</html>

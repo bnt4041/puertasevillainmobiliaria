@@ -1,0 +1,224 @@
+    <h5>Factura</h5>
+	<div id="tablaFacturas" class="m-2"></div>
+    <div class="row">  
+    <div class="col-10">
+        <div class="alert alert-warning" role="alert">
+            <strong>ATENCIÓN: </strong> Para realizar una Factura/Recibo nuevo, tienes que ir a la vivienda.
+        </div>
+	</div>
+        <div class="col-2">
+            <button class="btn btn-outline-success" id="expExcelListadoConta">Excel</button>
+            <button class="btn btn-outline-danger" id="expPDFListadoConta">PDF</button>
+        </div>
+    </div>
+        
+        <script>
+            
+    function cargarFactura(){        
+           var facturas = queryMYSQL("SELECT facturaProp.id as 'id',facturaProp.fecha,referencia,vivienda.direccion as 'vivienda',concat(tercero.nombre,' ',tercero.apellido1,' ',tercero.apellido2) as 'propietario',observaciones,descripcion,importe,pagada FROM `facturaProp`, vivienda,tercero WHERE facturaProp.vivienda_id = vivienda.id and facturaProp.propietario_id = tercero.id",1);
+           console.log(facturas); 
+           $("#tablaContabilidad").empty();
+            var minMaxFilterEditor = function (cell, onRendered, success, cancel, editorParams) {
+
+                var end;
+                var hoy = new Date();
+                var fecha = hoy.getFullYear() + '-' + (hoy.getMonth() + 1) + '-' + hoy.getDate();
+                var container = document.createElement("span");
+
+                //create and style inputs
+                var start = document.createElement("input");
+                start.setAttribute("type", "date");
+                start.setAttribute("placeholder", "Min");
+                start.setAttribute("min", "1990-01-01");
+                start.setAttribute("max", fecha);
+                start.style.padding = "4px";
+                start.style.width = "50%";
+                start.style.boxSizing = "border-box";
+
+                start.value = cell.getValue();
+
+                function buildValues() {
+                    success({
+                        start: start.value,
+                        end: end.value,
+                    });
+                }
+
+                function keypress(e) {
+                    if (e.keyCode == 13) {
+                        buildValues();
+                    }
+
+                    if (e.keyCode == 27) {
+                        cancel();
+                    }
+                }
+
+                end = start.cloneNode();
+                end.setAttribute("placeholder", "Max");
+
+                start.addEventListener("change", buildValues);
+                start.addEventListener("blur", buildValues);
+                start.addEventListener("keydown", keypress);
+
+                end.addEventListener("change", buildValues);
+                end.addEventListener("blur", buildValues);
+                end.addEventListener("keydown", keypress);
+
+
+                container.appendChild(start);
+                container.appendChild(end);
+
+                return container;
+            }
+
+            //custom max min filter function
+            function minMaxFilterFunction(headerValue, rowValue, rowData, filterParams) {
+                //headerValue - the value of the header filter element
+                //rowValue - the value of the column in this row
+                //rowData - the data for the row being filtered
+                //filterParams - params object passed to the headerFilterFuncParams property
+
+                if (rowValue) {
+                    if (headerValue.start != "") {
+                        if (headerValue.end != "") {
+                            return rowValue >= headerValue.start && rowValue <= headerValue.end;
+                        } else {
+                            return rowValue >= headerValue.start;
+                        }
+                    } else {
+                        if (headerValue.end != "") {
+                            return rowValue <= headerValue.end;
+                        }
+                    }
+                }
+
+                return true; //must return a boolean, true if it passes the filter.
+            }
+
+            ////// TABLA
+
+            var tableFacturas = new Tabulator("#tablaFacturas", {
+                data: facturas,
+                locale: "es",
+                layout: "fitColumns",
+                responsiveLayout: "hide",
+                tooltips: true,
+                
+                movableColumns: true,
+                headerFilterPlaceholder: "Filtrado...", //set column header placeholder text
+                resizableRows: true,
+                initialSort: [
+                    {column: "fecha", dir: "desc"},
+                ],
+                //pagination: "local",
+                //virtualDomHoz:true,
+                height: "600px",
+                // FORMATO DE FILAS
+                rowFormatter: function (row) {
+                    var data = row.getData();
+                    if (data.pagada == "Sin pagar") {
+                        row.getElement().style.backgroundColor = "#eecaca";
+                    }
+                },
+                columns: [
+                    
+                    {title: "Fecha", field: "fecha", hozAlign: "center", editor: "input", width: 150,
+                        headerFilter: minMaxFilterEditor, headerFilterFunc: minMaxFilterFunction, headerFilterLiveFilter: false,
+                        formatter: function (cell, formatterParams) { //celda calculada
+                            var fecha = new Date(cell.getValue());
+                            return fecha.toLocaleDateString();
+                        }},
+                    {title: "Referencia", field: "referencia", hozAlign: "left", width: 100, editor: false, headerFilter: "input"},
+                    {title: "Vivienda", field: "vivienda", hozAlign: "left", editor: false, headerFilter: "input"},
+                    {title: "Propietario", field: "propietario", hozAlign: "left", editor: false, headerFilter: "input"},
+                    {title: "Descripción", field: "descripcion", hozAlign: "left", editor: false, headerFilter: "input"},
+                    {title: "importe", field: "importe", hozAlign: "right", editor: false, width: 80, headerFilter: "input",
+                        formatter: function (cell) {
+                            var valor = cell.getValue();
+                            if (valor == 0) {
+                                return "";
+                            } else {
+                                return EURO(valor);
+                            }
+                        },
+                        bottomCalc: "sum", bottomCalcParams: {precision: 2}
+                    },
+                    {title: "Estado", field: "pagada", hozAlign: "center", editor: false, width: 80, headerFilter: "input",
+                        formatter: function (cell) {
+                            var valor = cell.getValue();
+                            if (valor == 0) {
+                                return "<span style='color: red'>pendiente</span>";
+                            } else {
+                                return "<span style='color: green'>Cobrada</span>";
+                            }
+                        },
+                    },
+                    
+                      {title: "PDF", hozAlign: "center", width: 50, formatter: function () {
+                    return "<img src='img/pdf.png' width=20 alt='pdf'>";
+                },
+                cellClick: function (e, cell) {
+                    var valor = cell.getRow().getData().id; //asi se obtiene datos de un row/celda
+                    var salida = "";
+                    // Llamada al Servidor
+                    $.ajax({
+                        url: "servidor/servidor.php",
+                        method: "POST",
+                        data: {
+                            pdfFactura: "ok",
+                            factura_id: valor
+                        },
+                        method: "POST",
+                                beforesend: function () {
+                                    esperaAlert();
+                                },
+                        error: function () {
+                            alert("No se puede conectar al Servidor");
+                        },
+                        success: function (respuesta) {
+                            console.log(respuesta);
+                            salida = respuesta;
+                        },
+                        complete: function () {
+                            eliminaspam();
+                            window.open("files/facturaPropietario/" + salida, "ventana1", "width=500,height=700,scrollbars=NO")
+                        }
+                    });
+                }
+            },
+            {title: "Editar", hozAlign: "center", width: 50, formatter: function () {
+                    return "<img src='img/documento.png' width=20 alt='editar'>";
+                },
+                cellClick: function (e, cell) {
+                    var valorid = cell.getRow().getData().id; //asi se obtiene datos de un row/celda                    
+                    nuevaFactura = 0;
+                    facturaId = valorid;
+                    modificarFactura = 1;
+                    emergenteForm("inc/vivienda/contrato/factura-principal.html");
+                }
+            }
+                ],
+            });
+            $("#expExcelListadoConta").click(function () {
+                tableFacturas.download("xlsx", "Contabilidad.xlsx", {sheetName: "Contabilidad"});
+                
+            });
+
+            $("#expPDFListadoConta").click(function () {
+                tableFacturas.download("pdf", "contabilidad.pdf", {
+                    orientation: "portrait",
+                    title: "Listado Contabilidad",
+                });
+            });
+
+            if (filtro !=""){
+                tableFacturas.setFilter("pagada","=","0");
+                filtro = "";
+            }
+        };
+        
+        cargarFactura();
+           
+            
+        </script>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>plantilla</title>
+    <style type="text/css">
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+    body{
+    font-family: 'Roboto', sans-serif;  
+    }  
+  </style>
+  </head>
+  <body>
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td><img src="https://www.puertasevillainmobiliaria.com/images/conf/logo-cabecera-full.png" alt="logo" style="width: 40%"></td>
+          <td>
+            <h1>${tipo}</h1>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr> <br>
+    <table style="width: 100%">
+      <tbody>
+        <tr>
+          <td>
+            <h5> Puerta Sevilla Real Estate S.L</h5>
+            <p> Pinzones 3, Sevilla<br>
+              41008 - Sevilla<br>
+              info@morriña.com<br>
+            </p>
+          </td>
+          <td style="text-align: center">
+            <h5> Fecha
+              <hr> </h5>
+            <p> ${fechaDocumento} </p>
+            <br>
+            <h5> Nº Factura
+              <hr> </h5>
+            <p> ${referencia} </p>
+            <br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <hr>
+    <div id="cliente" style="background-color: #ECF1F1">
+      <p> <b>${nombrePropietario}</b> <br>
+        ${direccionPropietario}<br>
+        ${emailPropietario}</p>
+      <p> <b>${nifPropietario}</b> </p>
+    </div>
+    <br>
+    <div style="min-height:300px">
+      <table style="border-style:solid; width:100%; border-color:#82B4E0">
+        <tbody>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white">
+            <th style="width: 70%;">Denominación</th>
+            <th>Importe</th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> ${descripcion} </th>
+            <th style="text-align: right;"> ${bi} </th>
+          </tr>
+          <tr>
+            <th style="text-align: left;"> <br>
+            </th>
+            <th style="text-align: right;"> <br>
+            </th>
+          </tr>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white">
+            <th style="text-align: right"> IVA: ${ivaSalida} </th>
+            <th style="text-align: right"> ${importeIVA} </th>
+          </tr>
+          <tr style="background-color:#82B4E0; border-color: #82B4E0; color: white">
+            <th style="text-align: right; color: black"> <b>TOTAL </b></th>
+            <th style="text-align: right; color: black"> <b> ${total}</b></th>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="observaciones" style="position:fixed; bottom: 10px; width: 100%; height: 100px; background-color: #ECF1F1">
+      <p>${observaciones} </p>
+    </div>
+  </body>
+</html>
+

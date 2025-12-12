@@ -1,0 +1,392 @@
+<div id='chat'>
+    <div id='listadoChat'>
+
+    </div>
+    <br>
+    <div id='accionesChat'>
+        <button id='enviar' class='btn btn-outline-success'>Enviar por Robot</button>
+    </div>
+</div>
+
+<script>
+
+    function chat(telefono, finicio, asincrono) {
+        var salida = "";
+        $.ajax({
+            url: "servidor/servidor.php",
+            method: "POST",
+            async: asincrono,
+            data: {
+                chatID: "ok",
+                telefono: telefono,
+                finicio: finicio
+            },
+            error: function () {
+                alert("No se puede conectar al Servidor");
+            },
+            success: function (respuesta) {
+                resString = "";
+                resString = JSON.parse(respuesta);
+            },
+            complete: function () {
+                salida = resString;
+            }
+        });
+
+        return salida;
+
+    };
+
+    function enviar(telefono, mensaje) {
+        var salida = "";
+        $.ajax({
+            url: "servidor/servidor.php",
+            method: "POST",
+            async: false,
+            data: {
+                enviarWSP: "ok",
+                telefono: telefono,
+                mensaje: mensaje
+            },
+            error: function () {
+                alert("No se puede conectar al Servidor");
+            },
+            success: function (respuesta) {
+                resString = "";
+                resString = respuesta;
+            },
+            complete: function () {
+                salida = resString;
+            }
+        });
+
+        return salida;
+
+    };
+
+    function perfil(telefono) {
+        var salida = "";
+        $.ajax({
+            url: "servidor/servidor.php",
+            method: "POST",
+            async: false,
+            data: {
+                perfil: "ok",
+                telefono: telefono
+            },
+            error: function () {
+                alert("No se puede conectar al Servidor");
+            },
+            success: function (respuesta) {
+                resString = "";
+                resString = respuesta;
+            },
+            complete: function () {
+                salida = resString;
+            }
+        });
+
+        return salida;
+
+    };
+
+    //DISPLAY
+
+    $("#titulo-id").children().remove();
+    $("#titulo-id").append("<h5>" + viviendaTitulo + "</h5>");
+
+    //PREPARAMOS EL CHAT
+    inquilinoId = queryMYSQL("SELECT inquilino_id from contratoUsuario where vivienda_id=" + vivienda_id, 1);
+    inquilino = registroID('tercero', inquilinoId[0]['inquilino_id']);
+    telefono = inquilino['telefono'];
+    chatvivienda = chat(telefono, "", false);
+    console.log(chatvivienda);
+    imgChat = perfil(telefono);
+    ultimaFecha = chatvivienda['0']['fecha'];
+
+    // Filtro Fechas
+    var minMaxFilterEditor = function (cell, onRendered, success, cancel, editorParams) {
+
+        var end;
+        var hoy = new Date();
+        var fecha = hoy.getFullYear() + '-' + (hoy.getMonth() + 1) + '-' + hoy.getDate();
+        var container = document.createElement("span");
+
+        //create and style inputs
+        var start = document.createElement("input");
+        start.setAttribute("type", "date");
+        start.setAttribute("placeholder", "Min");
+        start.setAttribute("min", "1990-01-01");
+        start.setAttribute("max", fecha);
+        start.style.padding = "4px";
+        start.style.width = "50%";
+        start.style.boxSizing = "border-box";
+
+        start.value = cell.getValue();
+
+        function buildValues() {
+            success({
+                start: start.value,
+                end: end.value,
+            });
+        }
+
+        function keypress(e) {
+            if (e.keyCode == 13) {
+                buildValues();
+            }
+
+            if (e.keyCode == 27) {
+                cancel();
+            }
+        }
+
+        end = start.cloneNode();
+        end.setAttribute("placeholder", "Max");
+
+        start.addEventListener("change", buildValues);
+        start.addEventListener("blur", buildValues);
+        start.addEventListener("keydown", keypress);
+
+        end.addEventListener("change", buildValues);
+        end.addEventListener("blur", buildValues);
+        end.addEventListener("keydown", keypress);
+
+
+        container.appendChild(start);
+        container.appendChild(end);
+
+        return container;
+    }
+
+    //custom max min filter function
+    function minMaxFilterFunction(headerValue, rowValue, rowData, filterParams) {
+        //headerValue - the value of the header filter element
+        //rowValue - the value of the column in this row
+        //rowData - the data for the row being filtered
+        //filterParams - params object passed to the headerFilterFuncParams property
+
+        if (rowValue) {
+            if (headerValue.start != "") {
+                if (headerValue.end != "") {
+                    return rowValue >= headerValue.start && rowValue <= headerValue.end;
+                } else {
+                    return rowValue >= headerValue.start;
+                }
+            } else {
+                if (headerValue.end != "") {
+                    return rowValue <= headerValue.end;
+                }
+            }
+        }
+
+        return true; //must return a boolean, true if it passes the filter.
+    }
+
+    var table = new Tabulator("#listadoChat", {
+        data: chatvivienda,
+        locale: "es",
+        layout: "fitColumns",
+        responsiveLayout: "hide",
+        tooltips: true,
+        addRowPos: "top",
+        history: true,
+        paginationSize: 10,
+        movableColumns: true,
+        headerFilterPlaceholder: "Filtrado...", //set column header placeholder text
+        resizableRows: true,
+        initialSort: [
+            { column: "fecha", dir: "desc" },
+        ],
+        pagination: "local",
+
+        columns: [
+            {
+                title: "Fecha", field: "fecha", hozAlign: "center", editor: false, width: 180,
+                headerFilter: minMaxFilterEditor, headerFilterFunc: minMaxFilterFunction, headerFilterLiveFilter: false,
+                formatter: function (cell, formatterParams) { //celda calculada
+                    var fecha = new Date(cell.getValue()); //asi se obtiene datos de un row/celda
+                    //return fecha.toLocaleDateString();
+                    var salida = fecha.toLocaleDateString('es-ES') + "<br>" + fecha.toLocaleTimeString('es-ES');;
+                    return salida;
+                },
+            },
+            {
+                title: "Emisor", field: "autor", hozAlign: "center", editor: false, width: 70, height: 50,
+                formatter: function (cell) { //celda calculada
+                    var author = cell.getValue(); //asi se obtiene datos de un row/celda
+                    var movil = author.substr(2, 9);
+                    if (movil == telefono) {
+                        salida = "<div><p>" + inquilino['nombre'] + "</p>";
+                        salida += "<img src='" + imgChat + "' style='width: 40px; border-radius:50%'></div>";
+                        return salida;
+                    } else {
+                        return "";
+                    }
+                },
+            },
+            {
+                title: "mensaje", field: "mensaje", editor: false, headerFilter: "input",
+                formatter: function (cell) { //celda calculada
+                    var mensaje = cell.getValue(); //asi se obtiene datos de un row/celda
+                    var author = cell.getRow().getData().autor;
+                    var movil = author.substr(2, 9);
+                    var tipo = cell.getRow().getData().tipo;
+                    if (movil == telefono) {
+                        switch (tipo) {
+                            case "image":
+                                salida = "<div class='chatIzq'><img src=" + mensaje + " width=200></div>";
+                                break;
+                            case "video":
+                                salida = "<div class='chatIzq'><video src=" + mensaje + " width=200 controls></video></div>";
+                                break;
+                            case "ptt":
+                                salida = "<div class='chatIzq'><audio src=" + mensaje + " width=200 controls></audio></div>";
+                                break;
+                            case 'document':
+                                salida = "<div class='chatIzq'><a href ='" + $mensaje + "'><p>Documento</p></a></div>";
+                                break;
+                            default:
+                                salida = "<div class='chatIzq'><p style='text-align:left'>" + mensaje + "</p>";
+                                break;
+                        }
+                    } else {
+                        switch (tipo) {
+                            case "image":
+                                salida = "<div class='chatDer'><img src=" + mensaje + " width=200 style='object-position: right;'></div>";
+                                break;
+                            case "video":
+                                salida = "<div class='chatDer'><video src=" + mensaje + " width=200 controls style='text-align:right'></video></div>";
+                                break;
+                            case "ptt":
+                                salida = "<div class='chatDer'><audio src=" + mensaje + " width=200 controls style='text-align:right'></audio></div>";
+                                break;
+                            case 'document':
+                                salida = "<div class='chatDer'><a href ='" + $mensaje + "'><p style='text-align:right'>Documento</p></a></div>";
+                                break;
+                            default:
+                                salida = "<div class='chatDer'><p style='text-align:right'>" + mensaje + "</p>";
+                                break;
+                        }
+                    }
+                    return salida;
+                },
+                cellClick: function (e, cell) {
+                    var mensaje = cell.getValue(); //asi se obtiene datos de un row/celda
+                    var tipo = cell.getRow().getData().tipo;
+                    switch (tipo) {
+                        case "image":
+                            window.open(mensaje, "Morriña", "");
+                            break;
+                        case "video":
+                            window.open(mensaje, "Morriña", "");
+                            break;
+                        case "ptt":
+                            window.open(mensaje, "Morriña", "");
+                            break;
+                        case 'document':
+                            window.open(mensaje, "Morriña", "");
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
+            },
+            {
+                title: "Bot", field: "autor", hozAlign: "center", editor: false, width: 70, height: 50,
+                formatter: function (cell) { //celda calculada
+                    var author = cell.getValue(); //asi se obtiene datos de un row/celda
+                    var movil = author.substr(2, 9);
+                    if (movil == telefono) {
+                        return "";
+                    } else {
+                        salida = "<div><p>Bot</p>";
+                        salida += "<img src=https://img.icons8.com/fluent/452/chatbot.png style='width: 40px; border-radius:50%'></div>";
+                        return salida;
+                    }
+                }
+            },
+            {
+                title: "Pago", field: "mensaje", hozAlign: "center", editor: false, width: 50,
+                formatter: function (cell) { //celda calculada
+                    return "<button class='btn btn-outline-success'><i class='fas fa-cash-register'></i></button>";
+                },
+                cellClick: function (e, cell) {
+                    var mensaje = cell.getValue(); //asi se obtiene datos de un row/celda
+                    var tipo = cell.getRow().getData().tipo;
+                    var salida = "";
+                    recibos = queryMYSQL("SELECT id,descripcion,importe from contabilidad where tipo = 1 and idVivienda =" + vivienda_id + " order by fecha desc", 1);
+                    console.log(recibos);
+                    var select = "";
+                    select = "<select name='recibos' id='recibos'>";
+                    $.each(recibos, function (indice, fila) {
+                        select += "<option value=" + fila['id'] + "> " + fila['descripcion'] + ": " + fila['importe'] + " €</option>";
+                    });
+                    select += "</select>";
+                    info(select + "<br><br><button class='btn btn-success' id='aceptar'>Aceptar</button><button id='cancelar' class='btn btn-outline-danger'>Cancelar</button>");
+                    $("#cancelar").click(function () {
+                        eliminaspam();
+                    });
+                    $("#aceptar").click(function () {
+                        recibos = $("#recibos").val();
+                        $.ajax({
+                            url: "servidor/servidor.php",
+                            method: "POST",
+                            async: false,
+                            data: {
+                                subeChat: "ok",
+                                contabilidad: recibos,
+                                mensaje: mensaje,
+                                tipo: tipo,
+                                vivienda: vivienda_id,
+
+                            },
+                            error: function () {
+                                alert("No se puede conectar al Servidor");
+                            },
+                            success: function (respuesta) {
+                                resString = "";
+                                resString = respuesta;
+                            },
+                            complete: function () {
+                                alert("Pago recibido");
+                            }
+                        });
+                        eliminaspam();
+                    });
+                },
+            },
+
+        ],
+    });
+
+    function chatvivo() {
+        datos = chat(telefono, ultimaFecha, false);
+        if (datos.length != 0) {
+            ultimaFecha = datos[0]['fecha'];
+            table.addData(datos);
+        }
+    }
+
+    $("#enviar").click(function () {
+        info("<div class='form-group'><input style='background-color:white; background:snow; ' class='form-control' id='wspChat' placeholder='tu mensaje'><br><button class='btn btn-success' id='aceptar'>Aceptar</button><button id='cancelar' class='btn btn-outline-danger'>Cancelar</button></div>");
+        $("#cancelar").click(function () {
+            eliminaspam();
+        });
+        $("#aceptar").click(function () {
+            mensaje = $("#wspChat").val();
+            console.log(mensaje);
+            var enviado = enviar(telefono, mensaje);
+            console.log(enviado);
+            mensaje = $("#wspChat").val("");
+            eliminaspam();
+        });
+    });
+
+
+    var revision;
+    clearInterval(revision);
+    revision = setInterval('chatvivo()', 10000);
+
+</script>

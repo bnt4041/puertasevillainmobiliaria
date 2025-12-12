@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visor de PDF</title>
+    <!-- Incluye Bootstrap CSS (puedes cambiar la versión según tus necesidades) -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+    />
+    <!-- Incluye jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfobject/2.2.12/pdfobject.js" integrity="sha512-I6am7LdwcOMDrXQBfJ6VQiqARVrGM9desGYl3ss/NkXjuNRkLSTzcMXjzVyH6U4W2UoIOikiFV28cos/gWCdDA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  </head>
+  <body>
+    <div id="example1" class="w-100"></div>
+  </body>
+</html>
+<script type="text/javascript">
+ PDFObject.embed("docs/9/9_signed.pdf", "#example1");
+</script>

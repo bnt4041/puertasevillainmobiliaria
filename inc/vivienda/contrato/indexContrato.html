@@ -1,0 +1,70 @@
+<br>
+<h5>Generador de contratos</h5><hr>
+<div id="listado-contrato">
+    
+</div>
+<br>
+<div id="acciones-contrato">
+    <div class="row">
+    <div class="col-10">
+    <button class="btn btn-primary" id="nuevoContrato">Nuevo Contrato</button>
+<!--    <button class="btn btn-success" id="renovarContrato">Renovar Contrato actual</button>
+    <button class="btn btn-danger" id="cancelarContrato">Cancelar Contrato</button>-->
+    </div>
+    <div class="col-2">
+    <button class="btn btn-outline-success" id="expExcelListadoContratos">Excel</button>
+    <button class="btn btn-outline-danger" id="expPDFListadoContratos">PDF</button>
+    </div>
+</div>
+</div>
+<br>
+<h5>Facturas</h5><hr>
+<div id="listado-factura"></div>
+<br>
+
+<div id="acciones-factura">
+    <div class="row">
+    <div class="col-10">
+    <button class="btn btn-primary" id="nuevaFactura">Nueva Factura</button>
+    </div>
+    <div class="col-2">    
+    <button class="btn btn-outline-success" id="expExcelListadoFacturas">Excel</button>
+    <button class="btn btn-outline-danger" id="expPDFListadoFacturas">PDF</button>
+    </div>
+        
+</div>
+</div>
+
+<script src="inc/vivienda/contrato/contrato.js">//SCRIPT PROPIO
+</script>
+<script>
+    //Display
+    $("#titulo-id").append("<h5>"+viviendaTitulo+"</h5>");
+    // FROM VIVIENDA
+    if (vivienda_id != ""){
+        listadoContratoPropietario("#listado-contrato",vivienda_id); // from contrato.js
+        listadoFacturaPropietario("#listado-factura", vivienda_id);     
+    }else{
+        listadoContratoPropietario("#listado-contrato","",tercero_id); // from contrato.js
+        listadoFacturaPropietario("#listado-factura","",tercero_id);
+        $("#nuevoContrato").hide();
+        $("#nuevaFactura").hide();
+    }
+    
+    //acciones
+    
+    
+    //disparadores
+    $("#nuevoContrato").click(function(){
+        nuevoContrato = 1;
+        emergenteForm("inc/vivienda/contrato/contrato-principal.html"); 
+    });
+    
+    $("#nuevaFactura").click(function(){
+        nuevaFactura = 1;
+        emergenteForm("inc/vivienda/contrato/factura-principal.html"); 
+    });
+ 
+
+    
+</script>

@@ -1,0 +1,277 @@
+<br>
+<h5>Informes</h5><hr>
+<div id="listado-informe-vivienda">
+
+</div>
+<br>
+<div id="acciones-informes">
+    <div class="row">
+        <div class="col-10">
+            <button class="btn btn-primary" id="nuevoInforme">Nuevo Informe</button>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-outline-success" id="expExcelListado">Excel</button>
+            <button class="btn btn-outline-danger" id="expPDFListado">PDF</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    //DISPLAY
+    //ROL
+    if (rol == "propietario"){
+        informeLista("#listado-informe-vivienda",vivienda_id,propietario_id);
+        $("#titulo-id").html("<h5>"+consultaID("vivienda",vivienda_id,"ref")+" - "+consultaID("vivienda",vivienda_id,"direccion")+"</h5>");
+        $("#nuevoInforme").hide(); 
+    }else{
+        informeLista("#listado-informe-vivienda",vivienda_id,propietario_id);
+        $("#titulo-id").html("<h5>"+consultaID("vivienda",vivienda_id,"ref")+" - "+consultaID("vivienda",vivienda_id,"direccion")+"</h5>"); 
+    } 
+        
+
+    //VARIABLES Y FUNCIONES
+    
+    function informeLista(div,vivienda,propietario){
+    var listado = queryMYSQL("SELECT informe.*, vivienda.direccion, CONCAT(tercero.nombre,' ',tercero.apellido1,' ',tercero.apellido2) AS 'propietario' FROM informe LEFT JOIN vivienda on informe.vivienda_id = vivienda.id LEFT JOIN tercero on informe.propietario_id = tercero.id where vivienda.id ="+vivienda_id,1);        
+//     var listado = new Array();
+//             $.ajax({
+//                     url: "servidor/servidor.php",
+//                     async: false,
+//                     method: "POST",
+//                     data: {
+//                     listadoInformes: "ok",
+//                             vivienda_id: vivienda,
+//                             propietario_id: propietario,
+//                     },
+//                     method: "POST",
+//                     beforesend: function () {
+//                         esperaAlert();
+//                     },
+//                     error: function () {
+//                         alert("No se puede conectar al Servidor");
+//                     },
+//                     success: function (respuesta) {
+//                     listado = JSON.parse(respuesta);
+//                             console.log(listado);
+//                     },
+//                     complete: function () {
+//                         eliminaspam();
+//                     }
+//             });
+//             console.log(listado);
+            var tablaInformes = new Tabulator(div, {
+                    data: listado, //load row data from array
+                    layout: "fitColumns", //fit columns to width of table
+
+                    initialSort: [//set the initial sort order of the data
+                    {column: "id", dir: "desc"}
+                    ],
+                    //Los contratos que no estén vigentes se marcan de fondo rojo
+
+                    columns: [//define the table columns
+                    {title: "Vivienda", hozAlign: "left", width: 250, field: "direccion"
+                    },
+                    {title: "Propietario", field: "propietario"
+                        },        
+                    {title: "fecha Inicio", field: "finicio", width: 150,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                                    var finicio = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    return fechaEUR(finicio);
+                            }
+                    },
+                    {title: "fecha fin", field: "ffin", width: 150,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var fecha = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    return fechaEUR(fecha);
+                            }
+                    },
+                    {title: "Factura/Recibo", field: "factura", hozAlign: "center", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue();
+                                    if (valor == 1){
+                                        return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                                        return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Contabilidad", field: "contabilidad", hozAlign: "center", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    if (valor == 1){
+                            return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                            return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Caja", field: "caja", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    if (valor == 1){
+                            return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                            return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Mantenimiento", field: "mantenimiento", hozAlign: "center", width: 30,
+                            formatter: function (cell, formatterParams) { //celda calculada
+                            var valor = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    if (valor == 1){
+                            return "<i class='fas fa-check-circle'></i>";
+                            } else{
+                            return "<i class='fas fa-times-circle'></i>";
+                            }
+                            }
+                    },
+                    {title: "Observaciones", field: "observaciones"},
+                    {title: "PDF", hozAlign: "center", width: 50, formatter: function () {
+                    return "<i style='color: red; font-size: 38px' class='fas fa-file-pdf'></i>";
+                    },
+                            cellClick: function (e, cell) {
+                            var valor = cell.getRow().getData().id; //asi se obtiene datos de un row/celda
+                                    var salida = "";
+                                    // Llamada al Servidor
+                                    $.ajax({
+                                    url: "servidor/servidor.php",
+                                            method: "POST",
+                                            data: {
+                                            pdfInforme: "ok",
+                                            informe_id: valor
+                                            },
+                                            method: "POST",
+                                            beforesend: function () {
+                                            esperaAlert();
+                                            },
+                                            error: function () {
+                                            alert("No se puede conectar al Servidor");
+                                            },
+                                            success: function (respuesta) {
+                                            console.log(respuesta);
+                                              salida = respuesta;
+                                            },
+                                            complete: function () {
+                                            eliminaspam();
+                                                    window.open("files/informes/" + salida, "ventana1", "width=500,height=700,scrollbars=NO");
+                                            }
+                                     
+                                    });
+                            }
+                    },
+                    {title: "Borrar", field: "id", hozAlign: "center", width: 50, formatter: function () {
+                    return "<button class='btn btn-outline-danger' id='anadirPago'><i class='fas fa-trash-alt'></i></button>";
+                    },
+                            cellClick: function (e, cell) {
+                            var valorId = cell.getValue(); //asi se obtiene datos de un row/celda
+                                    info("<p><b>¿Seguro que quieres borrar el informe?</b></p>\n\
+                               <div class='btn-group btn-group-lg' role='group' aria-label='grupo'>\n\
+                               <button type='button' class='btn btn-warning' id='borraConta'>Si,Borrar</button>\n\
+                               <button type='button' class='btn btn-secondary' id='cierraConta'>No, Volver</button>\n\
+                               </div>");
+                                    $("#cierraConta").click(function () {
+                            eliminaspam();
+                            });
+                                    $("#borraConta").click(function () {
+                            eliminaspam();
+                                    borrarID("informe", valorId);
+                                    cargarConta();
+                            });
+                            }
+                    }
+                    ]
+                    });
+                
+                 
+                    //DISPLAYS
+
+                        // ROL
+                        if (rol=="propietario"){
+                                tablaInformes.deleteColumn("id");
+                        }
+    
+                    // DISPARADORES
+                            $("#expExcelListado").click(function () {
+                    tablaInformes.download("xlsx", "lista.xlsx", {sheetName: "Informes"});
+                    });
+                            $("#expPDFListado").click(function () {
+                    tablaInformes.download("pdf", "data.pdf", {
+                    orientation: "portrait",
+                            title: "Listado Informes de " + consultaID("vivienda", vivienda_id, "direccion")})
+                    });
+
+                };
+
+        $("#nuevoInforme").click(function(){
+            info("<p><b style='text-align: center;'>NUEVO INFORME</b></p><br>\n\
+                               <div class='form-group>'\n\
+                                <label form='finicio'>Fecha inicio</label>\n\
+                               <input type='date' class='form-control' id='finicio'>\n\
+                               </div>\n\
+                               <div class='form-group>'\n\
+                                <label form='ffin'>Fecha Fin</label>\n\
+                               <input type='date' class='form-control' id='ffin'>\n\
+                               </div>\n\
+                               <div class='form-check' style='text-align: left;'>'\n\
+                               <input type='checkbox' id='factura' class='form-check-input' >\n\
+                               <label form='factura' class='form-check-label' >  Con Facturas/Recibo</label>\n\
+                                </div>\n\
+                               <div class='form-check' style='text-align: left;'>'\n\
+                               <input type='checkbox' id='contabilidad' class='form-check-input'>\n\
+                               <label form='contabilidad' class='form-check-label'>  Con Contabilidad</label>\n\
+                                </div>\n\
+                                <div class='form-check' style='text-align: left;'>'\n\
+                               <input type='checkbox' id='caja' name='caja' value=1 class='form-check-input'>\n\
+                               <label form='caja' class='form-check-label'>  Con Caja</label>\n\
+                                </div>\n\
+                                <div class='form-check' style='text-align: left;'>'\n\
+                               <input type='checkbox' id='mantenimiento' class='form-check-input'>\n\
+                               <label form='mantenimiento' class='form-check-label'>  Con Mantenimiento</label>\n\
+                               <div class='form-group>'\n\
+                                <label form='observaciones'>Observaciones</label>\n\
+                               <input type='text' class='form-control' id='observaciones'>\n\
+                               </div>\n\
+                                </div><br><div id='errores'></div><br>\n\
+                               <div class='btn-group btn-group-lg' role='group' aria-label='grupo'>\n\
+                               <button type='button' class='btn btn-success' id='creaInforme'>Crear</button>\n\
+                               <button type='button' class='btn btn-secondary' id='cierra'>Volver</button>\n\
+                               </div>");
+                                    $("#cierra").click(function () {
+                                        eliminaspam();
+                                    });
+                                    $("#creaInforme").click(function () {
+                                    $("#errores").empty();
+                                    $("#errores").removeClass();
+                                    //eliminaspam();
+                                    //errores
+                                    
+                                    
+                                    //creamos registro
+                                    var keys = ["vivienda_id","propietario_id","finicio","ffin","factura","contabilidad","caja","mantenimiento","observaciones"];
+                                    propietario_id = consultaID("vivienda",vivienda_id,"propietario_id");
+                                    var observacionesVal = $("#observaciones").val();
+                                    var finicioVal = $("#finicio").val();
+                                    var ffinVal = $("#ffin").val();
+                                    var facturaVal = $("#factura").prop("checked")?1:0;
+                                    var contabilidadVal = $("#contabilidad").prop("checked")?1:0;
+                                    var cajaVal = $("#caja").prop("checked")?1:0;
+                                    var mantenimientoVal = $("#mantenimiento").prop("checked")?1:0;
+                                    if(finicioVal == "" || ffinVal == ""){
+                                        $("#errores").append("Por favor, introduzca dos fechas");
+                                        $("#errores").addClass("alert alert-warning");
+                                    }else if(finicioVal > ffinVal){
+                                        $("#errores").append("La fecha fin debe ser mayor a fecha inicio");
+                                        $("#errores").addClass("alert alert-warning");
+                                    }else{
+                                        var datos = [vivienda_id,propietario_id,finicioVal,ffinVal,facturaVal,contabilidadVal,cajaVal,mantenimientoVal,observacionesVal];
+                                        var salida = registroBD("informe",keys,datos);
+                                        console.log(salida);
+                                        informeLista("#listado-informe-vivienda",vivienda_id,propietario_id);
+                                        eliminaspam();
+                                        alert("Registro realizado!");
+                                    }
+                                    
+                            });
+        });            
+</script>

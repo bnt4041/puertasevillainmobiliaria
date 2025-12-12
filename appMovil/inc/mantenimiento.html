@@ -1,0 +1,74 @@
+
+<div id="" class="p-1">
+    <h5 class="w-100 bg-warning">ACTUACIONES</h5>
+    <div class="form-group p-1">
+          <textarea id="actuacion" cols="5" name="actuacion" class="m-1 form-control requerido"></textarea>
+    </div>
+    <hr>
+    <div id="galeriaDiv">
+        <h5 class="w-100 bg-warning">GALERIA</h5>
+        <div id="galeria">
+            
+        </div>
+    </div>
+    <h5 class="w-100 bg-warning">FOTOS</h5>
+    <div id="fotos">
+        <div id="fotosInput">
+            <div id="foto1Div">
+                <div class="file-loading">
+                    <input class="foto" id="foto1" name="foto1" type="file">
+                </div>
+            </div>
+        </div>
+        <div class="card text-center p-5" onClick="addFoto()">
+            <i class="bi bi-plus-circle-dotted" style="font-size:25px"></i>
+        </div>
+        
+   
+    </div>
+</div>
+
+ <script>
+    var fotoNum = 1;
+    
+    $(".foto").fileinput({
+        overwriteInitial: true,
+        maxFileSize: 10000,
+        showClose: false,
+        showCaption: false,
+        showBrowse: false,
+        browseOnZoneClick: true,
+        removeLabel: '',
+        removeIcon: '<i class="fas fa-trash w-100"></i>',
+        removeTitle: 'elimina',
+        elErrorContainer: '#kv-avatar-errors-2',
+        msgErrorClass: 'alert alert-block alert-danger',
+        defaultPreviewContent: '<img width="80%" src="https://lh3.googleusercontent.com/EbXw8rOdYxOGdXEFjgNP8lh-YAuUxwhOAe2jhrz3sgqvPeMac6a6tHvT35V6YMbyNvkZL4R_a2hcYBrtfUhLvhf-N2X3OB9cvH4uMw=w1064-v0" alt="Your Avatar"><h6 class="text-muted">Click to select</h6>',
+        layoutTemplates: {main2: '{preview} {remove} {browse}'},
+        allowedFileExtensions: ["jpg", "png", "gif"]
+    });
+
+    function addFoto(){
+        fotoNum = fotoNum +1;
+        console.log(fotoNum);
+        fotoDiv =  '<div id="foto'+fotoNum+'Div"><div class="file-loading"><input class="foto" id="foto'+fotoNum+'" name="foto1'+fotoNum+'" type="file"></div></div>';
+        $("#fotosInput").append(fotoDiv);
+        $("#foto"+fotoNum).fileinput({
+        overwriteInitial: true,
+        maxFileSize: 10000,
+        showClose: false,
+        showCaption: false,
+        showBrowse: false,
+        browseOnZoneClick: true,
+        removeLabel: '',
+        removeIcon: '<i class="fas fa-trash w-100"></i>',
+        removeTitle: 'elimina',
+        elErrorContainer: '#kv-avatar-errors-2',
+        msgErrorClass: 'alert alert-block alert-danger',
+        defaultPreviewContent: '<img width="80%" src="https://lh3.googleusercontent.com/EbXw8rOdYxOGdXEFjgNP8lh-YAuUxwhOAe2jhrz3sgqvPeMac6a6tHvT35V6YMbyNvkZL4R_a2hcYBrtfUhLvhf-N2X3OB9cvH4uMw=w1064-v0" alt="Your Avatar"><h6 class="text-muted">Click to select</h6>',
+        layoutTemplates: {main2: '{preview} {remove} {browse}'},
+        allowedFileExtensions: ["jpg", "png", "gif"]
+    });
+
+    }
+    </script>

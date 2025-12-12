@@ -1,0 +1,312 @@
+<br>
+<form id="facturaForm">
+    <div id="Factura">
+        <div class="row">
+            <div class="col-8" style='text-align: left'>
+                <h1>RECIBO</h1>
+            </div>
+            <div class="col-4">
+                <img src='../../img/firma-correo.png'>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-4">
+                <h5>MORRIÑA REAL ESTATE S.L.</h5>
+                <p>Carretera Carmona 59 Local</p>
+                <p>B90482696</p>
+                <p>41008 - Sevilla</p>
+                <p>info@morriña.com</p>
+            </div>
+            <div class='col-4'></div>
+            <div class="col-4">
+                <h3>Fecha</h3><hr>
+                <p><b><input name='fecha' type='date' required></b></p>
+                <h3>DOCUMENTO</h3><hr>
+                <p><b><input name='referencia' type='text' value='PROV' disabled></b></p>
+            </div>
+        </div>
+        <br>
+        <div class='row'>
+            <div class='col-6'>
+                <h5>Recibo</h5>
+                
+            </div>
+            <div class='col-6'>
+                <div id='nombrePropietario'></div>
+                <div id='nifPropietario'></div>
+                <div id='direccionPropietario'></div>
+                <div id='emailPropietario'></div>
+            </div>
+        </div>
+        <br>
+        <div class='row' style='background: #006699; color: whitesmoke; text-align: center; margin-left: 25px; margin-right: 25px'>
+            <div class='col-10'>
+                <h5>Descripción</h5>
+            </div>
+            <div class='col-2'>
+                <h5>Importe</h5>
+            </div>
+        </div>
+        <div class='row' style='border-style: solid; border-color: #006699; margin-left: 25px; margin-right: 25px; text-align: left'>
+            <div class='col-10'>
+                <textarea name='descripcion' placeholder="Gestión de..." required style="width: 100%; height: 50px"></textarea>
+            </div>
+            <div class='col-2'>
+                <input type='text' name='importe' placeholder="1500" required style=' text-align: right; width: 100%; height: 50px'>
+            </div>
+        </div>
+        <div class='row' style='background: #006699; color: whitesmoke; text-align: center; margin-left: 25px; margin-right: 25px'>
+            <div class='col-10' style="text-align: right">
+                <h6><b>TOTAL</b></h6>
+            </div>
+            <div class='col-2'>
+                <div id='total'></div>
+            </div>
+        </div>
+        <br>
+    </div>
+
+    <!-- MODULO CRUD -->
+    <br>
+    <div class="row">
+        <div class="col-12">
+            <button class="btn btn-primary" id="btn-nuevaFactura">Nuevo</button>
+            <input type="submit" class="btn btn-warning" name="modificar" value="Modificar">
+            <input type="submit" class="btn btn-danger" name="borrar" value="Borrar">
+        </div>
+    </div>
+</form>
+<br>
+<div id="contenedor-errores">
+    <div class="row">
+        <div class="col-12">
+            <div id="mensaje-errores"></div>
+        </div>
+    </div>
+</div>
+
+<script src="inc/vivienda/contrato/factura.js"></script>
+<script>
+//Display
+    $( document ).ready(function() {
+        $("#mensaje").hide();
+    });
+    $("#nombrePropietario").append(consultaID('tercero',datosVivienda[0]['propietario_id'],'nombre')
+            +" "+consultaID('tercero',datosVivienda[0]['propietario_id'],'apellido1')
+            +" "+consultaID('tercero',datosVivienda[0]['propietario_id'],'apellido2'));
+    $("#nifPropietario").append(consultaID('tercero',datosVivienda[0]['propietario_id'],'nif'));
+    $("#direccionPropietario").append(consultaID('tercero',datosVivienda[0]['propietario_id'],'direccion'));
+    $("#emailPropietario").append(consultaID('tercero',datosVivienda[0]['propietario_id'],'email'));
+    
+   
+//Acciones
+    $("#mensaje-errores").hide();
+    if (nuevaFactura == 1) {
+        $("input[name=modificar]").hide();
+        $("input[name=borrar]").hide();
+    } else if (modificarFactura == 1) {
+        $("input").removeAttr("disabled");
+        $("select").removeAttr("disabled");
+        $("radio").removeAttr("disabled");
+        $("#btn-nuevaFactura").hide();
+        //cargar datos
+        var datosFactura = registroID('facturas', facturaId);
+        console.log(datosFactura);
+        //Imputar los datos
+        $("input[name='fecha']").val(datosFactura['fecha']);
+        $("input[name='referencia']").val(datosFactura['id']);
+        $("input[name='referencia']").attr("disabled", 1);
+        $("textarea[name='descripcion']").append(datosFactura['descripcion']);
+        $("input[name='importe']").val(datosFactura['importe']);
+
+    } else {
+        //cargar datos
+        $("button").hide();
+        $("input").attr("disabled", 1);
+        $("select").attr("disabled", 1);
+        $("radio").attr("disabled", 1);
+    }
+
+//Disparadores
+    $("#facturaForm").submit(function (e) {
+        e.preventDefault();
+    });
+
+    $("input").focus(function () {
+        $(this).removeClass("bg-danger");
+    });
+      
+    // NUEVA FACTURA
+    $("#btn-nuevaFactura").click(function () {
+        //Comprobación de datos
+        var datosOk = true;
+        var errores = "";
+       
+        /// Importe
+
+        if (!revisaNumero( $("input[name='importe']").val())) {
+            $("input[name='importe']").addClass("bg-danger");
+            errores += " Revisa el importe, los decimales marcalos con punto y sin simbolo de Euro. <br>";
+            datosOk = false;
+        }
+        ;
+
+        // Una vez revisado, se envia a Servidor
+        if (datosOk == true) {
+            var salida = "";
+            var data = new FormData(document.getElementById("facturaForm"));
+            data.append("vivienda_id", vivienda_id);
+            data.append("propietario_id", consultaID("vivienda",vivienda_id,"propietario_id"));
+            data.append("nueva-factura-Inquilino", "ok");
+            $.ajax({
+                url: 'servidor/servidor.php',
+                data: data,
+                processData: false,
+                contentType: false,
+                type: 'POST',
+                beforesend: function () {
+                    esperaAlert();
+                },
+                error: function () {
+                    alert("No se puede conectar al Servidor");
+                },
+                success: function (resultado) {
+                    console.log(resultado);
+                    salida = resultado;
+                },
+                complete: function () {
+                    $("#mensaje-errores").children().remove();
+                    $("#mensaje-errores").show();
+                    $("#mensaje-errores").removeClass();
+                    $("#mensaje-errores").addClass("alert alert-success");
+                    $("#mensaje-errores").append("<p>" + salida + "</p>");
+                    $("#contenidoEmergente").hide();
+                    aviso("Recibo nº " + salida + " Realizado correctamente");
+                    var keys = ['fecha','nombre','descripcion','categoria','tipo','importe','idInquilino','idPropietario','idVivienda'];
+                    var datos = [$("input[name='fecha']").val(),'Alquiler',"Documento nº "+salida,"Alquiler","1",$("input[name='importe']").val(),"0",datosVivienda[0]['propietario_id'],vivienda_id];
+                    var apunte = registroBD("contabilidad",keys,datos);
+                    console.log(apunte);
+                    pestana = "pestana-inquilino-vivienda";
+                    linkLogin("inc/vivienda/opciones-vivienda.html","inc/vivienda/menu-vivienda.html","inc/vivienda/inquilino/indexContrato.html");
+                }
+            });
+        } else {
+            $("#mensaje-errores").children().remove();
+            $("#mensaje-errores").show();
+            $("#mensaje-errores").removeClass();
+            $("#mensaje-errores").addClass("alert alert-danger");
+            $("#mensaje-errores").append("<p>" + errores + "</p>");
+        }
+
+    });
+
+    // MODIFICAR FACTURAS PROPIETARIOS
+    
+    $("input[name='modificar']").click(function () {
+        //Comprobación de datos
+        var datosOk = true;
+        var errores = "";
+        /// Fecha anterior a otras facturas
+        
+            
+        /// Importe
+
+        if (!revisaNumero($("input[name='importe']").val())) {
+            $("input[name='importe']").addClass("bg-danger");
+            errores += " Revisa el importe, los decimales marcalos con punto y sin simbolo de Euro. <br>";
+            datosOk = false;
+        }
+        ;
+
+        // Una vez revisado, se envia a Servidor
+        if (datosOk == true) {
+            var salida = "";
+            var data = new FormData(document.getElementById("facturaForm"));
+            data.append("facturaId", facturaId);
+            data.append("modificarFacturaInquilino", "ok");
+            console.log(facturaId);
+            $.ajax({
+                url: 'servidor/servidor.php',
+                data: data,
+                processData: false,
+                contentType: false,
+                type: 'POST',
+                beforesend: function () {
+                    esperaAlert();
+                },
+                error: function () {
+                    alert("No se puede conectar al Servidor");
+                },
+                success: function (resultado) {
+                    console.log(resultado);
+                    salida = resultado;
+                },
+                complete: function () {
+                    $("#mensaje-errores").children().remove();
+                    $("#mensaje-errores").show();
+                    $("#mensaje-errores").removeClass();
+                    $("#mensaje-errores").addClass("alert alert-success");
+                    $("#mensaje-errores").append("<p>" + salida + "</p>");
+                    $("#contenidoEmergente").hide();
+                    aviso("Recibo modificado correctamente");
+                    
+                }
+            });
+        } else {
+            $("#mensaje-errores").children().remove();
+            $("#mensaje-errores").show();
+            $("#mensaje-errores").removeClass();
+            $("#mensaje-errores").addClass("alert alert-danger");
+            $("#mensaje-errores").append("<p>" + errores + "</p>");
+        }
+    });
+    
+    // BORRAR FACTURAS PROPIETARIOS
+    
+    $("input[name='borrar']").click(function () {
+        info("<p>¿Quiere Borrar el documento?</p>\n\
+                   <div class='btn-group btn-group-sm' role='group' aria-label='Basic example'>\n\
+                   <button type='button' id='docBorrar' class='btn btn-danger'>Si,borrar</button>\n\
+                  <button type='button' id='docCancelar' class='btn btn-secondary'>Cancelar</button></div>");
+            $("#docBorrar").click(function(){
+                            console.log(datosFactura['id']);
+            var idFactura  = datosFactura['id'];
+                $.ajax({
+                url: 'servidor/servidor.php',
+                data: {
+                    elimFacturaInquilino: "ok",
+                    factura_id: idFactura
+                },
+                type: 'POST',
+                beforesend: function () {
+                    esperaAlert();
+                },
+                error: function () {
+                    alert("No se puede conectar al Servidor");
+                },
+                success: function (resultado) {
+                    console.log(resultado);
+                    salida = resultado;
+                },
+                complete: function () {
+                    $("#mensaje-errores").children().remove();
+                    $("#mensaje-errores").show();
+                    $("#mensaje-errores").removeClass();
+                    $("#mensaje-errores").addClass("alert alert-success");
+                    $("#mensaje-errores").append("<p>" + salida + "</p>");
+                    $("#contenidoEmergente").hide();
+                    aviso("documento eliminado");
+                    var idContabilidad =selectMYSQL("id","contabilidad","descripcion = Documento nº "+facturaId); 
+                    borrarId("contabilidad",idContabilidad);
+                    $("#main").load(urlMain);
+                }
+            });
+            });
+            $("#docCancelar").click(function(){
+                eliminaspam();
+            });
+        
+    });
+    
+</script>

@@ -1,0 +1,906 @@
+<form id="formulario" class="pb-5">
+  <h5 class="Encabezado" style="background-color: gold">PARTE</h5>
+  <input type="text" id="mtoId" name="mtoId" hidden>
+  <div class="form-group">
+    <label for="text" class="">Vivienda</label>
+    <div class="">
+      <select id="vivSelect" name="vivSelect" class="form-select"></select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="text1" class="">Fecha</label>
+    <div class="">
+      <input id="fecha" name="fecha" type="date" class="form-control requerido" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="concepto" class="">Concepto</label>
+    <div class="">
+      <input id="concepto" name="concepto" type="text" class="form-control" />
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="descripcion" class="">Descripción</label>
+    <div class="">
+      <input id="descripcion" name="descripcion" type="text" class="form-control requerido" />
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="select" class="">Tipo</label>
+    <div class="">
+      <select id="tipoSelect" name="tipoSelect" class="form-select">
+        <option value="electricidad">electricidad</option>
+        <option value="agua/atasco">agua/atasco</option>
+        <option value="agua/humedad">agua/humedad</option>
+        <option value="agua/desagüe">agua/desagüe</option>
+        <option value="agua/suministro">agua/suministro</option>
+        <option value="ventana">ventana</option>
+        <option value="puerta">puerta</option>
+        <option value="electrodomestico">electrodomestico</option>
+        <option value="mueble">mueble</option>
+        <option value="tv">tv</option>
+        <option value="suelo">suelo,techo,pared</option>
+        <option value="plaga">plaga</option>
+        <option value="vecino">vecino</option>
+        <option value="varios">arreglos varios</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-group">
+    <label for="select" class="">Forma</label>
+    <div class="">
+      <select id="formaSelect" name="formaSelect" class="form-select">
+        <option value="Entrada/Salida">Entrada/Salida</option>
+        <option value="mantenimiento" selected>Mantenimiento</option>
+      </select>
+    </div>
+  </div>
+  <hr />
+  <div id="formaMto"></div>
+  <hr />
+  <div class="form-check">
+    <input class="form-check-input" type="checkbox" value="" id="resuelto" name="resuelto">
+    <label class="form-check-label" for="resuelto">
+      Se cierra Parte
+    </label>
+  </div>
+  <hr>
+  <div id="horasParte" class="mb-2">
+    <h5 class="bg-warning w-100">HORAS PARTE</h5>
+    <div id="insertarHora" class="card p-4 bg-dark text-light">
+      <div class="row">
+        <div class="col-6">
+          <div class="form-group">
+            <label for="text1" class="">Hora Entrada</label>
+            <div class="">
+              <input id="hinicio" name="hinicio" type="time" class="form-control" />
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="form-group">
+            <label for="text1" class="">Hora Salida</label>
+            <div class="">
+              <input id="hfin" name="hfin" type="time" class="form-control" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-12" id="listaHora">
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="firmaImg" class="card p-2">
+  </div>
+  <div id="firmaDiv">
+    <h5 class="bg-warning w-100">FIRMA PARTE</h5>
+    <div id="zonaFirma" class="zonas">
+      <div id="firma"></div>
+      <input type="text" id="firmaInput" hidden />
+      <div id="opcionesFirma" class="m-1">
+        <div class="row">
+          <div class="col-12">
+            <label for="firmante" class="">Firma: </label>
+            <input type="text" name='firmante' id="firmante" class="form-control">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="btn btn-sm btn-secondary w-100" id="borraFirma">
+              🚮 Borrar
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr />
+  <button id="enviar" type="submit" class="w-100 btn btn-danger mb-5">ENVIAR Y GENERAR PDF</button>
+
+  <div id="valoracion">
+    <div class="row mb-1">
+      <div class="col-7">
+        <h4>TABLA DE COSTES</h4>
+      </div>
+      <div class="col-5"><button id="addRow" class="btn btn-outline-secondary w-100">Añadir</button></div>
+    </div>
+    <div id="valorarTable" class='mb-2' style="font-size: 10px;"></div>
+    <div class="row">
+      <div class="col-6">
+        <label for="text1" class="w-100 bg-danger text-center text-light">PRECIO COSTE</label>
+        <h5 class="w-100" style="text-align: right;"><i id="costeTotal"></i> €</h5>
+      </div>
+      <div class="col-6">
+        <div class="form-group">
+          <label for="text1" class="w-100 bg-success text-center text-light">PRECIO INVERSIONISTA</label>
+          <div class="">
+            <input id="venta" name="venta" type="number" step='0.01' class="form-control" id="venta" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+    <div id="inversionistas">
+      <div class="row mb-1">
+        <div class="col-7">
+          <h4>TABLA DE COSTES INVERSIONISTAS</h4>
+        </div>
+        <div class="col-5"><button id="addRowInv" class="btn btn-outline-secondary w-100">Añadir</button></div>
+      </div>
+      <div id="valorarInversionistas" class='mb-2' style="font-size: 10px;"></div>
+      <div class="row">
+        <div class="col-6">
+          <label for="text1" class="w-100 bg-danger text-center text-light">PRECIO COSTE</label>
+          <h5 class="w-100" style="text-align: right;"><i id="costeTotal2"></i> €</h5>
+        </div>
+        <div class="col-6">
+          <div class="form-group">
+            <label for="text1" class="w-100 bg-success text-center text-light">PRECIO INVERSIONISTA</label>
+            <div class="">
+              <input id="venta2" name="venta2" type="number" step='0.01' class="form-control" id="venta2" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <br>
+    </div>
+
+    <button id="actualizar" class="btn btn-outline-secondary w-100 mb-5">ACTUALIZAR</button>
+    <br>
+    <div class="row mb-1">
+      <div class="col-7">
+        <h4>TABLA DE PDF</h4>
+      </div>
+      <div class="col-5"></div>
+    </div>
+    <div id="TablaPdf" class='mb-2' style="font-size: 10px;"></div>
+    <br>
+    <button id="finValorar" class="btn btn-success w-100">FINALIZAR VALORACIÓN</button>
+  </div>
+
+  <hr />
+  <!-- Tabla PDF -->
+
+
+
+</form>
+
+<script>
+
+  $("#inversionistas").hide();
+
+  $("#formaSelect").change(function () {
+    forma = $(this).val();
+    console.log(forma);
+    if (forma == 'Entrada/Salida') {
+      $("#formaMto").load("inc/formularioES.html");
+      $("#inversionistas").show();
+    } else {
+      $("#formaMto").load("inc/mantenimiento.html");
+      $("#inversionistas").hide();
+    }
+
+  });
+
+  function CargarPartes() {
+    $.ajax({
+      url: "servidor/servidor.php",
+      method: "POST",
+      data: {
+        ListarPdf: "ok",
+        mtoId: usuarioEmail,
+        password: password
+      },
+      method: "POST",
+      beforeSend: function () {
+        $("#espera").show();
+      },
+      error: function () {
+        modalShow("No se puede conectar al Servidor");
+      },
+      success: function (respuesta) {
+        resString = respuesta;
+        console.log(resString);
+      },
+      complete: function () {
+        $("#espera").hide();
+        if (resString == "ok") {
+
+          $("#header").load("inc/header.html");
+          $("#main").load("principal.html");
+        } else {
+          console.log(resString);
+          modalShow("No se encuentra email o password erróneo, si persiste, contacte con el administrador");
+        }
+      }
+    });
+  };
+
+  //FIRMA
+  var firma = $("#firma");
+  var mtoId = $("#mtoId").val();
+  firma.jSignature({
+    color: "blue",
+    width: "100%",
+    height: "250px",
+    "background-color": "antiquewhite",
+  });
+  $("#borraFirma").click(function () {
+    firma.jSignature("reset");
+  });
+  $("#firma").change(function () {
+    var baseFirma = firma.jSignature("getData");
+    $("#firmaInput").val(baseFirma);
+  });
+
+
+  $("#formulario").submit(function (e) {
+    e.preventDefault(); //No hacer nada de naturaleza HTML en el envio
+  })
+
+  $("#enviar").click(function () {
+    $("#espera").show();
+    setTimeout(function () {
+      //envio por ajax
+      var data = new FormData($("#formulario")[0]);
+      data.append("crearParteApp", "ok");
+      data.append("firma", $("#firmaInput").val());
+      //TERMINADO
+      if ($('#resuelto').prop('checked') || $("#formaSelect").val() == 'Entrada/Salida') {
+        data.append("terminado", "ok");
+      } else {
+        data.append("terminado", "ko");
+      }
+
+
+
+
+      //COMPROBAR DATOS
+      errores = "";
+      $(".requerido").each(function () {
+        console.log("requerido " + $(this).prop("id"));
+        if (!existe($(this).val())) {
+
+          errores = "Falta algún dato por rellenar\n";
+        }
+      });
+      if (!existe($("#firmaInput").val()) && $("#resuelto").is(':checked')) {
+        errores += "No hay firma\n";
+      }
+
+      if (!existe(errores)) {
+        $.ajax({
+          url: "../servidor/servidor.php",
+          data: data,
+          processData: false, //Evitamos que JQuery procese los datos, daría error
+          contentType: false, //No especificamos ningún tipo de dato
+          method: "POST",
+          async: false,
+          beforeSend: function () {
+            $("#espera").show();
+          },
+          error: function () {
+            alert("No se encuentra el servidor");
+          },
+          success: function (respuesta) {
+            respuestaTexto = respuesta;
+            console.log(respuestaTexto);
+          },
+          complete: function () {
+            window.open("https://puertasevillainmobiliaria.online/files/ " + respuestaTexto);
+            $("#main").load("principal.html");
+            setTimeout(function () {
+              $("#espera").hide();
+
+            }, 350);
+          },
+        });
+      } else {
+        modalShow("ERRORES EN FORMULARIO", errores);
+        $("#espera").hide();
+      }
+    }, 200);
+  });
+
+
+  //coste total
+  function costeTotal() {
+    valores = tableVal.getData();
+    totalCoste = 0;
+    $.each(valores, function (key, value) {
+      totalCoste += parseFloat(value['bi']);
+    })
+    var totalVenta = (parseFloat(totalCoste) * 1.50 * 1.21).toFixed(2);
+    console.log(totalVenta);
+    $("#costeTotal").html(totalCoste);
+    $("#venta").val(totalVenta);
+
+
+    valores2 = tableInv.getData();
+
+    totalCoste2 = 0;
+    $.each(valores2, function (key, value) {
+      totalCoste2 += parseFloat(value['bi']);
+    })
+    var totalVenta2 = (parseFloat(totalCoste2) * 1.50 * 1.21).toFixed(2);
+    console.log(totalVenta2);
+    $("#costeTotal2").html(totalCoste2);
+    $("#venta2").val(totalVenta2);
+  }
+
+  //Creación de la tabla COSTES
+  var tableVal = new Tabulator("#valorarTable", {
+    locale: "es",
+    layout: "fitColumns",
+    paginationSize: 10,
+    resizableRows: true,
+
+    columns: [
+      {
+        title: "borrar",
+        field: "borrar",
+        hozAlign: "center",
+        width: 40,
+        editor: false,
+        formatter: function (cell, formatterParams, onRendered) {
+          return "<i class='fas fa-trash text-danger'></i>";
+          //return "Borrar"
+        },
+        cellClick: function (e, cell) {
+          //e - the click event object
+          fila = cell.getRow();
+          fila.delete();
+          costeTotal();
+        },
+
+      },
+      {
+        title: "tipo",
+        field: "tipo",
+        hozAlign: "left",
+        width: 60,
+        editor: true,
+        headerFilter: "input",
+        editor: "list",
+        editorParams: {
+          values: { "Material": "Material", "Mano de Obra": "mano de obra", "otros": "otros" },
+        },
+      },
+      {
+        title: "descripcion",
+        field: "concepto",
+        hozAlign: "left",
+        editor: "input",
+        headerFilter: "input"
+      },
+      {
+        title: "ud.",
+        field: "unidad",
+        width: 60,
+        hozAlign: "right",
+        editor: "number",
+        editorParams: {
+          step: 0.01
+        },
+        cellEdited: function (cell) {
+
+          lineaDatos = cell.getRow().getData();
+          console.log(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          bi = cell.getRow().getCell('bi');
+          bi.setValue(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          costeTotal();
+        },
+      },
+      {
+        title: "P.U.",
+        field: "importe",
+        hozAlign: "right",
+        width: 60,
+        formatter: "money", formatterParams: {
+          decimal: ",",
+          thousand: ".",
+          symbolAfter: " €",
+          precision: false,
+        },
+        editor: "number",
+        editorParams: {
+          step: 0.01
+        },
+        cellEdited: function (cell) {
+
+          lineaDatos = cell.getRow().getData();
+          console.log(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          bi = cell.getRow().getCell('bi');
+          bi.setValue(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          costeTotal();
+        },
+      },
+      {
+        title: "total",
+        field: "bi",
+        width: 60,
+        hozAlign: "right",
+        formatter: "money", formatterParams: {
+          decimal: ",",
+          thousand: ".",
+          symbolAfter: " €",
+          precision: false,
+        }
+
+      },
+    ],
+  });
+
+
+  //Creación de la tabla COSTES INVERSIONISTAS
+  var tableInv = new Tabulator("#valorarInversionistas", {
+    locale: "es",
+    layout: "fitColumns",
+    paginationSize: 10,
+    resizableRows: true,
+
+    columns: [
+      {
+        title: "borrar",
+        field: "borrar",
+        hozAlign: "center",
+        width: 40,
+        editor: false,
+        formatter: function (cell, formatterParams, onRendered) {
+          return "<i class='fas fa-trash text-danger'></i>";
+          //return "Borrar"
+        },
+        cellClick: function (e, cell) {
+          //e - the click event object
+          fila = cell.getRow();
+          fila.delete();
+          costeTotal();
+        },
+
+      },
+      {
+        title: "tipo",
+        field: "tipo",
+        hozAlign: "left",
+        width: 60,
+        editor: true,
+        headerFilter: "input",
+        editor: "list",
+        editorParams: {
+          values: { "Material": "Material", "Mano de Obra": "mano de obra", "otros": "otros" },
+        },
+      },
+      {
+        title: "descripcion",
+        field: "concepto",
+        hozAlign: "left",
+        editor: "input",
+        headerFilter: "input"
+      },
+      {
+        title: "ud.",
+        field: "unidad",
+        width: 60,
+        hozAlign: "right",
+        editor: "number",
+        editorParams: {
+          step: 0.01
+        },
+        cellEdited: function (cell) {
+
+          lineaDatos = cell.getRow().getData();
+          console.log(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          bi = cell.getRow().getCell('bi');
+          bi.setValue(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          costeTotal();
+        },
+      },
+      {
+        title: "P.U.",
+        field: "importe",
+        hozAlign: "right",
+        width: 60,
+        formatter: "money", formatterParams: {
+          decimal: ",",
+          thousand: ".",
+          symbolAfter: " €",
+          precision: false,
+        },
+        editor: "number",
+        editorParams: {
+          step: 0.01
+        },
+        cellEdited: function (cell) {
+
+          lineaDatos = cell.getRow().getData();
+          console.log(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          bi = cell.getRow().getCell('bi');
+          bi.setValue(Math.round((lineaDatos.unidad) * parseFloat(lineaDatos.importe), 2));
+          costeTotal();
+        },
+      },
+      {
+        title: "total",
+        field: "bi",
+        width: 60,
+        hozAlign: "right",
+        formatter: "money", formatterParams: {
+          decimal: ",",
+          thousand: ".",
+          symbolAfter: " €",
+          precision: false,
+        }
+
+      },
+    ],
+  });
+
+
+  // $("#finValorar").click(function() {
+  //   var data = new FormData($("#formulario")[0]);
+  //   data.append("RecogerDatosInv", "ok");
+  //   data.append("DatosInv", JSON.stringify(tableInv.getData()));
+  //   data.append("coste", JSON.stringify(tableVal.getData()));
+  //   data.append("tipo",$("#formaSelect").val());
+
+  //   if ($('#resuelto').prop('checked')) {
+  //     data.append("terminado", "ok");
+  //   } else {
+  //     data.append("terminado", "ko");
+  //   };
+
+  //    //COMPROBAR DATOS
+  //    errores = "";
+  //   $(".requerido").each(function () {
+  //     console.log("requerido " + $(this).prop("id"));
+  //     if (!existe($(this).val())) {
+
+  //       errores = "Falta algún dato por rellenar\n";
+  //     }
+  //   });
+  //   if (!existe($("#firmaInput").val()) && $("#resuelto").is(':checked')) {
+  //     errores += "No hay firma\n";
+  //   }
+
+
+  //   if (!existe(errores)) {
+  //     $.ajax({
+  //       url: "../servidor/servidor.php",
+  //       data: data,
+  //       processData: false, //Evitamos que JQuery procese los datos, daría error
+  //       contentType: false, //No especificamos ningún tipo de dato
+  //       method: "POST",
+  //       async: false,
+  //       error: function () {
+  //         alert("No se encuentra el servidor");
+  //       },
+  //       success: function (respuesta) {
+  //         respuestaTexto = respuesta;
+  //         console.log(respuestaTexto);
+  //       },
+  //       // complete: function () {
+  //       //   window.open("https://appmorrina.voluta.es/files/" + respuestaTexto);
+  //       //   $("#main").load("principal.html");
+  //       //   $("#espera").hide();
+  //       // },
+  //     });
+  //   } else {
+  //     $("#espera").hide();
+  //     modalShow("ERRORES EN FORMULARIO", errores);
+  //   }
+  // });
+
+  // Creacion de la tabla PDF
+
+
+  //Añadimos una nueva columna en la tabla valorar y inversionistas
+
+  $("#addRow").click(function () {
+    tableVal.addRow();
+  });
+
+  $("#addRowInv").click(function () {
+    tableInv.addRow();
+  });
+
+  $("#finValorar").click(function () {
+    //envio por ajax
+    var data = new FormData($("#formulario")[0]);
+    data.append("valorarParteApp", "ok");
+    data.append("firma", $("#firmaInput").val());
+    data.append("coste", JSON.stringify(table.getData()));
+    data.append("datoscoste", JSON.stringify(tableVal.getData()));
+    data.append("datosinv", JSON.stringify(tableInv.getData()));
+    data.append("tipoparte", $("#formaSelect").val());
+    data.append($("#costeInv"), $("#venta2").val());
+
+    //TERMINADO
+    if ($('#resuelto').prop('checked')) {
+      data.append("terminado", "ok");
+    } else {
+      data.append("terminado", "ko");
+    }
+    //COMPROBAR DATOS
+    errores = "";
+    $(".requerido").each(function () {
+      console.log("requerido " + $(this).prop("id"));
+      if (!existe($(this).val())) {
+
+        errores = "Falta algún dato por rellenar\n";
+      }
+    });
+    if (!existe($("#firmaInput").val()) && $("#resuelto").is(':checked')) {
+      errores += "No hay firma\n";
+    }
+
+    if (!existe(errores)) {
+      $.ajax({
+        url: "../servidor/servidor.php",
+        data: data,
+        processData: false, //Evitamos que JQuery procese los datos, daría error
+        contentType: false, //No especificamos ningún tipo de dato
+        method: "POST",
+        async: false,
+        error: function () {
+          alert("No se encuentra el servidor");
+        },
+        success: function (respuesta) {
+          respuestaTexto = respuesta;
+          console.log(respuestaTexto);
+        },
+        complete: function () {
+          if($("#formaSelect").val() == "Entrada/Salida"){
+            let nombres = new Array;
+            nombres = respuestaTexto.split(" ");
+            window.open("https://puertasevillainmobiliaria.online/files/" + nombres[0]);
+          }else{
+            window.open("https://puertasevillainmobiliaria.online/files/" + respuestaTexto);
+          }
+          // $("#main").load("principal.html");
+          // $("#espera").hide();
+        },
+      });
+    } else {
+      $("#espera").hide();
+      modalShow("ERRORES EN FORMULARIO", errores);
+    }
+  });
+
+  //Recogida de datos de la tabla inversionista
+
+  $("#actualizar").click(function () {
+    $("#espera").show();
+    //envio por ajax
+    var data = new FormData($("#formulario")[0]);
+    data.append("actualizarValorar", "ok");
+    data.append("firma", $("#firmaInput").val());
+    data.append("coste", JSON.stringify(table.getData()));
+    //TERMINADO
+    if ($('#resuelto').prop('checked')) {
+      data.append("terminado", "ok");
+    } else {
+      data.append("terminado", "ko");
+    }
+    //COMPROBAR DATOS
+    errores = "";
+    $(".requerido").each(function () {
+      console.log("requerido " + $(this).prop("id"));
+      if (!existe($(this).val())) {
+
+        errores = "Falta algún dato por rellenar\n";
+      }
+    });
+    if (!existe($("#firmaInput").val()) && $("#resuelto").is(':checked')) {
+      errores += "No hay firma\n";
+    }
+
+    if (!existe(errores)) {
+      $.ajax({
+        url: "../servidor/servidor.php",
+        data: data,
+        processData: false, //Evitamos que JQuery procese los datos, daría error
+        contentType: false, //No especificamos ningún tipo de dato
+        method: "POST",
+        async: false,
+        error: function () {
+          alert("No se encuentra el servidor");
+        },
+        success: function (respuesta) {
+          respuestaTexto = respuesta;
+          console.log(respuestaTexto);
+        },
+        complete: function () {
+          window.open("https://puertasevillainmobiliaria.online/files/" + respuestaTexto);
+          $("#main").load("principal.html");
+          $("#espera").hide();
+        },
+      });
+    } else {
+      $("#espera").hide();
+      modalShow("ERRORES EN FORMULARIO", errores);
+    }
+  });
+
+
+  $("#actualizar").click(function () {
+    $("#espera").show();
+    //envio por ajax
+    var data = new FormData($("#formulario")[0]);
+    data.append("actualizarValorar", "ok");
+    data.append("firma", $("#firmaInput").val());
+    data.append("coste", JSON.stringify(table.getData()));
+    //TERMINADO
+    if ($('#resuelto').prop('checked')) {
+      data.append("terminado", "ok");
+    } else {
+      data.append("terminado", "ko");
+    }
+    //COMPROBAR DATOS
+    errores = "";
+    $(".requerido").each(function () {
+      console.log("requerido " + $(this).prop("id"));
+      if (!existe($(this).val())) {
+
+        errores = "Falta algún dato por rellenar\n";
+      }
+    });
+    if (!existe($("#firmaInput").val()) && $("#resuelto").is(':checked')) {
+      errores += "No hay firma\n";
+    }
+
+    if (!existe(errores)) {
+      $.ajax({
+        url: "../servidor/servidor.php",
+        data: data,
+        processData: false, //Evitamos que JQuery procese los datos, daría error
+        contentType: false, //No especificamos ningún tipo de dato
+        method: "POST",
+        async: false,
+        error: function () {
+          alert("No se encuentra el servidor");
+        },
+        success: function (respuesta) {
+          respuestaTexto = respuesta;
+          console.log(respuestaTexto);
+        },
+        complete: function () {
+          $("#espera").hide();
+
+        },
+      });
+    } else {
+      $("#espera").hide();
+      modalShow("ERRORES EN FORMULARIO", errores);
+      $("#espera").hide();
+    }
+  });
+
+  //horasParte = cargarHoras( $("#mtoId").val());
+  setTimeout(function () {
+    var table = new Tabulator("#listaHora", {
+      ajaxURL: "servidor/servidor.php", //ajax URL
+      ajaxParams: { mtoId: $("#mtoId").val(), cargarHoras: 'ok' }, //ajax parameters
+      locale: "es",
+      layout: "fitColumns",
+      responsiveLayout: "collapse",
+      tooltips: true,
+      addRowPos: "top",
+      history: true,
+      rowHeight: 40,
+      paginationSize: 10,
+      movableColumns: true,
+      headerFilterPlaceholder: "Filtrado...", //set column header placeholder text
+      resizableRows: true,
+
+      columns: [
+        // {formatter:"responsiveCollapse", width:30, minWidth:30, hozAlign:"center", resizable:false, headerSort:false},
+        {
+          title: "fecha",
+          field: "fecha",
+          hozAlign: "left",
+          width: 150,
+          editor: false,
+          headerFilter: "input",
+          responsive: 1,
+          formatter: "datetime", formatterParams: {
+            inputFormat: "yyyy-MM-dd",
+            outputFormat: "dd/MM/yy",
+          }
+        },
+        {
+          title: "Hora Inicio",
+          field: "hinicio",
+          hozAlign: "left",
+          width: 130,
+          editor: false,
+          headerFilter: "input",
+          responsive: 1,
+          formatter: "time", formatterParams: {
+            outputFormat: "HH:mm",
+          }
+        },
+        {
+          title: "Hora Fin",
+          field: "hfin",
+          hozAlign: "left",
+          editor: false,
+          headerFilter: "input",
+          responsive: 1,
+          formatter: "time", formatterParams: {
+            outputFormat: "HH:mm",
+          }
+        }, ,
+
+
+      ],
+    });
+    var tablePdf = new Tabulator("#TablaPdf", {
+      locale: "es",
+      layout: "fitColumns",
+      paginationSize: 10,
+      resizableRows: true,
+      // conexion al servidor con el metodo AYAX
+      ajaxURL: "./servidor/servidor.php", //¿Donde se encuentra el servidor.php?
+      ajaxParams: { mtoId: $("#mtoId").val(), ListarPdf: 'ok' }, //Llamada al servidor 
+
+      columns: [
+
+        {
+          title: "Fecha",
+          field: "fecha",
+          hozAlign: "left",
+          width: 80,
+
+
+        },
+        {
+          title: "Nombre",
+          field: "nombre",
+          hozAlign: "center",
+
+
+        },
+        {
+          title: "Pdf",
+          field: "link",
+          width: 40,
+          hozAlign: "right",
+          formatter: function (cell) {
+            cell.getRow().getData()
+            var link = cell.getValue(); // Obtén la URL del archivo PDF desde los datos de la celda
+            return "<a href='#' onclick=\"window.open('" + link + "', '_blank'); return false;\"><img src='img/pdf.png' width='20' alt='PDF'></a>";
+          }
+
+
+        },
+      ],
+    });
+  }, 350);
+
+
+
+</script>

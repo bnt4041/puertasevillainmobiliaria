@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- Dropzone -->
+  <script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" type="text/css" />
+  <style>
+    .dropzone {
+      padding: 0% 0%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-light p-1">
+    <div class="row">
+      <div class="col-8" id="vivienda-ppal">
+        <div class="row">
+          <div class="col-md-6" style="">
+            <div class="form-group" style="">
+              <label for="direccion-vivienda">Dirección</label>
+              <div class="row">
+                <div class="col-1">
+                  <h3 id="ref">H1</h3>
+                </div>
+                <div class="col-11">
+                  <input type="text" class="form-control" id="direccion-vivienda" placeholder="Plaza de España..." />
+                  <p class="help-block">Dirección vivienda</p>
+                </div>
+              </div>
+            </div>
+            <div class="form-group" style="position: static">
+              <label for="lista-propietario">Propietario</label>
+              <select class="form-control" id="lista-propietario">
+                <option value=""></option>
+              </select>
+              <div id="nuevoPropietarioLink">
+                <a href="#">Nuevo Propietario</a>
+              </div>
+
+              <p class="help-block">Propietario de la vivienda</p>
+            </div>
+
+            <div class="form-group" style="position: static">
+              <label for="bagnos">Baños</label>
+              <input type="number" class="form-control" id="bagnos-vivienda" placeholder="1" />
+              <p class="help-block">número de baños/aseos</p>
+            </div>
+            <div class="form-group" style="">
+              <label for="color">Color</label>
+              <select class="form-control" id="color" required>
+                <option value="">Elegir color</option>
+                <option value="">--</option>
+                <option value="amarillo">Amarillo</option>
+                <option value="azul">Azul</option>
+                <option value="naranja">Naranja</option>
+                <option value="negro">Negro</option>
+                <option value="morado">Morado</option>
+                <option value="rojo">Rojo</option>
+                <option value="verde">Verde</option>
+              </select>
+              <p class="help-block">Color para los listados</p>
+            </div>
+            <!-- <label for="">Suministros</label>
+            <input type="text" class="form-control" id="compañia-vivienda" placeholder="endesa" />
+            <label for="">Nombre de la persona que ha contratado el Suministro</label>
+            <input type="text" class="form-control" id="nombre-suministros" /> -->
+
+
+          </div>
+          <div class="col-md-6" style="">
+            <div class="form-group" style="">
+              <label for="superficie">Superficie (m2)</label>
+              <input type="number" class="form-control" id="superficie-vivienda" placeholder="50" />
+              <p class="help-block">mt2 cuadrados aproximados</p>
+            </div>
+            <div class="form-group" style="">
+              <label for="habitaciones">Habitaciones</label>
+              <input type="number" class="form-control" id="habitaciones-vivienda" placeholder="3" />
+              <p class="help-block">número de habitaciones</p>
+            </div>
+            <div class="form-group" style="">
+              <label for="suministros">Suministros</label>
+              <select class="form-control" id="suministros" required>
+                <option value="propietario" selected>
+                  a nombre del Propietario
+                </option>
+                <option value="inquilino">a nombre del Inquilino</option>
+              </select>
+              <p class="help-block">
+                Los suministros iran a nombre del propietario o inquilino
+              </p>
+            </div>
+            <div class="form-group" style="">
+              <label for="catastro">catastro</label>
+              <input type="input" class="form-control" id="catastro-vivienda" placeholder="" />
+              <p class="help-block">Ref. Catastral</p>
+            </div>
+            <div class="form-group" style="">
+              <label for="certificado">Certificado energético</label>
+              <input type="input" class="form-control" id="certificado-vivienda" placeholder="" />
+              <p class="help-block">Certificado energético</p>
+            </div>
+            <!-- <label for="">Nº Contrato</label>
+            <input type="text" class="form-control" id="nContrato-vivienda" placeholder="" /> -->
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label for="certificado">OBSERVACIONES</label>
+            <textarea name="obs" id="obs" cols="30" rows="3" class="form-control"></textarea>
+          </div>
+        </div>
+        <br />
+        <div class="row">
+          <div class="col-md-12">
+            <div id="estado"></div>
+          </div>
+        </div>
+
+        <div id="errores-vivienda"></div>
+        <div id="botones-acciones">
+          <div class="btn-group btn-group-toggle" data-toggle="buttons">
+            <label class="btn btn-secondary active vivienda-nueva">
+              <input type="radio" name="boton-nuevaVivienda" id="boton-nuevaVivienda" />
+              Generar
+            </label>
+            <label class="btn btn-secondary vivienda-creada modificaBoton">
+              <input type="radio" name="boton-modificarVivienda" id="boton-modificarVivienda" />
+              Modificar
+            </label>
+            <label class="btn btn-warning vivienda-creada" id="boton-modificarViviendaAceptar">
+              <input type="radio" name="boton-modificarViviendaAceptar" />
+              Modifica
+            </label>
+            <label class="btn btn-secondary vivienda-creada bloqueaVivienda">
+              <input type="radio" name="boton-anulaVivienda" id="boton-anulaVivienda" />
+              Bloquear
+            </label>
+            <label class="btn btn-secondary vivienda-creada activaVivienda">
+              <input type="radio" name="boton-activaVivienda" id="boton-activaVivienda" />
+              Desbloquear
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="col-4">
+        <h5>CRM - Obs Vivienda</h5>
+        <div id="obsNuevaCard" class="card-m-1 p-1 bg-dark text-light">
+          <div class="form-group">
+            <label for="contacto">Contacto</label>
+            <div>
+              <select id="contacto" name="contacto" class="custom-select">
+                <option value="interno">Interno</option>
+                <option value="telefono">teléfono</option>
+                <option value="email">email</option>
+                <option value="whatsapp">whatsapp</option>
+                <option value="otros">otros</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="registro">Registro</label>
+            <textarea id="registro" name="registro" cols="40" rows="3" class="form-control"></textarea>
+          </div>
+          <div class="form-group">
+            <button name="addObs" type="addObs" class="btn btn-primary" onclick="addObs()">
+              Registrar
+            </button>
+          </div>
+          <div id="listaObs"></div>
+          <div id="print" class="btn btn-danger m-3" onclick=imprimirPDF()>Imprimir/PDF</div>
+
+        </div>
+        <br>
+        <h5>SUMINISTROS</h5> <!--aqui empieza donde tengo que poner la tabla-->
+        <div id="suminitrosCard" class="card-m-1 p-1 bg-dark text-light">
+          <label for="contacto">Documentos</label>
+          <div class="form-group">
+            <div class="form-group">
+              <div class="button">
+                <button type="button" class="btn btn-primary" onclick="verModalSuministros()">Añadir Suministro</button>
+              </div>
+            </div>
+            <!-- <button name="addSuministro" type="addSuministro" class="btn btn-primary" style="margin-bottom: 20px;" onclick="addSuministro()">
+            Añadir Documento
+          </button> -->
+            <div id="listaSuministros"></div>
+            <div class="form-group">
+
+            </div>
+            <!-- <div id="print" class="btn btn-danger m-3" onclick=imprimirPDF()>Imprimir/PDF</div> -->
+          </div>
+        </div>
+
+        <script>
+          //$('#obs').trumbowyg();
+          // Variables
+          var listadoPropietarios = new Array();
+
+          function verModalSuministros() {
+            //abre un modal con el formulario de nuevo registro de suministros 
+            emergenteForm("inc/vivienda/formulario_suministro.html", function () {
+            });
+            var ref = $("#ref").text();
+            $("#refinput").val(ref);
+          }
+
+          //esta funcion tiene que recoger los datos del formulario del modal y mandarlos al server
+
+
+          $(document).ready(function(){
+            generarTablaSuministro();
+          });
+
+          function imprimirPDF() {
+            console.log("crearPDF");
+            cuerpo = "<h4>" + viviendaTitulo + "</h4>";
+            cuerpo += tablaObs.getHtml();
+            cabecera = "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><meta http-equiv='X-UA-Compatible' content='IE=edge'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>Listado</title>" +
+              '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />' +
+              "</head><style>.tabulator-print-table{width: 100%;border-style: solid;}.tabulator-print-table-row{border-style: solid;text-align: center;}</style><body>";
+            pie = "</body></html>";
+            salidaHtml = cabecera + cuerpo + pie;
+            var x = window.open();
+            x.document.open();
+            x.document.write(salidaHtml);
+            setTimeout(function () {
+              x.print()
+              x.document.close();
+            }, 200);
+
+          }
+
+          // Autodireccion
+          autodireccionCampo("direccion-vivienda");
+
+          // Añadir propietarios
+          $.ajax({
+            url: "servidor/servidor.php",
+            method: "POST",
+            async: false,
+            data: {
+              verPropietarios: "ok",
+            },
+            method: "POST",
+            beforeSend: function () {
+              resString = "";
+            },
+            error: function () {
+              avisoindex("No se puede conectar al Servidor");
+            },
+            success: function (respuesta) {
+              listadoPropietarios = JSON.parse(respuesta);
+            },
+            complete: function () {
+              $.each(listadoPropietarios, function (key, value) {
+                $("#lista-propietario").append(
+                  "<option value=" +
+                  value["id"] +
+                  " >" +
+                  value["nombre"] +
+                  "</option>"
+                );
+              });
+            },
+          });
+
+          // Preparar Campos Display
+          $("input").blur(function () {
+            $(this).removeClass("error");
+            $(this).addClass("rellenado");
+          });
+          $("select").blur(function () {
+            $(this).removeClass("error");
+            $(this).addClass("rellenado");
+          });
+
+          // Preparar display
+
+          if (rol == "propietario") {
+            $("#botones-acciones").hide();
+          }
+
+
+
+          if (nuevaVivienda == 1) {
+            ////////////////////////NUEVA VIVIENDA
+            //DISPLAY
+            $(".vivienda-creada").hide();
+            //ACCIONES
+            $.ajax({
+              url: "servidor/servidor.php",
+              method: "POST",
+              async: false,
+              data: {
+                refVivienda: "ok",
+              },
+              method: "POST",
+              beforeSend: function () {
+                resString = "";
+                esperaAlert();
+              },
+              error: function () {
+                avisoindex("No se puede conectar al Servidor");
+              },
+              success: function (respuesta) {
+                ref = respuesta;
+                console.log("referencia: ");
+                console.log(respuesta);
+              },
+              complete: function () {
+                $("#ref").html(ref);
+                nuevaVivienda = 0;
+                eliminaspam();
+              },
+            });
+
+            // Nuevo Propietario
+            $("#nuevoPropietarioLink").click(function () {
+              nuevoUsuario = "propietario";
+              emergenteForm("inc/usuario/usuario-principal.html");
+            });
+
+            //DISPARADORES
+            $("input[name='boton-nuevaVivienda']").click(function () {
+              $("#errores-vivienda").children().remove();
+              ingresarVivienda();
+            });
+          } else {
+            ////////////////////////////////////////// VIVIENDA CREADA
+            //DISPLAY
+            $(".vivienda-nueva").hide();
+            $(".vivienda-creada").show();
+            $("#nuevoPropietarioLink").hide();
+            $("#boton-modificarViviendaAceptar").hide();
+
+            $.ajax({
+              url: "servidor/servidor.php",
+              method: "POST",
+              async: false,
+              data: {
+                verVivienda: "ok",
+                vivienda_id: vivienda_id,
+              },
+              method: "POST",
+              beforeSend: function () {
+                resString = "";
+                esperaAlert();
+              },
+              error: function () {
+                avisoindex("No se puede conectar al Servidor");
+              },
+              success: function (respuesta) {
+                datosVivienda = JSON.parse(respuesta);
+                console.log(datosVivienda);
+                viviendaTitulo = datosVivienda[0]["direccion"];
+              },
+              complete: function () {
+                console.log("se estan rellenando los datos");
+                setTimeout(function () {
+                  $("#titulo-id").empty();
+                  $("#titulo-id").append(
+                    "<h5>" +
+                    datosVivienda[0]["ref"] +
+                    " - " +
+                    datosVivienda[0]["direccion"] +
+                    "</h5>"
+                  );
+                  $("#direccion-vivienda").val(datosVivienda[0]["direccion"]);
+                  $("#superficie-vivienda").val(datosVivienda[0]["superficie"]);
+                  $("#bagnos-vivienda").val(datosVivienda[0]["bagno"]);
+                  $("#habitaciones-vivienda").val(datosVivienda[0]["dormitorio"]);
+                  $(
+                    "#lista-propietario option[value='" +
+                    datosVivienda[0]["propietario_id"] +
+                    "']"
+                  ).attr("selected", true);
+                  $(
+                    "#suministros option[value='" +
+                    datosVivienda[0]["suministro"] +
+                    "']"
+                  ).attr("selected", true);
+                  $("#color option[value='" + datosVivienda[0]["color"] + "']").attr(
+                    "selected",
+                    true
+                  );
+                  //$("#compañia-vivienda").removeAttr("placeholder");
+                  //$("#nombre-suministros").removeAttr("placeholder");
+                  //$("#compañia-vivienda").val(datosVivienda[0]["compañia"]);
+                  //$("#nombre-suministros").val(datosVivienda[0]["nombreCompañias"]);
+                  //$("#nContrato-vivienda").val(datosVivienda[0]["ncontrato"]);
+                  $("#vivienda-ppal input").attr("disabled", true);
+                  $("#vivienda-ppal select").attr("disabled", true);
+                  $("#vivienda-ppal textarea").attr("disabled", true);
+                  $("#ref").html(datosVivienda[0]["ref"]);
+                  $("#obs").val(datosVivienda[0]["obs"]);
+                  $("#catastro-vivienda").val(datosVivienda[0]["catastro"]);
+                  $("#certificado-vivienda").val(datosVivienda[0]["certificado"]);
+                }, 200)
+
+              },
+            });
+
+            //BLOQUEADO/DESBLOQUEADO
+
+            var bloqueado = consultaID("vivienda", vivienda_id, "estado");
+
+            if (bloqueado == "1") {
+              $("#estado").html(
+                "<div class='alert alert-success' role='alert'>Vivienda en activo</div>"
+              );
+              $(".activaVivienda").hide();
+            } else {
+              $("#estado").html(
+                "<div class='alert alert-danger' role='alert'>Vivienda de Baja</div>"
+              );
+              $(".bloqueaVivienda").hide();
+            }
+
+            //DISPLAY
+
+            eliminaspam();
+
+            //DISPARADORES
+
+            $("#nuevoPropietarioLink").click(function () {
+              nuevoUsuario = "propietario";
+              emergenteForm("inc/usuario/usuario-principal.html");
+            });
+
+            $(".modificaBoton").click(function () {
+              $("#vivienda-ppal input").attr("disabled", false);
+              $("#vivienda-ppal select").attr("disabled", false);
+              $("#vivienda-ppal textarea").attr("disabled", false);
+              $(".modificaBoton").hide();
+              $("#boton-modificarViviendaAceptar").show();
+              $("#nuevoPropietarioLink").show();
+            });
+
+            $("#boton-modificarViviendaAceptar").click(function () {
+              modificarVivienda(); //login.js
+            });
+
+            $(".bloqueaVivienda").click(function () {
+              modificaID("vivienda", vivienda_id, "estado", "0");
+              $("#main").load(urlMain);
+            });
+
+            $(".activaVivienda").click(function () {
+              modificaID("vivienda", vivienda_id, "estado", "1");
+              $("#main").load(urlMain);
+            });
+          }
+
+          //OBS
+          //lista
+          obsLista = queryMYSQL(
+            "SELECT * from obs where vivienda_id =" + vivienda_id,
+            1
+          );
+          var tablaObs = new Tabulator("#listaObs", {
+            data: obsLista, //load row data from array
+            layout: "fitColumns", //fit columns to width of table
+            initialSort: [
+              { column: "fecha", dir: "desc" }], //sort by this first
+            columns: [
+              //define the table columns
+
+              {
+                title: "registro",
+                field: "contacto",
+                width: 50,
+                hozAlign: "center",
+                formatter: function (cell, formatterParams) {
+                  valor = cell.getValue();
+                  switch (valor) {
+                    case "interno":
+                      return "<i class='fas fa-user'></i>";
+                      break;
+                    case "telefono":
+                      return "<i class='fas fa-phone'></i>";
+                      break;
+                    case "email":
+                      return "<i class='fas fa-envelope'></i>";
+                      break;
+                    case "whatsapp":
+                      return "<i class='fas fa-comments'></i>";
+                      break;
+                    default:
+                      return "<i class='fas fa-square'></i>";
+                      break;
+                  }
+                },
+              },
+              {
+                title: "fecha",
+                field: "fecha",
+                width: 110,
+                formatter: function (cell, formatterParams) {
+                  //celda calculada
+                  var finicio = cell.getValue(); //asi se obtiene datos de un row/celda
+                  return fechaEUR(finicio);
+                },
+              },
+              { title: "Descripcion", field: "texto", formatter: "textarea", hozAlign: "left" },
+            ],
+          });
+
+          function addObs() {
+            if (!vacio($("#registro").val()) && !vacio(vivienda_id)) {
+              $.ajax({
+                url: "servidor/servidor.php",
+                method: "POST",
+                async: false,
+                data: {
+                  addObs: "ok",
+                  contacto: $("#contacto").val(),
+                  texto: $("#registro").val(),
+                  vivienda_id: vivienda_id
+                },
+                method: "POST",
+                beforeSend: function () {
+                  resString = "";
+                  esperaAlert();
+                },
+                error: function () {
+                  avisoindex("No se puede conectar al Servidor");
+                },
+                success: function (respuesta) {
+                  ref = respuesta;
+                  console.log("referencia: ");
+                  console.log(respuesta);
+                },
+                complete: function () {
+                  eliminaspam();
+                  obsLista = queryMYSQL("SELECT * from obs where vivienda_id =" + vivienda_id, 1);
+                  tablaObs.setData(obsLista);
+                },
+              });
+            } else {
+              aviso("Hay algún error");
+            }
+          }
+
+
+          //Recoger datos de la tabla Suministros
+          tablaSuministros = new Tabulator("#listaSuministros", {
+            // data: obsLista, //load row data from array
+            height: 250,
+            layout: "fitColumns",
+               //sort by this first
+            columns: [
+              //define the table columns
+              // {
+              //   title: "fecha",
+              //   field: "fecha",
+              //   width: 140,
+              //   formatter: function (cell, formatterParams) {
+              //     //celda calculada
+              //     var finicio = cell.getValue(); //asi se obtiene datos de un row/celda
+              //     return fechaEUR(finicio);
+              //   },
+              // },
+              { title: "Tipo", field: "tipo", formatter: "textarea", hozAlign: "center", width: 71 }, //los he modificado para que la tabla tenga todos los campos que tienen q aparecer en el formulario
+              { title: "CUPS", field: "cups", hozAlign: "left", width: 100 },
+              { title: "Referencia", field: "numeroRef", hozAlign: "left", width: 100 },
+              { title: "Pagador", field: "pagador", hozAlign: "left", width: 125 },
+              { title: "suministrador", field: "suministrador", hozAlign: "left", width: 125 },
+              { title: "dniPagador", field: "dniPagador", hozAlign: "left", width: 125 },
+              { title: "domiciliar", field: "domiciliar", hozAlign: "left", width: 125 },
+              {
+                title: "Activo", field: "activo", hozAlign: "left", width: 71, cellClick: function (e, cell) {
+
+                  var datos = cell.getRow().getData();
+                  console.log (datos['activo']);
+                  (datos['activo'] === 0) ? datos['activo'] = 1 : datos['activo'] = 0;
+
+                  cambioActivo(datos);
+
+                },
+                formatter: function (cell) {  //Aqui podemos ponerimagenes en las celdas
+                var datos = cell.getRow().getData();
+                  if (datos['activo'] == 1) {
+                    return "<img src='./img/tickVerde.png' style='display: block; margin: auto; height: 22px'>"; 
+                  } else if (datos['activo'] == 0) {              
+                    return "<img src='./img/tickRojo.png' style='display: block; margin: auto;'>";   
+                  }
+                },
+              },
+
+              { title: "id", field: "id", hozAlign: "left", width: 200, visible: false },
+            ],
+          });
+
+
+        function generarTablaSuministro(){
+          setTimeout(function () {
+            $.ajax({
+              url: "servidor/servidor.php",
+              method: "POST",
+              async: false,
+              data: {
+                tableSuministros: "ok",
+                ref: $("#ref").text()
+              },
+              success: function (respuesta) {
+                datosSuministros = JSON.parse(respuesta);
+                console.log(datosSuministros[0]);
+              },
+              complete: function () {
+                tablaSuministros.setData(datosSuministros);
+              },
+            })
+          }, 147);
+        }
+
+
+          function cambioActivo(datosFila) {
+
+            $.ajax({
+              url: "servidor/servidor.php",
+              method: "POST",
+              async: false,
+              data: {
+                cambioActivo: "ok",
+                datos: datosFila,
+                ref: $("#ref").text()
+              },
+              success: function (respuesta) {
+                console.log(respuesta);
+              },
+              complete: function () {
+                generarTablaSuministro();
+              },
+            })
+
+          }
+        </script>
+      </div>

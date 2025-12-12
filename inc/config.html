@@ -1,0 +1,134 @@
+<br>
+<div id="configuracion">
+    <div id="plantilla-Contrato">
+        <h5>Plantilla Contrato</h5>
+        <hr>
+        <div class="row">
+            <div class="col-2">
+                <a href="files/plantillaContrato.docx"><img src="img/word.png" width="40"></a>
+            </div>
+            <div class="col-10">
+                <p>Cambiar Plantilla</p>
+                <form id="cambia-plantilla-contrato">
+                    <input name="contrato" type="file" required>
+                    <input class="btn btn-secondary" type="submit" value="aceptar" name="aceptar">
+                </form>
+            </div>
+        </div>
+    </div>
+    <br>
+   
+    <div id="plantilla-Contrato-Inquilino">
+        <h5>Plantilla Contrato a Inquilinos</h5>
+        <hr>
+        <div class="row">
+            <div class="col-2">
+                <a href="files/plantillaContratoInquilino.docx"><img src="img/word.png" width="40"></a>
+            </div>
+
+    <!-- <div id="plantilla-Contrato-Inquilino">
+        <h5>Plantilla Contrato a Inquilinos</h5>
+        <hr>
+        <div class="row">
+            <div class="col-2">
+                <a href="files/plantillaContratoInquilino.docx"><img src="img/word.png" width="40"></a>
+            </div> -->
+
+            <div class="col-10">
+                <p>Cambiar Plantilla</p>
+                <form id="cambia-plantilla-contrato-inquilino">
+                    <input name="contratoInquilino" type="file" required>
+                    <input class="btn btn-secondary" type="submit" value="aceptar" name="aceptar">
+                </form>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="form-group row" id='sms'>
+        <label for="textarea" class="col-sm-6 col-form-label">Texto Whatsapp recordatorio de pago a inquilinos. 
+            <br><b>Para añadir la cuenta, escribe "%%ccc%%" y para indicar el mes escribe %%MES%%</b></label> 
+    </div>
+    <div class='form-group row'></div>    
+        <div class="col-sm-12">
+          <textarea id="WSPinquilino" name="WSPinquilino" cols="40" rows="5" class="form-control"></textarea>
+        </div>
+      </div> 
+    <br>
+
+    
+    
+
+    <script>
+
+
+        //DISPLAY
+        var smsWSP = queryMYSQL("SELECT * FROM config WHERE seccion = 'whatsapp'",1);
+        $("#WSPinquilino").val(smsWSP[0]['descripcion']);
+        $("#WSPinquilino").trumbowyg({
+                            lang: 'es',
+        });
+
+        //Acciones
+        
+        //Disparadores
+        
+        // CONTRATO
+        $('#cambia-plantilla-contrato').submit(function (e) {
+            var data = new FormData(this);
+            data.append("config-contrato","ok") //Creamos los datos a enviar con el formulario
+            $.ajax({
+                url: 'servidor/servidor.php', //URL destino
+                data: data,
+                processData: false, //Evitamos que JQuery procese los datos, daría error
+                contentType: false, //No especificamos ningún tipo de dato
+                type: 'POST',
+                beforesend: function(){
+                    esperaAlert();
+                },
+                error: function () {
+                        alert("No se puede conectar al Servidor");
+                },
+                success: function (resultado) {
+                    aviso(resultado);
+                    console.log(resultado);
+                }
+            });
+
+            e.preventDefault(); //Evitamos que se mande del formulario de forma convencional
+        });
+        
+        
+        // CONTRATO INQUILINO
+        $('#cambia-plantilla-contrato-inquilino').submit(function (e) {
+            var data = new FormData(this);
+            data.append("config-contrato-inquilino","ok") //Creamos los datos a enviar con el formulario
+            $.ajax({
+                url: 'servidor/servidor.php', //URL destino
+                data: data,
+                processData: false, //Evitamos que JQuery procese los datos, daría error
+                contentType: false, //No especificamos ningún tipo de dato
+                type: 'POST',
+                beforesend: function(){
+                    esperaAlert();
+                },
+                error: function () {
+                        alert("No se puede conectar al Servidor");
+                },
+                success: function (resultado) {
+                    aviso(resultado);
+                    console.log(resultado);
+                }
+            });
+
+            e.preventDefault(); //Evitamos que se mande del formulario de forma convencional
+        });
+        
+        $('.trumbowyg-editor').blur(function(){
+            modificaID("config", smsWSP[0]['id'],"descripcion",$("#WSPinquilino").val());
+        })
+        
+        
+        
+    </script>    
+
+           

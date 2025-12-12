@@ -1,0 +1,24 @@
+<div id="contabilidad">
+        <h4> CONTABILIDAD </h4>
+        <hr>
+        <table style="width:100%; border:solid 1px; border-color:#A9DFBF; border-collapse:collapse;">
+          <tbody>
+            <tr style="border-style:solid;text-align:center; border-color:#A9DFBF; background:#A9DFBF">
+              <td style="width:70px"><b>Cat.</b></td>
+              <td style="width:70px"><b>Fecha</b></td>
+              <td style="width:150px"><b>Nombre</b></td>
+              <td><b>Descripción</b></td>
+              <td style="width:60px"><b>Gasto</b></td>
+              <td style="width:60px"><b>Ingreso</b></td>
+            </tr>
+            ${{contabilidadLineas}}
+          </tbody>
+        </table>
+        <br>
+        <hr>
+        <p><b>BENEFICIO DEL PERIODO:</b>${{rentabilidad}}</p>
+        <p style="font-style: italic; font-size: 12px;">Si desea calcular la rentabilidad de su inversión, aplique la siguiente fórmula: </p>
+        <p style="font-style: italic; font-size: 12px;"><b>100 x ((Renta anual - gastos anuales)/Precio de compra)</b></p>
+        <hr>
+      </div>
+
